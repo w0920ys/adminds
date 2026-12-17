@@ -29,6 +29,19 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.29.1',
+    publishedAt: '2026-12-17',
+    title: 'Chart를 shadcn add로 받으면 components/ui에 깔려요',
+    purpose: '레지스트리의 chart 항목이 lib 타입이라 받는 쪽에 쓰지 않는 lib/chart.tsx가 생기던 것을 고쳤어요.',
+    changes: [
+      { target: 'Components / Chart', type: 'Fixed', note: '레지스트리 chart 항목의 타입을 registry:ui로 바꿔 components/ui/chart.tsx로 설치돼요.' },
+      { target: 'Docs', type: 'Updated', note: 'chart는 문서 페이지 없이 차트 컴포넌트들이 가져다 쓰는 공용 ui 항목이라, 레지스트리 정합 테스트가 ui 항목과 문서 컴포넌트를 견줄 때 따로 셈하게 했어요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Components'],
+  },
+  {
     version: 'v0.29.0',
     publishedAt: '2026-12-17',
     title: '화면보다 긴 Dialog가 스크롤되고 Password Input을 더했어요',
