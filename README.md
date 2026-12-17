@@ -42,7 +42,13 @@ src/
               #   UpdatesPage.tsx — releases.ts를 펼쳐 보이는 변경 기록
   styles/     # tokens.css — 색·간격·radius·shadow 등 전역 디자인 토큰
   lib/        # 유틸리티
+skills/
+  adminds-diagram/  # 도식 기준 스킬 (SKILL.md, 예시, 검사 스크립트)
 ```
+
+## 도식 기준
+
+블로그와 문서의 개념 도식은 adminds 토큰으로 그리고, 기준 전체는 `skills/adminds-diagram/SKILL.md`에 있습니다.
 
 ## 새 컴포넌트를 추가하는 법
 

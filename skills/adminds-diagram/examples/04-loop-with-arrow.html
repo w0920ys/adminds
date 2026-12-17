@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tokens-link.css"><link rel="stylesheet" href="../assets/diagram.css"><style>.fig{padding:28px 40px}.wrap{position:relative}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-bottom:24px}svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}</style></head><body><div class="fig"><div class="wrap"><div class="row">
+<div class="step"><div class="line"><span class="num">1</span><span class="txt">AI 초안 생성</span></div></div>
+<div class="step"><div class="line"><span class="num">2</span><span class="txt">피그마에서 직접 검토, 수정</span></div></div>
+<div class="step"><div class="line"><span class="num">3</span><span class="txt">수정 이유 분석, 개발자 피드백</span></div></div>
+<div class="step key"><div class="line"><span class="num">4</span><span class="txt">UI Description 스킬 규칙 업데이트</span></div></div>
+</div>
+<svg id="loop" width="1" height="1"></svg>
+</div></div><script>
+const w=document.querySelector('.wrap').getBoundingClientRect(), c=[...document.querySelectorAll('.step')].map(e=>e.getBoundingClientRect());
+const c1=c[0], c4=c[3]; const x4=c4.left+c4.width/2-w.left, y4=c4.bottom-w.top, by=y4+14, lx=-18, y1=c1.top+c1.height/2-w.top, x1=c1.left-w.left;
+const s=document.getElementById('loop'); const col=getComputedStyle(document.body).getPropertyValue('--muted-foreground');
+s.innerHTML=`<path d="M${x4} ${y4} V${by-8} Q${x4} ${by} ${x4-8} ${by} H${lx+8} Q${lx} ${by} ${lx} ${by-8} V${y1+8} Q${lx} ${y1} ${lx+8} ${y1} H${x1-2}" fill="none" stroke="${col}" stroke-width="1.5"/><path d="M${x1-9} ${y1-6} L${x1-2} ${y1} L${x1-9} ${y1+6}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+</script></body></html>

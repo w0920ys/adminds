@@ -39,6 +39,8 @@ export const releases: Release[] = [
       { target: 'Tokens', type: 'Updated', note: '차트 범주형 6색을 바꾸고 순차형(--chart-seq-N)과 옅은 면(--chart-N-subtle)을 더했어요.' },
       { target: 'Foundations / Palette', type: 'Updated', note: '7개 색상으로 늘리고 Semantic mapping 설명을 고쳤어요.' },
       { target: 'Foundations / Color', type: 'New', note: "'도식' 절을 더했어요." },
+      { target: 'Foundations / Color', type: 'Updated', note: "'도식' 절의 글자색을 Palette 800으로 바꿔 면 위 대비를 7:1 이상으로 올렸어요." },
+      { target: 'Docs', type: 'New', note: '도식 기준 스킬을 skills/adminds-diagram/에 남겼어요.' },
       { target: 'Components / Chart Funnel', type: 'Updated', note: '단계 색을 순차형으로 바꿨어요.' },
     ],
     requests: [],

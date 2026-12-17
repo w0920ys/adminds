@@ -1,0 +1,2 @@
+/* adminds 토큰 파일 위치. 저장소를 옮기거나 main에 합친 뒤에는 이 한 줄만 바꾼다 (v0.28.0 이상 필요) */
+@import url("../../../src/styles/tokens.css");
