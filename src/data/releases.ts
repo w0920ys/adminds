@@ -29,6 +29,21 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.29.0',
+    publishedAt: '2026-12-17',
+    title: '화면보다 긴 Dialog가 스크롤되고 Password Input을 더했어요',
+    purpose: '소비 프로젝트에서 먼저 고친 Dialog 스크롤 문제와 비밀번호 입력 컴포넌트를 원본으로 올렸어요.',
+    changes: [
+      { target: 'Components / Dialog', type: 'Fixed', note: '내용이 화면보다 길면 컨테이너 전체가 세로로 스크롤되고, 가로 스크롤은 생기지 않아요.' },
+      { target: 'Components / Dialog', type: 'New', note: "'화면보다 긴 경우' Case를 더했어요." },
+      { target: 'Components / Card', type: 'Fixed', note: 'grid·flex 칸 안에서 줄바꿈 없는 텍스트가 칸을 넓히지 않도록 min-w-0을 더했어요.' },
+      { target: 'Components / Password Input', type: 'New', note: '눈 아이콘으로 입력한 비밀번호를 펼쳐 보는 입력 칸을 더했어요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Components'],
+  },
+  {
     version: 'v0.28.0',
     publishedAt: '2026-12-17',
     title: '저채도 팔레트와 도식용 색 토큰을 들였어요',

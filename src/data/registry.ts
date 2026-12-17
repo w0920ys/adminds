@@ -1527,6 +1527,81 @@ export const components: ComponentMeta[] = [
     verified: false,
   },
   {
+    id: 'password-input',
+    name: 'Password Input',
+    aliases: ['비밀번호 입력', '비밀번호', '패스워드', 'password', 'password field'],
+    category: 'inputs',
+    status: 'stable',
+    addedIn: 'v0.29.0',
+    changedIn: 'v0.29.0',
+    purpose:
+      '비밀번호를 가린 채 입력받고, 오른쪽 눈 아이콘으로 입력한 값을 잠깐 펼쳐 확인하게 한다. 로그인·비밀번호 재설정·비밀번호 변경에 쓴다. 가리기만 하면 될 때는 Input에 type="password"를 준다.',
+    anatomy: [
+      { part: 'container', label: 'Container', note: 'Input과 같은 테두리·배경·높이·radius를 진다. 오른쪽에 토글 자리(pr-9)를 비워 둔다' },
+      { part: 'value', label: 'Value', note: '기본은 가린 점으로 보이고, 토글을 누르면 입력한 글자 그대로 보인다' },
+      {
+        part: 'toggle',
+        label: 'Toggle',
+        note: '36px 폭 버튼 안의 16×16 눈 아이콘. 누를 때마다 표시·숨기기가 바뀌고, aria-label과 aria-pressed가 함께 바뀐다',
+      },
+    ],
+    /*
+     * state에 focus를 두지 않는다. 강제 포커스(.state-focus)는 그 안의
+     * 자손 전부에 focus-visible을 걸어 입력 칸과 토글에 고리가 두 개
+     * 겹쳐 보인다 — 실제로는 둘 중 하나만 포커스를 받는다. 입력 칸의
+     * 포커스 고리는 Input과 같다. 보이기 상태(가림·펼침)도 축으로 두지
+     * 않는다 — 컴포넌트 안에서만 관리하는 값이라 밖에서 정할 수 없고,
+     * 토글을 직접 눌러 확인한다.
+     */
+    properties: [
+      {
+        name: 'size',
+        title: 'Size',
+        description: '입력 칸의 높이를 정한다. Input과 같은 control 토큰을 쓴다.',
+        display: 'row',
+        options: [{ value: 'sm' }, { value: 'default' }, { value: 'lg' }],
+      },
+      {
+        name: 'state',
+        title: 'State',
+        description: '상호작용과 값의 상태를 나타낸다. 포커스 고리는 Input과 같다.',
+        display: 'grid',
+        options: [
+          { value: 'default' },
+          { value: 'hover', note: '포인터가 올라간 동안' },
+          { value: 'disabled', note: '입력 칸과 토글이 함께 막힌다' },
+          { value: 'invalid', note: 'aria-invalid로 나타낸다. 테두리 색과 문구를 함께 쓴다' },
+        ],
+      },
+    ],
+    guidelines: [
+      {
+        id: 'autocomplete',
+        title: 'Autocomplete',
+        body: "autocomplete 값으로 현재 비밀번호와 새 비밀번호를 구별합니다. 로그인 칸은 'current-password', 새로 정하는 칸은 'new-password'입니다. 값이 없으면 비밀번호 관리자가 엉뚱한 칸을 채웁니다.",
+        do: ["로그인 칸에 autocomplete='current-password'를 준다", "새 비밀번호 칸에 autocomplete='new-password'를 준다"],
+        dont: ['autocomplete 없이 비밀번호 칸을 두지 않는다'],
+      },
+      {
+        id: 'rule-before-error',
+        title: 'Rule before error',
+        body: '새 비밀번호의 조건은 입력하기 전에 도움말로 보여줍니다. 제출한 뒤에야 조건을 알리면 같은 칸을 여러 번 다시 채우게 됩니다.',
+        do: ['조건을 입력 칸 아래 도움말로 미리 적는다'],
+        dont: ['조건을 숨겨 두었다가 오류 문구로 처음 알리지 않는다'],
+      },
+    ],
+    usage: [
+      { id: 'login-form', title: '로그인', note: '이메일 다음 칸. current-password로 비밀번호 관리자가 채운다' },
+      { id: 'change-password', title: '비밀번호 변경', note: '현재 비밀번호와 새 비밀번호를 나눠 받는다' },
+    ],
+    cases: [
+      { id: 'invalid', title: '오류인 경우', note: '테두리가 destructive 색으로 바뀌고 오류 문구가 도움말 자리를 대신한다' },
+      { id: 'disabled', title: '비활성인 경우', note: '토글도 함께 막혀 값을 펼칠 수 없다' },
+      { id: 'narrow-screen', title: '좁은 화면', note: '부모를 채우고 토글은 오른쪽 끝에 붙어 있다' },
+    ],
+    verified: false,
+  },
+  {
     id: 'radio',
     name: 'Radio',
     aliases: ['라디오', '단일 선택', 'radio group'],
@@ -2899,7 +2974,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.29.0',
     purpose: '관련된 내용을 하나의 틀로 묶어 보인다. 안쪽 구획은 Separator로 나눈다.',
     anatomy: [
       { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리·배경·그림자' },
@@ -4438,7 +4513,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.29.0',
     purpose: '흐름을 멈추고 확인이나 입력을 받는다.',
     anatomy: [
       {
@@ -4499,6 +4574,11 @@ export const components: ComponentMeta[] = [
     ],
     cases: [
       { id: 'long-body', title: '본문이 긴 경우', note: '컨테이너는 늘어나지 않고 본문 안에서 세로로 스크롤된다' },
+      {
+        id: 'taller-than-screen',
+        title: '화면보다 긴 경우',
+        note: '컨테이너가 화면 높이에서 멈추고 컨테이너 전체가 세로로 스크롤된다. 가로 스크롤은 생기지 않는다',
+      },
       { id: 'form-inside', title: '안에 폼이 있는 경우', note: '바깥 클릭으로 닫히지 않고 취소 버튼으로만 닫힌다' },
       { id: 'stacked-dialogs', title: '겹쳐 열리는 경우', note: '안쪽 Dialog가 위에 쌓이고 닫으면 바깥 Dialog로 돌아간다' },
       { id: 'narrow-screen', title: '좁은 화면', note: '가장자리에 여백을 두고 너비를 채운다' },

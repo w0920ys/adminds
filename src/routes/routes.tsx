@@ -37,6 +37,7 @@ import { FieldPage } from '@/routes/components/FieldPage'
 import { FileUploadPage } from '@/routes/components/FileUploadPage'
 import { InputPage } from '@/routes/components/InputPage'
 import { InputGroupPage } from '@/routes/components/InputGroupPage'
+import { PasswordInputPage } from '@/routes/components/PasswordInputPage'
 import { ItemPage } from '@/routes/components/ItemPage'
 import { MenubarPage } from '@/routes/components/MenubarPage'
 import { PageHeaderPage } from '@/routes/components/PageHeaderPage'
@@ -118,6 +119,7 @@ export const routes: RouteObject[] = [
           { path: 'toggle-group', element: <ToggleGroupPage /> },
           { path: 'input', element: <InputPage /> },
           { path: 'input-group', element: <InputGroupPage /> },
+          { path: 'password-input', element: <PasswordInputPage /> },
           { path: 'item', element: <ItemPage /> },
           { path: 'field', element: <FieldPage /> },
           { path: 'file-upload', element: <FileUploadPage /> },
