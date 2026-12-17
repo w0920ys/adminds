@@ -38,7 +38,7 @@
     },
     {
       "name": "chart",
-      "type": "registry:lib",
+      "type": "registry:ui",
       "title": "Chart",
       "dependencies": [
         "recharts"
@@ -50,7 +50,7 @@
       "files": [
         {
           "path": "src/components/ui/chart.tsx",
-          "type": "registry:lib"
+          "type": "registry:ui"
         }
       ]
     },

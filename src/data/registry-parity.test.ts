@@ -20,6 +20,9 @@ const registryItems = registryJson.items as {
 }[]
 const uiNames = new Set(registryItems.filter((i) => i.type === 'registry:ui').map((i) => i.name))
 
+/** 문서 페이지 없이 다른 컴포넌트가 가져다 쓰는 공용 ui 항목 */
+const SHARED_UI = ['chart']
+
 /*
  * 파일을 node:fs가 아니라 Vite의 ?raw glob으로 읽는다. 이 파일은 src 아래라
  * tsconfig.app.json이 타입을 검사하는데 거기에는 node 타입이 없다(types는
@@ -72,7 +75,7 @@ describe('registry.ts와 registry.json', () => {
 
   it('모든 registry:ui 항목이 문서 컴포넌트를 갖는다', () => {
     const componentIds = new Set(components.map((c) => c.id))
-    const orphaned = [...uiNames].filter((name) => !componentIds.has(name))
+    const orphaned = [...uiNames].filter((name) => !componentIds.has(name) && !SHARED_UI.includes(name))
     expect(orphaned, 'registry.ts에 없는 registry:ui 항목').toEqual([])
   })
 
@@ -345,6 +348,6 @@ describe('registry.json의 registryDependencies', () => {
 
   it('견줄 항목이 실제로 있다', () => {
     // uiItems가 비면 위 둘은 아무것도 하지 않고 통과한다.
-    expect(uiItems.length).toBe(components.length)
+    expect(uiItems.length).toBe(components.length + SHARED_UI.length)
   })
 })
