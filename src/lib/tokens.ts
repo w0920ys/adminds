@@ -21,6 +21,26 @@ export function parseTokenNames(cssText: string, prefix: string): string[] {
   return [...found]
 }
 
+/** Palette 층의 hue. tokens.css의 :root 원시 변수와 Palette 매핑 블록이 같은 목록을 쓴다 */
+export const PALETTE_HUES = ['neutral', 'blue', 'teal', 'emerald', 'amber', 'red', 'violet'] as const
+
+const PALETTE_COLOR = new RegExp(`^--color-(${PALETTE_HUES.join('|')})-\\d+$`)
+
+/**
+ * Tailwind 기본 팔레트를 덮어쓰는 Palette 매핑(--color-red-50 등)인가.
+ * 이름이 --color-로 시작하지만 역할이 없는 원시 값이라, 역할 토큰을 늘어놓는 문서는
+ * 이것을 걸러 낸다. --color-chart-1·--color-neutral-subtle처럼 단계 숫자로 끝나지
+ * 않거나 hue 이름이 아닌 것은 해당하지 않는다.
+ */
+export function isPaletteColor(cssVar: string): boolean {
+  return PALETTE_COLOR.test(cssVar)
+}
+
+/** --color- 토큰 중 역할 토큰만 뽑는다 — Palette 매핑은 뺀다 */
+export function parseRoleColorNames(cssText: string): string[] {
+  return parseTokenNames(cssText, '--color-').filter((name) => !isPaletteColor(name))
+}
+
 /**
  * CSS 텍스트에서 주어진 이름의 선언값을 뽑는다. 없으면 빈 문자열이다.
  *

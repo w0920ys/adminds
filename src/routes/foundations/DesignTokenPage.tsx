@@ -3,7 +3,7 @@ import tokensCss from '@/styles/tokens.css?raw'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { TokenTable } from '@/components/docs/TokenTable'
-import { parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
+import { parseRoleColorNames, parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
 
 /**
  * 접두사별 토큰 묶음. 이름은 tokens.css에서 파싱하고 값은 실측하므로
@@ -23,7 +23,7 @@ const GROUPS: TokenGroup[] = [
     prefix: '--color-',
     note: '배경, 글자, 선, 상태의 역할별 색입니다. 라이트와 다크가 같은 이름을 쓰고 값만 다릅니다.',
     caution: '이름에 annotation이 들어간 토큰은 이 문서 사이트의 주석 전용입니다. 표에 함께 나오지만 제품 UI에는 쓰지 않습니다.',
-    names: parseTokenNames(tokensCss, '--color-'),
+    names: parseRoleColorNames(tokensCss),
   },
   {
     prefix: '--radius-',

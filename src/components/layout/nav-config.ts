@@ -53,15 +53,15 @@ export const sections: NavSection[] = [
     to: '/foundations',
     items: [
       { to: '/foundations', label: 'Overview', summary: '컴포넌트보다 먼저 합의하는 것들', updatedAt: '2026-08-29' },
-      { to: '/foundations/design-token', label: 'Design Token', summary: '토큰의 층과 이름 규칙, 전체 목록', updatedAt: '2026-08-29' },
+      { to: '/foundations/design-token', label: 'Design Token', summary: '토큰의 층과 이름 규칙, 전체 목록', updatedAt: '2026-12-17' },
       {
         to: '/foundations/color',
         label: 'Color',
         summary: '역할 기반 시맨틱 색 토큰과 라이트·다크 대응',
-        updatedAt: '2026-08-29',
+        updatedAt: '2026-12-17',
         children: [
-          { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', updatedAt: '2026-08-29' },
-          { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', updatedAt: '2026-08-29' },
+          { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', updatedAt: '2026-12-17' },
+          { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', updatedAt: '2026-12-17' },
         ],
       },
       { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', updatedAt: '2026-08-29' },
@@ -145,7 +145,7 @@ export const sections: NavSection[] = [
         items: [
           { to: '/components/chart-area', label: 'Chart Area', updatedAt: '2026-08-29' },
           { to: '/components/chart-bar', label: 'Chart Bar', updatedAt: '2026-08-29' },
-          { to: '/components/chart-funnel', label: 'Chart Funnel', updatedAt: '2026-08-30' },
+          { to: '/components/chart-funnel', label: 'Chart Funnel', updatedAt: '2026-12-17' },
           { to: '/components/chart-line', label: 'Chart Line', updatedAt: '2026-08-29' },
           { to: '/components/chart-pie', label: 'Chart Pie', updatedAt: '2026-08-29' },
           { to: '/components/chart-radar', label: 'Chart Radar', updatedAt: '2026-08-29' },

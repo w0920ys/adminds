@@ -1,0 +1,22 @@
+/* adminds 블로그 도식 공통 스타일. 기준은 SKILL.md를 따른다 */
+/* 글자: adminds 타입 스케일 text-14 0.875rem/1.5rem, text-16 1rem/1.75rem. 굵기는 600(이름, 값)과 400(설명, 항목, 열 머리) 두 단계 */
+body{margin:0;background:var(--background);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif;color:var(--foreground)}
+.fig{width:720px;box-sizing:border-box;padding:28px 24px}
+
+/* 단계 카드: 면으로만 구분하고 선은 쓰지 않는다 */
+.step{border-radius:10px;padding:14px 16px;background:var(--neutral-subtle)}
+.txt{font-size:1rem;line-height:1.75rem;font-weight:600;word-break:keep-all}
+
+/* 번호: 카드 안 번호가 하나면 마침표 없이 숫자만. 칸 폭을 고정해 이름 시작점을 맞춘다 */
+.line{display:grid;grid-template-columns:1.25rem 1fr;align-items:baseline}
+.line .num{font-size:1rem;line-height:1.75rem;font-weight:600;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+
+/* 강조: 한 장에 하나. 면과 글자색을 같이 바꾸고, 글자는 팔레트 800으로 면 위 7:1 이상 */
+.key{background:var(--info-subtle)} .key .txt,.key .line .num{color:var(--blue-800)}
+.bad{background:var(--destructive-subtle)} .bad .txt,.bad .line .num{color:var(--red-800)}
+
+/* 칸 제목과 불릿 목록: 불릿은 지름 6 원으로 그려 크기를 맞춘다 */
+.h{font-size:1rem;line-height:1.75rem;font-weight:600;word-break:keep-all}
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-left:16px;font-size:1rem;line-height:1.75rem;font-weight:400;word-break:keep-all}
+ul.dots li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:currentColor}

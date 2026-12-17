@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseTokenNames, parseTokenValue } from '@/lib/tokens'
+import { isPaletteColor, parseRoleColorNames, parseTokenNames, parseTokenValue } from '@/lib/tokens'
 
 const SAMPLE = `
 :root {
@@ -61,5 +61,37 @@ describe('parseTokenValue', () => {
 
   it('같은 이름이 두 번 나오면 먼저 온 선언을 쓴다', () => {
     expect(parseTokenValue('--a: 1px; --a: 2px;', '--a')).toBe('1px')
+  })
+})
+
+/*
+ * tokens.css의 Palette 매핑(--color-red-50 등)은 Tailwind 기본 팔레트를 덮어쓰려고
+ * --color- 이름을 쓰지만 역할 토큰이 아니다. 역할 토큰 목록에 섞이면 Color·Color Role
+ * 문서의 견본이 77개 늘어난다.
+ */
+describe('isPaletteColor', () => {
+  it('Palette hue와 단계 숫자로 된 이름을 잡는다', () => {
+    expect(isPaletteColor('--color-red-50')).toBe(true)
+    expect(isPaletteColor('--color-neutral-950')).toBe(true)
+    expect(isPaletteColor('--color-emerald-500')).toBe(true)
+  })
+
+  it('역할 토큰은 잡지 않는다', () => {
+    expect(isPaletteColor('--color-chart-1')).toBe(false)
+    expect(isPaletteColor('--color-chart-seq-1')).toBe(false)
+    expect(isPaletteColor('--color-neutral-subtle')).toBe(false)
+    expect(isPaletteColor('--color-neutral-on-tint')).toBe(false)
+    expect(isPaletteColor('--color-destructive')).toBe(false)
+  })
+
+  it('Palette에 없는 hue는 잡지 않는다', () => {
+    expect(isPaletteColor('--color-orange-500')).toBe(false)
+  })
+})
+
+describe('parseRoleColorNames', () => {
+  it('--color- 토큰에서 Palette 매핑을 뺀다', () => {
+    const css = '--color-primary: var(--primary); --color-red-50: var(--red-50); --color-chart-1: var(--chart-1);'
+    expect(parseRoleColorNames(css)).toEqual(['--color-primary', '--color-chart-1'])
   })
 })
