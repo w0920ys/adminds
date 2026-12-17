@@ -41,6 +41,7 @@ export const releases: Release[] = [
       { target: 'Foundations / Color', type: 'New', note: "'도식' 절을 더했어요. 선 없이 면과 글자색 짝 세 가지(파랑, 빨강, 회색)만 쓰고, 글자는 면 위 7:1 이상이에요." },
       { target: 'Docs', type: 'New', note: '도식 기준 스킬을 skills/adminds-diagram/에 남겼어요.' },
       { target: 'Components / Chart Funnel', type: 'Updated', note: '단계 색을 순차형으로 바꿨어요.' },
+      { target: 'Components / Chart Funnel', type: 'Fixed', note: '흰 라벨이 4.5:1에 못 미치는 옅은 단계에서만 라벨을 진한 글자로 바꿔요.' },
     ],
     requests: [],
     reviewItems: [],

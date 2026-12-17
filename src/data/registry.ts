@@ -4042,7 +4042,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.28.0',
     purpose: '여러 단계를 거치며 줄어드는 값을 보인다. 어디서 많이 빠지는지, 처음부터 끝까지 몇 %가 남는지를 함께 본다.',
     anatomy: [],
     properties: [],

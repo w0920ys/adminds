@@ -15,8 +15,9 @@ import type { ChartConfig } from '@/components/ui/chart'
  * 단계 색은 범주형(--chart-N)이 아니라 순차형(--chart-seq-N)이다 — 퍼널의 단계는
  * 서로 다른 범주가 아니라 한 흐름의 순서라 한 색의 진하기로 읽는다. 첫 단계를
  * 가장 진한 --chart-seq-6에 두고 한 단계씩 옅어진다. 숫자가 클수록 배경에서
- * 멀어지도록 라이트·다크가 따로 잡혀 있어 도형 안 글자(fill-background)는 양쪽에서
- * 진한 단계일수록 대비가 높다.
+ * 멀어지도록 라이트·다크가 따로 잡혀 있다. 도형 안 글자는 기본이 --background이고,
+ * 그 대비가 4.5:1에 못 미치는 옅은 단계(라이트의 --chart-seq-3)에서만 ChartFunnel이
+ * --foreground로 바꾼다.
  */
 const SPIN_CONFIG: ChartConfig = {
   세션: { label: '세션', color: 'var(--chart-seq-6)' },
