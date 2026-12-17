@@ -185,8 +185,8 @@
    * warning=amber, destructive=red, annotation=violet, neutral=neutral.
    *
    * 이 면 위에 *-on-tint 글자를 얹으면 라이트 4.53~5.26:1(warning이 가장 빠듯),
-   * 다크 5.58~9.32:1이다. 도식에서 쓰는 글자색(Palette 700, 다크 200)은 같은 면
-   * 위에서 라이트 5.3~5.5:1, 다크 11.8~11.9:1이다. annotation-subtle·-border는
+   * 다크 5.58~9.32:1이다. 도식에서 쓰는 글자색(Palette 800, 다크 200)은 같은 면
+   * 위에서 라이트 8.0~8.4:1, 다크 11.8~11.9:1이다. annotation-subtle·-border는
    * --annotation처럼 문서 전용이다(바로 아래 주석).
    */
   --info-subtle: var(--blue-100);
