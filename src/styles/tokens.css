@@ -14,6 +14,103 @@
    그 스타일을 강제로 받는다. */
 @custom-variant dragging (&[data-dragging='true'], .state-dragging &);
 
+/*
+ * Palette 층 — 저채도 원시 색 7 hue × 11단계. 역할이 없는 값이라 라이트·다크에서
+ * 같고, 컴포넌트는 이 값을 직접 쓰지 않고 아래 역할 토큰을 거친다.
+ *
+ * 값은 oklch로 정했다. hue는 neutral 0(무채색), blue 255, teal 190, emerald 150,
+ * amber 80, red 25, violet 295. 단계별 명도·채도(L/C)는 50 .975/.012,
+ * 100 .955/.03, 200 .90/.05, 300 .83/.07, 400 .75/.09, 500 .67/.10, 600 .60/.10,
+ * 700 .50/.09, 800 .40/.075, 900 .30/.06, 950 .25/.03이다. sRGB 밖으로 나가는
+ * 칸은 명도와 hue를 두고 채도만 낮췄다(blue 50~200, teal 700~900, red·violet 100).
+ * 주석의 hex는 그 oklch를 sRGB로 옮긴 값이다.
+ *
+ * 이 이름은 Tailwind 기본 팔레트의 같은 이름(bg-red-50 등)을 덮어쓴다 — 아래
+ * Palette 매핑 @theme inline 블록 참고. 원시 변수를 :root에 따로 두는 이유는,
+ * 이 파일 하나만 가져간 곳(블로그 도식 HTML 등)에서도 Tailwind 없이
+ * var(--red-100)처럼 바로 쓰게 하기 위해서다. @theme 안의 변수는 유틸리티가
+ * 실제로 쓰일 때만 내보내지지만 :root의 선언은 항상 남는다.
+ */
+:root {
+  --neutral-50: oklch(0.975 0 0); /* #f7f7f7 */
+  --neutral-100: oklch(0.955 0 0); /* #f0f0f0 */
+  --neutral-200: oklch(0.9 0 0); /* #dedede */
+  --neutral-300: oklch(0.83 0 0); /* #c7c7c7 */
+  --neutral-400: oklch(0.75 0 0); /* #aeaeae */
+  --neutral-500: oklch(0.67 0 0); /* #959595 */
+  --neutral-600: oklch(0.6 0 0); /* #808080 */
+  --neutral-700: oklch(0.5 0 0); /* #636363 */
+  --neutral-800: oklch(0.4 0 0); /* #484848 */
+  --neutral-900: oklch(0.3 0 0); /* #2e2e2e */
+  --neutral-950: oklch(0.25 0 0); /* #222222 */
+  --blue-50: oklch(0.975 0.01 255); /* #f2f7fe */
+  --blue-100: oklch(0.955 0.02 255); /* #e7f1fe */
+  --blue-200: oklch(0.9 0.048 255); /* #c9e0fe */
+  --blue-300: oklch(0.83 0.07 255); /* #a9caf5 */
+  --blue-400: oklch(0.75 0.09 255); /* #87b1e6 */
+  --blue-500: oklch(0.67 0.1 255); /* #6a98d2 */
+  --blue-600: oklch(0.6 0.1 255); /* #5682bb */
+  --blue-700: oklch(0.5 0.09 255); /* #3e6596 */
+  --blue-800: oklch(0.4 0.075 255); /* #2a496f */
+  --blue-900: oklch(0.3 0.06 255); /* #182e4b */
+  --blue-950: oklch(0.25 0.03 255); /* #182230 */
+  --teal-50: oklch(0.975 0.012 190); /* #eefaf8 */
+  --teal-100: oklch(0.955 0.03 190); /* #daf7f4 */
+  --teal-200: oklch(0.9 0.05 190); /* #b9e9e5 */
+  --teal-300: oklch(0.83 0.07 190); /* #91d6d1 */
+  --teal-400: oklch(0.75 0.09 190); /* #62c0ba */
+  --teal-500: oklch(0.67 0.1 190); /* #37a9a3 */
+  --teal-600: oklch(0.6 0.1 190); /* #14938d */
+  --teal-700: oklch(0.5 0.086 190); /* #02736e */
+  --teal-800: oklch(0.4 0.069 190); /* #005350 */
+  --teal-900: oklch(0.3 0.052 190); /* #003634 */
+  --teal-950: oklch(0.25 0.03 190); /* #0e2625 */
+  --emerald-50: oklch(0.975 0.012 150); /* #f1f9f3 */
+  --emerald-100: oklch(0.955 0.03 150); /* #e3f6e6 */
+  --emerald-200: oklch(0.9 0.05 150); /* #c8e8cd */
+  --emerald-300: oklch(0.83 0.07 150); /* #a8d5b0 */
+  --emerald-400: oklch(0.75 0.09 150); /* #84be90 */
+  --emerald-500: oklch(0.67 0.1 150); /* #66a774 */
+  --emerald-600: oklch(0.6 0.1 150); /* #519160 */
+  --emerald-700: oklch(0.5 0.09 150); /* #397247 */
+  --emerald-800: oklch(0.4 0.075 150); /* #265331 */
+  --emerald-900: oklch(0.3 0.06 150); /* #14361d */
+  --emerald-950: oklch(0.25 0.03 150); /* #17261a */
+  --amber-50: oklch(0.975 0.012 80); /* #fbf6ee */
+  --amber-100: oklch(0.955 0.03 80); /* #fbeeda */
+  --amber-200: oklch(0.9 0.05 80); /* #f0dbb9 */
+  --amber-300: oklch(0.83 0.07 80); /* #e0c394 */
+  --amber-400: oklch(0.75 0.09 80); /* #cca86a */
+  --amber-500: oklch(0.67 0.1 80); /* #b58e48 */
+  --amber-600: oklch(0.6 0.1 80); /* #9f7932 */
+  --amber-700: oklch(0.5 0.09 80); /* #7e5d1d */
+  --amber-800: oklch(0.4 0.075 80); /* #5d420e */
+  --amber-900: oklch(0.3 0.06 80); /* #3d2a02 */
+  --amber-950: oklch(0.25 0.03 80); /* #292010 */
+  --red-50: oklch(0.975 0.012 25); /* #fff4f3 */
+  --red-100: oklch(0.955 0.022 25); /* #ffebe9 */
+  --red-200: oklch(0.9 0.05 25); /* #fed2cd */
+  --red-300: oklch(0.83 0.07 25); /* #f2b6b1 */
+  --red-400: oklch(0.75 0.09 25); /* #e19891 */
+  --red-500: oklch(0.67 0.1 25); /* #cc7c76 */
+  --red-600: oklch(0.6 0.1 25); /* #b46762 */
+  --red-700: oklch(0.5 0.09 25); /* #904d49 */
+  --red-800: oklch(0.4 0.075 25); /* #6a3633 */
+  --red-900: oklch(0.3 0.06 25); /* #47211e */
+  --red-950: oklch(0.25 0.03 25); /* #2f1c1a */
+  --violet-50: oklch(0.975 0.012 295); /* #f7f5fe */
+  --violet-100: oklch(0.955 0.022 295); /* #f1eefe */
+  --violet-200: oklch(0.9 0.05 295); /* #e0d8fd */
+  --violet-300: oklch(0.83 0.07 295); /* #cabff1 */
+  --violet-400: oklch(0.75 0.09 295); /* #b2a3e1 */
+  --violet-500: oklch(0.67 0.1 295); /* #9a89cc */
+  --violet-600: oklch(0.6 0.1 295); /* #8574b6 */
+  --violet-700: oklch(0.5 0.09 295); /* #675891 */
+  --violet-800: oklch(0.4 0.075 295); /* #4b3f6c */
+  --violet-900: oklch(0.3 0.06 295); /* #302749 */
+  --violet-950: oklch(0.25 0.03 295); /* #231f2f */
+}
+
 :root {
   --radius: 0.5rem;
 
@@ -82,6 +179,30 @@
   --destructive-on-tint: oklch(0.496 0.245 27.325);
 
   /*
+   * 상태색의 옅은 면(-subtle)과 선(-border). 상태색 자신(--info 등)과 *-on-tint는
+   * 그대로 두고, 면과 선만 위 Palette의 저채도 단계를 가리킨다 — 라이트는 면 100 ·
+   * 선 600, 다크는 면 950 · 선 400. 대응 hue는 info=blue, success=emerald,
+   * warning=amber, destructive=red, annotation=violet, neutral=neutral.
+   *
+   * 이 면 위에 *-on-tint 글자를 얹으면 라이트 4.53~5.26:1(warning이 가장 빠듯),
+   * 다크 5.58~9.32:1이다. 도식에서 쓰는 글자색(Palette 700, 다크 200)은 같은 면
+   * 위에서 라이트 5.3~5.5:1, 다크 11.8~11.9:1이다. annotation-subtle·-border는
+   * --annotation처럼 문서 전용이다(바로 아래 주석).
+   */
+  --info-subtle: var(--blue-100);
+  --info-border: var(--blue-600);
+  --success-subtle: var(--emerald-100);
+  --success-border: var(--emerald-600);
+  --warning-subtle: var(--amber-100);
+  --warning-border: var(--amber-600);
+  --destructive-subtle: var(--red-100);
+  --destructive-border: var(--red-600);
+  --annotation-subtle: var(--violet-100);
+  --annotation-border: var(--violet-600);
+  --neutral-subtle: var(--neutral-100);
+  --neutral-border: var(--neutral-600);
+
+  /*
    * 문서 주석 전용. 제품 UI에는 쓰지 않는다 — 컴포넌트 색과 절대 겹치지 않아야 한다.
    * annotation-muted는 Anatomy의 좁은 화면 번호 배지(bg-annotation-muted
    * text-background)에서 흰 글자를 얹는 바탕으로도 쓰인다 — 원래 명도(0.7)로는
@@ -90,37 +211,49 @@
    */
   --annotation: oklch(0.55 0.22 285);
   /*
-   * 범주형(categorical) 시리즈 색 6개. "차트마다 색이 다르게 보인다"는
-   * 지적을 조사해 보니 실은 색상값(chart-N)은 모든 차트에서 이미 같았고
-   * — Area(fillOpacity 0.4)·Radar(0.6)만 반투명이라 흰/검 배경과 섞여
-   * 옅게 보였을 뿐이었다(그 문제는 각 chart-*.tsx의 fillOpacity 자체를
-   * 손보는 게 맞는 별개 사안이다). 이 6색 자체를 파란 계열로 통일해
-   * 달라는 요청을 받아 원래의 다색(orange·pink·lime 등 상태색과 가까운
-   * 색 포함) 팔레트를 버리고 단일 hue(OKLCH H≈260, 진짜 파랑)로 바꿨다.
+   * 범주형(categorical) 시리즈 색 6개 — 파랑·초록·보라·황토·장미·청록 순서다.
+   * 채도는 모두 C 0.11 안팎으로 맞추고 명도를 일부러 지그재그로 벌렸다. 명도를
+   * 모두 맞춘 안은 색각 이상 구별(ΔE 2.8)과 정상 시각 구별(14.1)에서 기준에
+   * 못 미쳤다. dataviz 스킬의 검증 스크립트(validate_palette.js)로 확인한 값은
+   * 라이트 CVD 15.3 / 정상 시각 25.7, 다크 11.4 / 20.0으로 모두 통과다.
    *
-   * dataviz 스킬의 validate_palette.js로 확인한 사실: sRGB 감마럿에서
-   * 같은 hue 안의 6단계는 명도(L)만으로 벌려야 하는데, 인접 항목을
-   * 명도 순으로 나란히 두면 정상시각에서도 거의 안 갈린다(ΔE 6대,
-   * 기준 15). 그래서 배열 순서를 명도가 지그재그로 뛰게 짰다(1→4→2→5→3→6
-   * 명도 순) — 그 상태로도 라이트는 CVD 분리만 겨우 넘고(ΔE 10.5,
-   * 기준 6~8) 정상시각 하한(11.7 < 15)은 못 넘는다. 다크는 명도 밴드
-   * 자체가 좁아(0.48~0.67, 라이트는 0.43~0.77) 더 타이트하다(CVD 5.9,
-   * 정상시각 7.1 — 둘 다 기준 미달). 원래의 다색 팔레트는 이 검증을 전부
-   * 통과했었다 — 이번 교체는 "구별력보다 색상 통일이 우선"이라는 요청을
-   * 그대로 받아들인 트레이드오프다. 계열이 둘 이상인 차트(Area stacked,
-   * Radar multiple, Pie 등)는 legend·tooltip으로 색과 라벨을 반드시
-   * 함께 보여야 한다 — 색만으로는 구별이 어렵다.
+   * Palette의 선·강조 채도 상한(C 0.10)과 달리 이 6색만 C 0.11이다 — 검증
+   * 스크립트의 채도 하한이 0.10이라 그 아래는 회색으로 읽힌다고 판정한다.
+   * 그래서 Palette 단계를 가리키지 않고 hex를 그대로 적는다.
+   *
+   * 배경 대비가 3:1에 못 미치는 색이 있다(흰 배경 위 라이트 2·4·6, 카드 위 다크 1·5). 색만으로
+   * 값을 읽게 두지 않고 범례·값 라벨을 반드시 함께 둔다.
+   *
+   * -subtle은 같은 시리즈의 옅은 면(강조 구간·선택 배경 등)이다. 명도는 라이트
+   * Palette 100, 다크 950 언저리다.
    *
    * 상태색(info/success/warning/destructive)은 상태 표현에 예약돼 있어
    * 시리즈 색으로 재사용하지 않는다. 순서는 고정이고 절대 순환하지
    * 않는다(7번째 시리즈부터는 호출부가 "기타"로 접는다).
    */
-  --chart-1: #034ab1;
-  --chart-2: #327efa;
-  --chart-3: #0659d0;
-  --chart-4: #5593fb;
-  --chart-5: #0a68f1;
-  --chart-6: #679ef8;
+  --chart-1: #3a6aa7;
+  --chart-2: #7fb673;
+  --chart-3: #7f6cb4;
+  --chart-4: #d7a459;
+  --chart-5: #924666;
+  --chart-6: #18a7a1;
+  --chart-1-subtle: #e7f1fe;
+  --chart-2-subtle: #e6f6e3;
+  --chart-3-subtle: #f1eefe;
+  --chart-4-subtle: #fceedb;
+  --chart-5-subtle: #feeaf1;
+  --chart-6-subtle: #daf7f4;
+  /*
+   * 순차형(sequential) 6단계 — 크기·순서를 한 색의 진하기로 읽는 차트(Funnel 등)에
+   * 쓴다. 라이트는 Palette blue 400→900, 다크는 blue 800→300으로, 숫자가 클수록
+   * 배경에서 멀어진다(눈에 더 띈다). 순차형 검증 통과.
+   */
+  --chart-seq-1: var(--blue-400);
+  --chart-seq-2: var(--blue-500);
+  --chart-seq-3: var(--blue-600);
+  --chart-seq-4: var(--blue-700);
+  --chart-seq-5: var(--blue-800);
+  --chart-seq-6: var(--blue-900);
   --annotation-muted: oklch(0.573 0.14 285);
 }
 
@@ -172,16 +305,42 @@
   --warning-on-tint: var(--warning);
   --destructive-on-tint: var(--destructive);
 
+  /* 상태색의 옅은 면과 선 — 다크는 Palette 면 950 · 선 400 (위 :root 주석 참고) */
+  --info-subtle: var(--blue-950);
+  --info-border: var(--blue-400);
+  --success-subtle: var(--emerald-950);
+  --success-border: var(--emerald-400);
+  --warning-subtle: var(--amber-950);
+  --warning-border: var(--amber-400);
+  --destructive-subtle: var(--red-950);
+  --destructive-border: var(--red-400);
+  --annotation-subtle: var(--violet-950);
+  --annotation-border: var(--violet-400);
+  --neutral-subtle: var(--neutral-950);
+  --neutral-border: var(--neutral-400);
+
   --annotation: oklch(0.75 0.16 285);
   --annotation-muted: oklch(0.62 0.12 285);
 
-  /* 위 :root와 같은 이유(H≈260 단일 hue, 지그재그 명도)로 바꿨다 — 명도 밴드가 라이트보다 좁아(0.48~0.67) 더 타이트하다 */
-  --chart-1: #0c57c9;
-  --chart-2: #2275f9;
-  --chart-3: #0a5fdc;
-  --chart-4: #3b83fa;
-  --chart-5: #0a68f1;
-  --chart-6: #4f8ffa;
+  /* 위 :root와 같은 6색을 다크 배경에 맞춰 다시 잡았다 — 다크 검증 CVD 11.4 / 정상 시각 20.0 */
+  --chart-1: #3464a0;
+  --chart-2: #6da361;
+  --chart-3: #7763ab;
+  --chart-4: #ad7c2f;
+  --chart-5: #8c4061;
+  --chart-6: #0a938e;
+  --chart-1-subtle: #182230;
+  --chart-2-subtle: #1a2517;
+  --chart-3-subtle: #231f2f;
+  --chart-4-subtle: #2a2011;
+  --chart-5-subtle: #2d1c22;
+  --chart-6-subtle: #0e2625;
+  --chart-seq-1: var(--blue-800);
+  --chart-seq-2: var(--blue-700);
+  --chart-seq-3: var(--blue-600);
+  --chart-seq-4: var(--blue-500);
+  --chart-seq-5: var(--blue-400);
+  --chart-seq-6: var(--blue-300);
 }
 
 @theme inline {
@@ -214,6 +373,18 @@
   --color-success-on-tint: var(--success-on-tint);
   --color-warning-on-tint: var(--warning-on-tint);
   --color-destructive-on-tint: var(--destructive-on-tint);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-border: var(--info-border);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-border: var(--success-border);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-border: var(--warning-border);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-border: var(--destructive-border);
+  --color-annotation-subtle: var(--annotation-subtle);
+  --color-annotation-border: var(--annotation-border);
+  --color-neutral-subtle: var(--neutral-subtle);
+  --color-neutral-border: var(--neutral-border);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -322,8 +493,95 @@
 }
 
 /*
- * 위 --chart-N을 별도의 @theme inline 블록에 둔다 — 기존 블록에 합치지
- * 않는다. Tailwind v4는 @theme inline 토큰을, 그 이름으로 된 유틸리티
+ * Palette 매핑. Tailwind 기본 팔레트(tailwindcss/theme.css의 --color-red-50 등)를
+ * 위 :root의 저채도 값으로 덮어쓴다 — bg-red-50·text-blue-700 같은 유틸리티가
+ * 새 값을 쓴다. 이 7 hue 밖의 Tailwind 기본 색(orange·sky 등)은 덮어쓰지 않으므로
+ * 쓰지 않는다. 이 이름들은 역할 토큰이 아니라서 Color·Color Role·Design Token
+ * 문서의 토큰 목록에서는 뺀다(lib/tokens의 isPaletteColor).
+ */
+@theme inline {
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+  --color-neutral-950: var(--neutral-950);
+  --color-blue-50: var(--blue-50);
+  --color-blue-100: var(--blue-100);
+  --color-blue-200: var(--blue-200);
+  --color-blue-300: var(--blue-300);
+  --color-blue-400: var(--blue-400);
+  --color-blue-500: var(--blue-500);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-blue-800: var(--blue-800);
+  --color-blue-900: var(--blue-900);
+  --color-blue-950: var(--blue-950);
+  --color-teal-50: var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+  --color-teal-950: var(--teal-950);
+  --color-emerald-50: var(--emerald-50);
+  --color-emerald-100: var(--emerald-100);
+  --color-emerald-200: var(--emerald-200);
+  --color-emerald-300: var(--emerald-300);
+  --color-emerald-400: var(--emerald-400);
+  --color-emerald-500: var(--emerald-500);
+  --color-emerald-600: var(--emerald-600);
+  --color-emerald-700: var(--emerald-700);
+  --color-emerald-800: var(--emerald-800);
+  --color-emerald-900: var(--emerald-900);
+  --color-emerald-950: var(--emerald-950);
+  --color-amber-50: var(--amber-50);
+  --color-amber-100: var(--amber-100);
+  --color-amber-200: var(--amber-200);
+  --color-amber-300: var(--amber-300);
+  --color-amber-400: var(--amber-400);
+  --color-amber-500: var(--amber-500);
+  --color-amber-600: var(--amber-600);
+  --color-amber-700: var(--amber-700);
+  --color-amber-800: var(--amber-800);
+  --color-amber-900: var(--amber-900);
+  --color-amber-950: var(--amber-950);
+  --color-red-50: var(--red-50);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+  --color-red-800: var(--red-800);
+  --color-red-900: var(--red-900);
+  --color-red-950: var(--red-950);
+  --color-violet-50: var(--violet-50);
+  --color-violet-100: var(--violet-100);
+  --color-violet-200: var(--violet-200);
+  --color-violet-300: var(--violet-300);
+  --color-violet-400: var(--violet-400);
+  --color-violet-500: var(--violet-500);
+  --color-violet-600: var(--violet-600);
+  --color-violet-700: var(--violet-700);
+  --color-violet-800: var(--violet-800);
+  --color-violet-900: var(--violet-900);
+  --color-violet-950: var(--violet-950);
+}
+
+/*
+ * 위 --chart-N(과 --chart-N-subtle·--chart-seq-N)을 별도의 @theme inline
+ * 블록에 둔다 — 기존 블록에 합치지 않는다. Tailwind v4는 @theme inline 토큰을, 그 이름으로 된 유틸리티
  * 클래스(예: bg-chart-2)를 코드 어딘가에서 실제로 써야만 최종 CSS로
  * 방출한다. 아래 차트 컴포넌트들은 색을 recharts SVG에 var(--chart-N)로
  * 직접 물리고 bg-chart-N 같은 유틸리티 클래스로는 쓰지 않으므로, 합쳤을
@@ -331,7 +589,8 @@
  * 우연히 다른 경로로 살아남아 시리즈 절반이 무색으로 렌더되는 사고를
  * momeokji-admin에서 이미 겪었다(원본 chart-tokens.css 주석 참고). 이
  * 블록은 나중에 누군가 bg-chart-N 유틸리티를 직접 쓰고 싶을 때를 위한
- * 자리만 남겨 둔다 — 지금 코드 경로는 위 원시 --chart-N을 직접 참조한다.
+ * 자리만 남겨 둔다 — 지금 코드 경로는 위 원시 --chart-N·--chart-seq-N을
+ * 직접 참조한다(Funnel의 단계 색도 var(--chart-seq-N)이다).
  */
 @theme inline {
   --color-chart-1: var(--chart-1);
@@ -340,6 +599,18 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-chart-6: var(--chart-6);
+  --color-chart-1-subtle: var(--chart-1-subtle);
+  --color-chart-2-subtle: var(--chart-2-subtle);
+  --color-chart-3-subtle: var(--chart-3-subtle);
+  --color-chart-4-subtle: var(--chart-4-subtle);
+  --color-chart-5-subtle: var(--chart-5-subtle);
+  --color-chart-6-subtle: var(--chart-6-subtle);
+  --color-chart-seq-1: var(--chart-seq-1);
+  --color-chart-seq-2: var(--chart-seq-2);
+  --color-chart-seq-3: var(--chart-seq-3);
+  --color-chart-seq-4: var(--chart-seq-4);
+  --color-chart-seq-5: var(--chart-seq-5);
+  --color-chart-seq-6: var(--chart-seq-6);
 }
 
 /*

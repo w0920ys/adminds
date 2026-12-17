@@ -5,10 +5,10 @@ import { CopyValue } from '@/components/docs/CopyValue'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { toHex } from '@/lib/color'
-import { parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
+import { parseRoleColorNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
 
-const COLOR_NAMES = parseTokenNames(tokensCss, '--color-')
+const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
 /**
  * Tailwind는 소스에 그대로 등장한 클래스만 생성한다. 동적 조합은 만들어지지 않으므로
@@ -34,37 +34,37 @@ const PALETTE: { hue: string; note: string; steps: { step: string; className: st
     ],
   },
   {
-    hue: 'red',
-    note: '위험',
+    hue: 'blue',
+    note: '안내',
     steps: [
-      { step: '50', className: 'bg-red-50' },
-      { step: '100', className: 'bg-red-100' },
-      { step: '200', className: 'bg-red-200' },
-      { step: '300', className: 'bg-red-300' },
-      { step: '400', className: 'bg-red-400' },
-      { step: '500', className: 'bg-red-500' },
-      { step: '600', className: 'bg-red-600' },
-      { step: '700', className: 'bg-red-700' },
-      { step: '800', className: 'bg-red-800' },
-      { step: '900', className: 'bg-red-900' },
-      { step: '950', className: 'bg-red-950' },
+      { step: '50', className: 'bg-blue-50' },
+      { step: '100', className: 'bg-blue-100' },
+      { step: '200', className: 'bg-blue-200' },
+      { step: '300', className: 'bg-blue-300' },
+      { step: '400', className: 'bg-blue-400' },
+      { step: '500', className: 'bg-blue-500' },
+      { step: '600', className: 'bg-blue-600' },
+      { step: '700', className: 'bg-blue-700' },
+      { step: '800', className: 'bg-blue-800' },
+      { step: '900', className: 'bg-blue-900' },
+      { step: '950', className: 'bg-blue-950' },
     ],
   },
   {
-    hue: 'amber',
-    note: '경고',
+    hue: 'teal',
+    note: '보조 범주',
     steps: [
-      { step: '50', className: 'bg-amber-50' },
-      { step: '100', className: 'bg-amber-100' },
-      { step: '200', className: 'bg-amber-200' },
-      { step: '300', className: 'bg-amber-300' },
-      { step: '400', className: 'bg-amber-400' },
-      { step: '500', className: 'bg-amber-500' },
-      { step: '600', className: 'bg-amber-600' },
-      { step: '700', className: 'bg-amber-700' },
-      { step: '800', className: 'bg-amber-800' },
-      { step: '900', className: 'bg-amber-900' },
-      { step: '950', className: 'bg-amber-950' },
+      { step: '50', className: 'bg-teal-50' },
+      { step: '100', className: 'bg-teal-100' },
+      { step: '200', className: 'bg-teal-200' },
+      { step: '300', className: 'bg-teal-300' },
+      { step: '400', className: 'bg-teal-400' },
+      { step: '500', className: 'bg-teal-500' },
+      { step: '600', className: 'bg-teal-600' },
+      { step: '700', className: 'bg-teal-700' },
+      { step: '800', className: 'bg-teal-800' },
+      { step: '900', className: 'bg-teal-900' },
+      { step: '950', className: 'bg-teal-950' },
     ],
   },
   {
@@ -85,20 +85,54 @@ const PALETTE: { hue: string; note: string; steps: { step: string; className: st
     ],
   },
   {
-    hue: 'blue',
-    note: '안내',
+    hue: 'amber',
+    note: '경고',
     steps: [
-      { step: '50', className: 'bg-blue-50' },
-      { step: '100', className: 'bg-blue-100' },
-      { step: '200', className: 'bg-blue-200' },
-      { step: '300', className: 'bg-blue-300' },
-      { step: '400', className: 'bg-blue-400' },
-      { step: '500', className: 'bg-blue-500' },
-      { step: '600', className: 'bg-blue-600' },
-      { step: '700', className: 'bg-blue-700' },
-      { step: '800', className: 'bg-blue-800' },
-      { step: '900', className: 'bg-blue-900' },
-      { step: '950', className: 'bg-blue-950' },
+      { step: '50', className: 'bg-amber-50' },
+      { step: '100', className: 'bg-amber-100' },
+      { step: '200', className: 'bg-amber-200' },
+      { step: '300', className: 'bg-amber-300' },
+      { step: '400', className: 'bg-amber-400' },
+      { step: '500', className: 'bg-amber-500' },
+      { step: '600', className: 'bg-amber-600' },
+      { step: '700', className: 'bg-amber-700' },
+      { step: '800', className: 'bg-amber-800' },
+      { step: '900', className: 'bg-amber-900' },
+      { step: '950', className: 'bg-amber-950' },
+    ],
+  },
+  {
+    hue: 'red',
+    note: '위험',
+    steps: [
+      { step: '50', className: 'bg-red-50' },
+      { step: '100', className: 'bg-red-100' },
+      { step: '200', className: 'bg-red-200' },
+      { step: '300', className: 'bg-red-300' },
+      { step: '400', className: 'bg-red-400' },
+      { step: '500', className: 'bg-red-500' },
+      { step: '600', className: 'bg-red-600' },
+      { step: '700', className: 'bg-red-700' },
+      { step: '800', className: 'bg-red-800' },
+      { step: '900', className: 'bg-red-900' },
+      { step: '950', className: 'bg-red-950' },
+    ],
+  },
+  {
+    hue: 'violet',
+    note: '문서 주석',
+    steps: [
+      { step: '50', className: 'bg-violet-50' },
+      { step: '100', className: 'bg-violet-100' },
+      { step: '200', className: 'bg-violet-200' },
+      { step: '300', className: 'bg-violet-300' },
+      { step: '400', className: 'bg-violet-400' },
+      { step: '500', className: 'bg-violet-500' },
+      { step: '600', className: 'bg-violet-600' },
+      { step: '700', className: 'bg-violet-700' },
+      { step: '800', className: 'bg-violet-800' },
+      { step: '900', className: 'bg-violet-900' },
+      { step: '950', className: 'bg-violet-950' },
     ],
   },
 ]
@@ -184,7 +218,7 @@ export function PalettePage() {
   return (
     <DocPage
       title="Palette"
-      description="시맨틱 토큰이 가리키는 원시 색의 원본입니다. Tailwind v4의 기본 팔레트에서 이 시스템이 쓰는 색상만 골라 단계별로 늘어놓았습니다."
+      description="시맨틱 토큰이 가리키는 원시 색의 원본입니다. 채도를 낮춘 7개 색상 × 11단계를 oklch로 정의하고, Tailwind 기본 팔레트의 같은 이름을 이 값으로 덮어썼습니다."
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-16">
@@ -202,19 +236,32 @@ export function PalettePage() {
           에서 다룹니다.
         </p>
         <p className="text-muted-foreground text-16">
-          색상은 다섯 갈래입니다. <code>neutral</code>은 면과 글자 전체를 맡고, 나머지 넷은 상태
-          토큰이 뜻하는 것과 하나씩 짝을 이룹니다 — <code>red</code>는 위험, <code>amber</code>는
-          경고, <code>emerald</code>는 성공, <code>blue</code>는 안내입니다. 갈래를 늘리면 늘어난
-          색이 무슨 뜻인지부터 정해야 하므로, 새 색상은 새 뜻이 생길 때만 추가합니다.
+          색상은 일곱 갈래입니다. <code>neutral</code>은 면과 글자 전체를 맡고, 넷은 상태 토큰이
+          뜻하는 것과 하나씩 짝을 이룹니다 — <code>red</code>는 위험, <code>amber</code>는 경고,{' '}
+          <code>emerald</code>는 성공, <code>blue</code>는 안내입니다. <code>violet</code>은 문서
+          주석(<code>annotation</code>)의 옅은 면과 선을, <code>teal</code>은 상태 뜻이 없는 보조
+          범주(차트 범주형 청록의 옅은 면 등)를 맡습니다. 갈래를 늘리면 늘어난 색이 무슨 뜻인지부터
+          정해야 하므로, 새 색상은 새 뜻이 생길 때만 추가합니다.
+        </p>
+        <p className="text-muted-foreground text-16">
+          <code>bg-red-50</code>·<code>text-blue-700</code> 같은 Tailwind 유틸리티는 Tailwind
+          기본값이 아니라 이 값을 씁니다. 원시 값은 <code>tokens.css</code>의 <code>:root</code>에{' '}
+          <code>--red-50</code> 같은 CSS 변수로도 들어 있어, Tailwind를 쓰지 않는 곳(블로그 도식
+          HTML 등)에서도 이 파일만 들이면 <code>var(--red-100)</code>처럼 가져다 씁니다. 이
+          일곱 색상 밖의 Tailwind 기본 색(<code>orange</code>·<code>sky</code> 등)은 덮어쓰지
+          않았으므로 쓰지 않습니다.
         </p>
       </DocSection>
 
       <DocSection title="Scale">
         <p className="text-muted-foreground text-16">
           세로는 단계, 가로는 색상입니다. 단계는 밝기 계층이고 숫자가 커질수록 어두워집니다.
-          같은 단계끼리는 밝기가 비슷해 색상을 바꿔 놓아도 화면의 명암 구조가 흔들리지 않습니다.
-          아래 hex는 팔레트 클래스로 칠한 칸을 실측해 변환한 값이라 Tailwind가 실제로 내보내는
-          색과 어긋나지 않습니다.
+          같은 단계는 색상이 달라도 oklch 명도(L)가 같아 색상을 바꿔 놓아도 화면의 명암 구조가
+          흔들리지 않습니다. 채도(C)는 가장 진한 500·600에서도 0.10에 머물러 상태를 알리는 진한
+          색보다 한 걸음 물러나 있습니다. sRGB로 옮길 수 없는 몇 칸은 명도와 색상을 두고 채도만
+          낮췄습니다. 팔레트는 라이트·다크에서 같은 값이고, 테마에 따라 고르는 단계를 바꾸는 일은
+          시맨틱 토큰이 맡습니다. 아래 hex는 팔레트 클래스로 칠한 칸을 실측해 변환한 값이라
+          Tailwind가 실제로 내보내는 색과 어긋나지 않습니다.
         </p>
         <div ref={gridRef} className="overflow-x-auto rounded-lg border">
           <table className="w-full text-left text-14">
@@ -224,7 +271,7 @@ export function PalettePage() {
                 {PALETTE.map((column) => (
                   <th key={column.hue} scope="col" className="px-3 py-2 font-bold">
                     {column.hue.toUpperCase()}
-                    <span className="text-muted-foreground ml-1.5 font-normal tracking-normal">
+                    <span className="text-muted-foreground block font-normal tracking-normal">
                       {column.note}
                     </span>
                   </th>
@@ -242,10 +289,11 @@ export function PalettePage() {
                     const key = `${column.hue}-${cell.step}`
                     return (
                       <td key={column.hue} className="border-t px-1.5 py-1">
-                        <div className="flex items-center gap-2">
+                        {/* 7개 색상이 문서 폭(856px) 안에 들도록 견본과 간격을 한 단계 줄였다 */}
+                        <div className="flex items-center gap-1">
                           <span
                             data-swatch={key}
-                            className={cn('size-5 shrink-0 rounded border', cell.className)}
+                            className={cn('size-4 shrink-0 rounded border', cell.className)}
                             aria-hidden
                           />
                           {paletteHex[key] && (
@@ -271,6 +319,18 @@ export function PalettePage() {
           결과입니다. 손으로 적은 대응표가 아니라 볼 때마다 다시 계산하는 값이라 토큰을 고치면
           이 표도 따라 바뀝니다. 차이가 0이면 그 원시 값을 그대로 쓴 것이고, 차이가 크면 팔레트
           밖에서 온 색이라는 뜻입니다. 알파가 섞인 토큰은 알파를 뺀 색으로 비교합니다.
+        </p>
+        <p className="text-muted-foreground text-16">
+          상태색(<code>info</code>·<code>success</code>·<code>warning</code>·
+          <code>destructive</code>)과 <code>*-on-tint</code>는 이 팔레트보다 채도가 높은 자기
+          값을 그대로 씁니다 — 버튼·배지처럼 사건을 알리는 자리는 눈에 띄어야 해서 팔레트에 맞춰
+          낮추지 않았고, 그래서 차이가 크게 나옵니다. 반면 상태색의 옅은 면(<code>-subtle</code>)과
+          선(<code>-border</code>)은 이 팔레트를 가리킵니다. 라이트는 면 100 · 선 600, 다크는 면
+          950 · 선 400이고, <code>info</code>는 blue, <code>success</code>는 emerald,{' '}
+          <code>warning</code>은 amber, <code>destructive</code>는 red, <code>annotation</code>은
+          violet, <code>neutral</code>은 neutral에서 고릅니다. 이 둘은 차이가 0으로 나옵니다.
+          차트 순차형(<code>chart-seq-N</code>)도 blue 단계를 그대로 가리키고, 범주형(
+          <code>chart-N</code>)은 구별력을 위해 채도를 0.11로 둔 팔레트 밖의 색입니다.
         </p>
         <p className="text-muted-foreground text-16">
           차이는 RGB 좌표 사이의 거리입니다. 사람이 느끼는 색 차이와 정확히 비례하지 않으므로

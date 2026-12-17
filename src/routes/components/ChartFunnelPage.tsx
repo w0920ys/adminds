@@ -11,12 +11,18 @@ import type { ChartConfig } from '@/components/ui/chart'
  * 접미사로도 그대로 쓰인다. CSS 커스텀 프로퍼티 이름은 공백을 못
  * 담으므로(한글 자체는 유효한 식별자 문자라 문제없다), 띄어 쓰지 않는
  * 한 단어로 잡는다.
+ *
+ * 단계 색은 범주형(--chart-N)이 아니라 순차형(--chart-seq-N)이다 — 퍼널의 단계는
+ * 서로 다른 범주가 아니라 한 흐름의 순서라 한 색의 진하기로 읽는다. 첫 단계를
+ * 가장 진한 --chart-seq-6에 두고 한 단계씩 옅어진다. 숫자가 클수록 배경에서
+ * 멀어지도록 라이트·다크가 따로 잡혀 있어 도형 안 글자(fill-background)는 양쪽에서
+ * 진한 단계일수록 대비가 높다.
  */
 const SPIN_CONFIG: ChartConfig = {
-  세션: { label: '세션', color: 'var(--chart-1)' },
-  진입: { label: '진입', color: 'var(--chart-2)' },
-  스핀: { label: '스핀', color: 'var(--chart-3)' },
-  확정: { label: '확정', color: 'var(--chart-4)' },
+  세션: { label: '세션', color: 'var(--chart-seq-6)' },
+  진입: { label: '진입', color: 'var(--chart-seq-5)' },
+  스핀: { label: '스핀', color: 'var(--chart-seq-4)' },
+  확정: { label: '확정', color: 'var(--chart-seq-3)' },
 }
 /*
  * 마지막 단계 값을 첫 단계 대비 너무 작게 잡지 않는다 — 도형이 좁아질수록
@@ -33,9 +39,9 @@ const SPIN_DATA: ChartFunnelDatum[] = [
 
 /** 알림을 늘려 되돌아온 재방문이 직전 단계보다 늘어난 경우 — 이전 대비 100%를 넘는다 */
 const REBOUND_CONFIG: ChartConfig = {
-  방문: { label: '방문', color: 'var(--chart-1)' },
-  이탈: { label: '이탈', color: 'var(--chart-2)' },
-  재방문: { label: '재방문', color: 'var(--chart-3)' },
+  방문: { label: '방문', color: 'var(--chart-seq-6)' },
+  이탈: { label: '이탈', color: 'var(--chart-seq-5)' },
+  재방문: { label: '재방문', color: 'var(--chart-seq-4)' },
 }
 const REBOUND_DATA: ChartFunnelDatum[] = [
   { step: '방문', value: 500, fill: 'var(--color-방문)' },

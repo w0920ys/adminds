@@ -29,6 +29,23 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.28.0',
+    publishedAt: '2026-12-17',
+    title: '저채도 팔레트와 도식용 색 토큰을 들였어요',
+    purpose: '원시 팔레트를 저채도 7개 색상으로 바꾸고, 도식에 쓸 옅은 면·선 토큰과 새 차트 색을 더했어요.',
+    changes: [
+      { target: 'Tokens', type: 'Updated', note: 'Palette를 저채도 7개 색상 × 11단계로 바꾸고 Tailwind 기본 팔레트를 덮어썼어요.' },
+      { target: 'Tokens', type: 'New', note: '상태색마다 옅은 면(-subtle)과 선(-border)을 더했어요.' },
+      { target: 'Tokens', type: 'Updated', note: '차트 범주형 6색을 바꾸고 순차형(--chart-seq-N)과 옅은 면(--chart-N-subtle)을 더했어요.' },
+      { target: 'Foundations / Palette', type: 'Updated', note: '7개 색상으로 늘리고 Semantic mapping 설명을 고쳤어요.' },
+      { target: 'Foundations / Color', type: 'New', note: "'도식' 절을 더했어요." },
+      { target: 'Components / Chart Funnel', type: 'Updated', note: '단계 색을 순차형으로 바꿨어요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Foundations', 'Components'],
+  },
+  {
     version: 'v0.27.0',
     publishedAt: '2026-08-31',
     title: 'Container Grid System을 이 사이트 자신에도 적용했어요',

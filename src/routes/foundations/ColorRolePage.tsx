@@ -6,10 +6,10 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { toHex } from '@/lib/color'
-import { parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
+import { parseRoleColorNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
 
-const COLOR_NAMES = parseTokenNames(tokensCss, '--color-')
+const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
 /**
  * 토큰이 어느 갈래에 속하는지 이름만 보고 정한다.
@@ -23,9 +23,10 @@ export function classify(name: string): string {
   if (name.startsWith('annotation')) return 'doc'
   if (name.endsWith('foreground')) return 'foreground'
   if (/^(border|input|ring)$/.test(name)) return 'line'
-  if (/^(destructive|success|warning|info)$/.test(name)) return 'status'
+  /* 상태색의 옅은 면(-subtle)과 선(-border)도 같은 사건을 알리므로 Status에 든다 */
+  if (/^(destructive|success|warning|info|neutral)(-(subtle|border))?$/.test(name)) return 'status'
   if (/^(primary|secondary|accent)$/.test(name)) return 'emphasis'
-  if (/^chart-\d$/.test(name)) return 'chart'
+  if (/^chart-/.test(name)) return 'chart'
   return 'surface'
 }
 
@@ -50,7 +51,7 @@ export const BRANCHES: { id: string; title: string; lead: string }[] = [
   {
     id: 'status',
     title: 'Status',
-    lead: '시스템이 알리는 결과입니다. 디자이너가 고르는 색이 아니라 사건이 정하는 색이라는 점에서 Emphasis와 다릅니다. 같은 버튼이라도 삭제라는 사건이 붙으면 \'destructive\'가 됩니다.',
+    lead: '시스템이 알리는 결과입니다. 디자이너가 고르는 색이 아니라 사건이 정하는 색이라는 점에서 Emphasis와 다릅니다. 같은 버튼이라도 삭제라는 사건이 붙으면 \'destructive\'가 됩니다. \'-subtle\'은 같은 뜻의 옅은 면, \'-border\'는 그 선이고, \'neutral-subtle\'·\'neutral-border\'는 뜻이 없는 중립 상태의 짝입니다.',
   },
   {
     id: 'line',
@@ -60,7 +61,7 @@ export const BRANCHES: { id: string; title: string; lead: string }[] = [
   {
     id: 'chart',
     title: 'Chart',
-    lead: '차트 시리즈를 구분하는 범주형 색 6개입니다. 순서가 고정이고 절대 순환하지 않습니다 — 상태색(success·warning 등)은 사건이 정하는 색이라 시리즈로 재사용하지 않습니다.',
+    lead: '차트 시리즈를 구분하는 범주형 색 6개와 그 옅은 면(\'chart-N-subtle\'), 크기를 한 색의 진하기로 읽는 순차형 6단계(\'chart-seq-N\')입니다. 범주형은 순서가 고정이고 절대 순환하지 않습니다 — 상태색(success·warning 등)은 사건이 정하는 색이라 시리즈로 재사용하지 않습니다.',
   },
   {
     id: 'doc',
@@ -346,7 +347,7 @@ export function ColorRolePage() {
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {rows
-            .filter((row) => classify(row.name) === 'status')
+            .filter((row) => row.name in STATUS_MEANING)
             .map((row) => {
               const meaning = STATUS_MEANING[row.name]
               return (
