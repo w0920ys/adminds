@@ -3,6 +3,7 @@ import { Bounds } from '@/components/docs/Bounds'
 import { ComponentPage } from '@/components/docs/ComponentPage'
 import type { RenderOptions } from '@/components/docs/PropertyBlock'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import {
   Dialog,
@@ -289,6 +290,58 @@ function renderExample(exampleId: string): ReactNode {
                 </p>
               ))}
             </div>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button variant="outline">닫기</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )
+
+    /*
+     * long-body와 다르다 — 본문에 따로 스크롤 영역을 두지 않아 내용이
+     * 그대로 화면보다 길어진다. 이때 컨테이너는 화면 높이(바깥 여백 제외)
+     * 에서 멈추고 컨테이너 전체가 세로로 스크롤한다. 지표 칸은 Card를
+     * 좁은 grid 칸에 넣고 줄바꿈 없는 값을 담아, 가로 스크롤이 생기지
+     * 않는 것까지 함께 확인한다.
+     */
+    case 'taller-than-screen':
+      return (
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline" size="sm">
+              사용자 상세
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>사용자 상세</DialogTitle>
+              <DialogDescription>내용이 화면보다 길면 컨테이너 전체가 세로로 스크롤된다.</DialogDescription>
+            </DialogHeader>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                ['가입 경로', 'campaign_2026_winter_referral_invite'],
+                ['최근 접속', '2026-12-17 09:41'],
+              ].map(([label, value]) => (
+                <Card key={label} className="gap-1 py-3">
+                  <CardHeader className="px-3">
+                    <CardDescription>{label}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="px-3 text-16 font-medium break-all">{value}</CardContent>
+                </Card>
+              ))}
+            </div>
+            <ul className="rounded-md border text-16">
+              {Array.from({ length: 24 }).map((_, i) => (
+                <li key={i} className="flex justify-between gap-3 border-b px-3 py-2 last:border-b-0">
+                  <span>로그인</span>
+                  <span className="text-muted-foreground">
+                    {new Date(2026, 11, 17 - i).toLocaleDateString('sv-SE')}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <DialogFooter>
               <DialogClose asChild>
                 <Button variant="outline">닫기</Button>
