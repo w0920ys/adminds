@@ -3335,6 +3335,11 @@ export const components: ComponentMeta[] = [
         note: "state를 error로 두면 표 자리에 오류 안내가 서고, onRetry를 주면 '다시 시도' 버튼이 그 콜백을 부른다. 문구를 바꾸려면 errorContent를 준다",
       },
       {
+        id: 'wide-empty-and-error',
+        title: '열이 많은 표의 빈 결과와 오류',
+        note: '가로로 구르는 표에서도 안내는 표 전체 폭이 아니라 보이는 영역의 가운데에 놓인다. 맨 오른쪽까지 굴려도 잘리지 않는다',
+      },
+      {
         id: 'many-rows',
         title: '천 행이 넘는 목록',
         note: "페이지 문구의 숫자에 천 단위 쉼표가 들어가고, unit으로 '건' 대신 다른 단위를 쓴다. 처음과 마지막 버튼으로 끝 쪽에 바로 간다",

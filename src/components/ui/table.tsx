@@ -39,6 +39,7 @@ function Table({
 }: React.ComponentProps<'table'> & { density?: TableDensity; label: string }) {
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const [fade, setFade] = React.useState<{ left: boolean; right: boolean }>({ left: false, right: false })
+  const [viewportWidth, setViewportWidth] = React.useState<number | null>(null)
 
   const updateFade = React.useCallback(() => {
     const el = scrollRef.current
@@ -47,6 +48,7 @@ function Table({
       left: el.scrollLeft > 1,
       right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
     })
+    setViewportWidth(el.clientWidth)
   }, [])
 
   React.useLayoutEffect(() => {
@@ -63,6 +65,19 @@ function Table({
     ? `linear-gradient(to right, ${fade.left ? 'transparent, black ' + FADE_PX + 'px' : 'black'}, black calc(100% - ${fade.right ? FADE_PX : 0}px), ${fade.right ? 'transparent' : 'black'})`
     : undefined
 
+  /*
+   * --table-viewport-width는 스크롤 그릇에서 눈에 보이는 폭(clientWidth)이다.
+   * 표 전체 폭에 걸친 칸(colSpan) 안에 빈 결과나 오류 안내처럼 가운데에
+   * 놓을 것이 있을 때, 그 칸은 가로 스크롤 전체 폭만큼 넓어 그 가운데가
+   * 화면 밖으로 나간다. 안내를 이 폭으로 잡고 sticky left-0으로 세우면 어디까지
+   * 굴렀든 보이는 영역 가운데에 온다(DataTable의 상태 칸이 쓴다). 재기 전에는
+   * 변수가 없어 그 칸의 폭이 auto로 돌아가므로 처음 그릴 때도 깨지지 않는다.
+   */
+  const style: React.CSSProperties & Record<'--table-viewport-width', string | undefined> = {
+    '--table-viewport-width': viewportWidth === null ? undefined : `${viewportWidth}px`,
+    ...(maskImage ? { WebkitMaskImage: maskImage, maskImage } : {}),
+  }
+
   return (
     <TableDensityContext.Provider value={density}>
       <div
@@ -71,7 +86,7 @@ function Table({
         aria-label={label}
         tabIndex={0}
         onScroll={updateFade}
-        style={maskImage ? { WebkitMaskImage: maskImage, maskImage } : undefined}
+        style={style}
         className={cn(
           'w-full overflow-x-auto rounded-md border outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
           className,

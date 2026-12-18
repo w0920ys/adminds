@@ -95,6 +95,21 @@ const wideColumns: DataTableColumn<Row>[] = [
   changedColumn,
 ]
 
+/*
+ * 열이 많아 가로로 구르는 표. 빈 결과와 오류에서는 행이 없어 머리 글자만
+ * 열 폭을 잡으므로, 머리가 많아야 표가 예시 칸보다 넓어진다. 안내가 표 전체
+ * 폭이 아니라 보이는 영역 가운데에 오는지 본다.
+ */
+const manyColumns: DataTableColumn<Row>[] = [
+  ...wideColumns,
+  { id: 'status', header: '상태', cell: (row) => row.status },
+  { id: 'verified', header: '검증 여부', cell: (row) => (row.verified ? '예' : '아니요') },
+  { id: 'usage-count', header: '쓰임 예시 수', numeric: true, cell: (row) => row.usage.length },
+  { id: 'case-count', header: '경우 예시 수', numeric: true, cell: (row) => row.cases.length },
+  { id: 'guideline-count', header: '지침 수', numeric: true, cell: (row) => row.guidelines.length },
+  { id: 'purpose', header: '설명', cell: (row) => row.purpose },
+]
+
 const axisColumns = [nameColumn, categoryColumn]
 const axisRows = components.slice(0, 7)
 
@@ -537,6 +552,30 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'load-error':
       return <LoadErrorExample />
+
+    case 'wide-empty-and-error':
+      return (
+        <div className="flex w-full flex-col gap-4">
+          <DataTable
+            label="열이 많은 빈 컴포넌트 목록"
+            columns={manyColumns}
+            rows={[]}
+            getRowId={rowId}
+            selectable
+            perPage={3}
+          />
+          <DataTable
+            label="열이 많은 불러오지 못한 컴포넌트 목록"
+            columns={manyColumns}
+            rows={components}
+            getRowId={rowId}
+            selectable
+            state="error"
+            onRetry={() => undefined}
+            perPage={3}
+          />
+        </div>
+      )
 
     case 'many-rows':
       return (

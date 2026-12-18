@@ -63,6 +63,25 @@ const PAGE_WINDOW = 5
 /** 불러오는 중일 때 자리를 잡아 둘 뼈대 행의 최대 개수 */
 const LOADING_ROWS = 5
 
+/*
+ * 빈 결과와 오류 안내를 담는 칸. colSpan으로 표 전체 폭에 걸치므로, 열이 많아
+ * 가로로 구르는 표에서는 칸의 가운데가 스크롤 전체 폭의 가운데가 되어 안내가
+ * 보이는 영역 오른쪽으로 치우치거나 화면 밖에서 잘렸다.
+ *
+ * 그래서 칸은 패딩을 지우고, 안쪽 상자를 칸 폭(w-full)으로 두되 Table이 재어
+ * 둔 보이는 폭(--table-viewport-width)을 넘지 않게 막아 sticky left-0으로
+ * 세운다. 굴러도 상자는 보이는 영역의 왼쪽 끝에 붙어 있고, 안내는 그 상자
+ * 가운데에 온다. 칸의 패딩(px-3)은 상자 안으로 옮긴다 — 칸에 남기면 맨
+ * 오른쪽까지 굴렀을 때 상자가 칸 안쪽보다 패딩만큼 넓어 sticky가 그만큼 밀린다.
+ *
+ * 폭을 w-(--table-viewport-width)로 못 박지 않고 max-w로 막은 것은, 못 박으면
+ * 그 값이 표의 최소 폭이 되어 창을 줄여도 표를 담은 상자가 따라 줄지 않기
+ * 때문이다(줄지 않으니 다시 재지도 않는다). w-full은 최소 폭 셈에 들어가지 않는다.
+ * 가로 스크롤이 없는 표는 보이는 폭과 표 폭이 같아 예전과 같은 자리다.
+ */
+const STATE_CELL = 'p-0 whitespace-normal'
+const STATE_VIEWPORT = 'sticky left-0 w-full max-w-(--table-viewport-width) px-3'
+
 function visiblePages(page: number, pageCount: number): number[] {
   const size = Math.min(PAGE_WINDOW, pageCount)
   const start = Math.min(Math.max(1, page - Math.floor(size / 2)), pageCount - size + 1)
@@ -302,15 +321,17 @@ export function DataTable<T>({
 
           {isEmpty ? (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={columnCount} className="whitespace-normal">
-                {emptyContent ?? (
-                  <EmptyState size="compact" className="mx-auto">
-                    <EmptyStateIcon>
-                      <Inbox aria-hidden />
-                    </EmptyStateIcon>
-                    <EmptyStateTitle>표시할 항목이 없습니다</EmptyStateTitle>
-                  </EmptyState>
-                )}
+              <TableCell colSpan={columnCount} className={STATE_CELL}>
+                <div className={STATE_VIEWPORT}>
+                  {emptyContent ?? (
+                    <EmptyState size="compact" className="mx-auto">
+                      <EmptyStateIcon>
+                        <Inbox aria-hidden />
+                      </EmptyStateIcon>
+                      <EmptyStateTitle>표시할 항목이 없습니다</EmptyStateTitle>
+                    </EmptyState>
+                  )}
+                </div>
               </TableCell>
             </TableRow>
           ) : null}
@@ -322,24 +343,26 @@ export function DataTable<T>({
            */}
           {isError ? (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={columnCount} className="whitespace-normal">
-                {errorContent ?? (
-                  <EmptyState variant="error" size="compact" className="mx-auto">
-                    <EmptyStateIcon>
-                      <TriangleAlert aria-hidden />
-                    </EmptyStateIcon>
-                    <EmptyStateTitle>목록을 불러오지 못했습니다</EmptyStateTitle>
-                    <EmptyStateDescription>잠시 뒤 다시 시도해 주세요.</EmptyStateDescription>
-                    {onRetry ? (
-                      <EmptyStateAction>
-                        <Button variant="outline" size="sm" onClick={onRetry}>
-                          <RotateCw aria-hidden />
-                          다시 시도
-                        </Button>
-                      </EmptyStateAction>
-                    ) : null}
-                  </EmptyState>
-                )}
+              <TableCell colSpan={columnCount} className={STATE_CELL}>
+                <div className={STATE_VIEWPORT}>
+                  {errorContent ?? (
+                    <EmptyState variant="error" size="compact" className="mx-auto">
+                      <EmptyStateIcon>
+                        <TriangleAlert aria-hidden />
+                      </EmptyStateIcon>
+                      <EmptyStateTitle>목록을 불러오지 못했습니다</EmptyStateTitle>
+                      <EmptyStateDescription>잠시 뒤 다시 시도해 주세요.</EmptyStateDescription>
+                      {onRetry ? (
+                        <EmptyStateAction>
+                          <Button variant="outline" size="sm" onClick={onRetry}>
+                            <RotateCw aria-hidden />
+                            다시 시도
+                          </Button>
+                        </EmptyStateAction>
+                      ) : null}
+                    </EmptyState>
+                  )}
+                </div>
               </TableCell>
             </TableRow>
           ) : null}
