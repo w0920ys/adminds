@@ -1,13 +1,20 @@
 import * as React from 'react'
 import type { ReactNode } from 'react'
-import { Inbox } from 'lucide-react'
+import { Inbox, RotateCw, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { EmptyState, EmptyStateIcon, EmptyStateTitle } from '@/components/ui/empty-state'
+import {
+  EmptyState,
+  EmptyStateAction,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
 import { Pagination, PaginationContent, PaginationInfo, PaginationItem } from '@/components/ui/pagination'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import {
+  formatCount,
   nextSortState,
   pageSelectionState,
   paginate,
@@ -25,8 +32,14 @@ export type DataTableProps<T> = {
   density?: 'compact' | 'default'
   selectable?: boolean
   perPage?: number
-  state?: 'default' | 'loading' | 'empty'
+  state?: 'default' | 'loading' | 'empty' | 'error'
   emptyContent?: ReactNode
+  /** state가 error일 때 기본 오류 안내 대신 둘 내용 */
+  errorContent?: ReactNode
+  /** state가 error일 때 기본 오류 안내에 '다시 시도' 버튼을 달고, 누르면 부른다 */
+  onRetry?: () => void
+  /** 페이지 문구의 건수 단위. '전체 1,240건'의 '건' 자리다 */
+  unit?: string
   toolbar?: (context: { selectedCount: number; clearSelection: () => void }) => ReactNode
   sort?: SortState
   onSortChange?: (sort: SortState) => void
@@ -75,6 +88,9 @@ export function DataTable<T>({
   perPage = 10,
   state = 'default',
   emptyContent,
+  errorContent,
+  onRetry,
+  unit = '건',
   toolbar,
   sort,
   onSortChange,
@@ -133,8 +149,9 @@ export function DataTable<T>({
   const { rows: pageRows, page: shownPage, pageCount } = paginate(sorted, currentPage, perPage)
 
   const isLoading = state === 'loading'
-  const isEmpty = !isLoading && (state === 'empty' || rows.length === 0)
-  const bodyRows = isLoading || isEmpty ? [] : pageRows
+  const isError = state === 'error'
+  const isEmpty = !isLoading && !isError && (state === 'empty' || rows.length === 0)
+  const bodyRows = isLoading || isError || isEmpty ? [] : pageRows
   const pageIds = bodyRows.map(getRowId)
   const selectionState = pageSelectionState(currentSelected, pageIds)
 
@@ -196,7 +213,7 @@ export function DataTable<T>({
        * 감추므로(position: absolute) flex의 gap도 벌리지 않는다.
        */}
       <div role="status" className="sr-only">
-        {isLoading ? '불러오는 중입니다' : ''}
+        {isLoading ? '불러오는 중입니다' : isError ? '목록을 불러오지 못했습니다' : ''}
       </div>
 
       {/*
@@ -222,6 +239,7 @@ export function DataTable<T>({
                  */}
                 <Checkbox
                   aria-label="이 페이지 전부 선택"
+                  className="mx-auto"
                   disabled={pageIds.length === 0}
                   checked={selectionState === 'some' ? 'indeterminate' : selectionState === 'all'}
                   onCheckedChange={() => commitSelected(toggleAllOnPage(currentSelected, pageIds))}
@@ -297,6 +315,35 @@ export function DataTable<T>({
             </TableRow>
           ) : null}
 
+          {/*
+           * 불러오지 못했을 때도 머리는 남기고 몸 자리에 오류를 둔다. 표가
+           * 무엇을 담으려 했는지는 그때도 사실이고, 화면마다 표를 통째로 다른
+           * 상자로 갈아 끼우면 그 자리의 높이와 테두리가 튄다.
+           */}
+          {isError ? (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={columnCount} className="whitespace-normal">
+                {errorContent ?? (
+                  <EmptyState variant="error" size="compact" className="mx-auto">
+                    <EmptyStateIcon>
+                      <TriangleAlert aria-hidden />
+                    </EmptyStateIcon>
+                    <EmptyStateTitle>목록을 불러오지 못했습니다</EmptyStateTitle>
+                    <EmptyStateDescription>잠시 뒤 다시 시도해 주세요.</EmptyStateDescription>
+                    {onRetry ? (
+                      <EmptyStateAction>
+                        <Button variant="outline" size="sm" onClick={onRetry}>
+                          <RotateCw aria-hidden />
+                          다시 시도
+                        </Button>
+                      </EmptyStateAction>
+                    ) : null}
+                  </EmptyState>
+                )}
+              </TableCell>
+            </TableRow>
+          ) : null}
+
           {bodyRows.map((row) => {
             const id = getRowId(row)
             /*
@@ -323,6 +370,7 @@ export function DataTable<T>({
                   <TableCell sticky={stickySelect} className={selectCellClassName}>
                     <Checkbox
                       aria-labelledby={`${labelId} ${selectLabelId}`}
+                      className="mx-auto"
                       checked={currentSelected.has(id)}
                       onCheckedChange={() => commitSelected(toggleRow(currentSelected, id))}
                     />
@@ -352,14 +400,35 @@ export function DataTable<T>({
        * 잡아 두는데 footer가 통째로 사라지면 다 불러온 순간 그만큼 튄다.
        * 높이는 그 자리에 설 sm 버튼과 같은 토큰이다.
        */}
-      {isLoading ? (
+      {/*
+       * 불러오지 못했을 때는 페이지 줄을 아예 두지 않는다. 건수도 쪽도
+       * 없는데 '전체 0건'을 보이면 빈 목록이라고 잘못 읽힌다.
+       *
+       * 건수는 천 단위 쉼표를 넣고(formatCount), 두 문구는 가운뎃점 대신
+       * 간격으로 가른다. 1,000행이 넘는 목록에서 다섯 쪽씩 밀어 가지 않도록
+       * 처음과 마지막 쪽으로 바로 가는 버튼을 이전·다음 바깥에 둔다.
+       */}
+      {isError ? null : isLoading ? (
         <div className="h-control-sm" aria-hidden />
       ) : (
         <Pagination>
-          <PaginationInfo>
-            전체 {rows.length}건 · {perPage}건씩
+          <PaginationInfo className="flex flex-wrap gap-x-3">
+            <span>
+              전체 {formatCount(rows.length)}
+              {unit}
+            </span>
+            <span>
+              {formatCount(perPage)}
+              {unit}씩
+            </span>
           </PaginationInfo>
-          <PaginationContent>
+          {/* 처음·마지막이 더해져 버튼이 아홉 개까지 늘었다. 좁은 칸에서는 줄을 바꿔 칸 밖으로 넘치지 않게 한다 */}
+          <PaginationContent className="flex-wrap">
+            <PaginationItem>
+              <Button variant="ghost" size="sm" disabled={shownPage <= 1} onClick={() => commitPage(1)}>
+                처음
+              </Button>
+            </PaginationItem>
             <PaginationItem>
               <Button
                 variant="ghost"
@@ -390,6 +459,16 @@ export function DataTable<T>({
                 onClick={() => commitPage(shownPage + 1)}
               >
                 다음
+              </Button>
+            </PaginationItem>
+            <PaginationItem>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={shownPage >= pageCount}
+                onClick={() => commitPage(pageCount)}
+              >
+                마지막
               </Button>
             </PaginationItem>
           </PaginationContent>

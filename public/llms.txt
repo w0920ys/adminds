@@ -42,7 +42,7 @@ React 19 + TypeScript 프로젝트에서 반복적으로 쓰는 어드민 컴포
 
 ### Navigation
 
-- [App Shell](https://adminds.vercel.app/components/app-shell) (`app-shell`) — 사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다.
+- [App Shell](https://adminds.vercel.app/components/app-shell) (`app-shell`) — 사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 쓴다.
 - [Breadcrumb](https://adminds.vercel.app/components/breadcrumb) (`breadcrumb`) — 지금 어디에 있는지와 어떻게 왔는지를 보인다. 뒤로 가기의 대체물로 쓰지 않는다.
 - [Command](https://adminds.vercel.app/components/command) (`command`) — 검색해서 곧장 실행한다. 값을 골라 폼에 담으면 Combobox고, 어딘가로 가거나 동작을 실행하면 Command다. cmdk 없이 Dialog와 이 저장소의 순수 함수만으로 세웠다.
 - [Pagination](https://adminds.vercel.app/components/pagination) (`pagination`) — 긴 목록을 나눠 보인다. 스크롤로 계속 불러오게 하려면 무한 스크롤을 쓴다.

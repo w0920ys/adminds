@@ -274,6 +274,20 @@ function renderExample(exampleId: string): ReactNode {
         </Bounds>
       )
 
+    case 'wide-trigger':
+      return (
+        <ComboboxField
+          label="복사할 이용권"
+          options={[
+            { value: 'a', label: '[22개정] 공통영어1 능률(민병천) 2025 1학기 중간고사 대비 이용권' },
+            { value: 'b', label: '수능특강 영어 (2026) 전 강 변형문제 이용권' },
+            { value: 'c', label: '고1 2025년 11월 학력평가 변형문제 이용권' },
+          ]}
+          placeholder="이용권 검색"
+          className="w-full max-w-lg"
+        />
+      )
+
     default:
       return null
   }

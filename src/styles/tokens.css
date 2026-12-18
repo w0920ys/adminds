@@ -663,9 +663,19 @@
     margin: 0;
     /* font-sans 유틸리티를 쓰지 않은 곳까지 같은 스택으로 덮는다 */
     font-family: var(--font-sans);
-    /* 한글은 음절 단위로 줄바꿈한다. 어절 단위로 묶으면 좁은 화면에서 한 줄이 크게 빈다 */
-    word-break: normal;
-    overflow-wrap: break-word;
+    /*
+     * 한글은 어절(띄어쓰기) 단위로 줄을 바꾼다. 음절 단위(word-break: normal)로
+     * 두었더니 확인 창·알림·툴팁·검색 목록의 여러 줄 글이 '삭/제',
+     * '기/록됩니다'처럼 낱말 중간에서 꺾여 읽기가 끊겼다. body에 두면 포털로
+     * 뜨는 Dialog·Toast·Tooltip·Popover까지 함께 물려받는다.
+     *
+     * 띄어쓰기가 없는 긴 영문·URL·주소는 keep-all만으로는 끊을 자리가 없어
+     * 상자 밖으로 넘친다. overflow-wrap: anywhere가 그때만 아무 자리에서나
+     * 끊는다 — break-word와 달리 min-content 계산에도 들어가 flex·grid 안의
+     * 칸(Toast 제목 등)이 긴 주소 폭만큼 벌어지지 않는다.
+     */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 }
 

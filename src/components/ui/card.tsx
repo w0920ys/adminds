@@ -69,8 +69,8 @@ function Card({ className, variant = 'outlined', padding = 'default', ...props }
  * 직접 렌더링해 보니 두 번째 열이 50px 가까이 차지하고 첫 번째 열(제목)이
  * 15px로 짓눌려, "워크스페이스 사용량"이 한 글자씩 세로로 줄바꿈됐다
  * (브라우저로 재현·측정함 — gridTemplateColumns가 실제로 "15px 50px"
- * 로 계산됐다). 한글은 음절 단위로 줄을 바꾸므로(Typography의
- * word-break 규칙) 제목의 min-content가 글자 하나 폭까지 줄어들 수
+ * 로 계산됐다). body의 overflow-wrap: anywhere 때문에(Typography의
+ * 줄바꿈 규칙) 제목의 min-content가 글자 하나 폭까지 줄어들 수
  * 있어, 빈 auto 열이 그 남는 공간을 가져가 버린 것으로 보인다 — 영문
  * 제목처럼 min-content가 한 단어 폭으로 넉넉했다면 드러나지 않았을
  * 결함이다. Action이 있을 때는 두 번째 열을 만들어 오른쪽 끝에

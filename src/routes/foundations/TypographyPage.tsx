@@ -50,18 +50,18 @@ const WRAP_SPECIMEN = '이 계정에는 결제수단변경권한이 없어 요�
 
 const WRAP_DEMOS = [
   {
-    key: 'normal',
+    key: 'keep-all',
     kind: 'do' as const,
     title: '이 시스템의 규칙',
-    note: '음절 단위로 끊어 줄을 고르게 채웁니다.',
+    note: '어절을 통째로 묶어 낱말이 중간에서 꺾이지 않습니다.',
     className: '',
   },
   {
-    key: 'keep-all',
+    key: 'normal',
     kind: 'dont' as const,
-    title: 'break-keep',
-    note: '어절을 통째로 묶어 앞 줄이 크게 빕니다.',
-    className: 'break-keep',
+    title: 'break-normal',
+    note: '음절 단위로 끊어 낱말이 줄 끝에서 둘로 갈립니다.',
+    className: 'break-normal',
   },
 ]
 
@@ -379,16 +379,16 @@ export function TypographyPage() {
 
       <DocSection title="Line breaking">
         <p className="text-muted-foreground text-16">
-          한글은 음절 단위로 끊습니다. <code>word-break: normal</code>이 브라우저 기본값이지만{' '}
-          <code>body</code>에 명시해 두어 어디서도 뒤집히지 않게 했습니다. 이 값에서 브라우저는
-          한글의 음절 사이를 모두 줄을 바꿀 수 있는 자리로 봅니다.
+          한글은 어절(띄어쓰기) 단위로 끊습니다. <code>body</code>에{' '}
+          <code>word-break: keep-all</code>을 두어, 포털로 뜨는 확인 창, 알림, 툴팁, 검색 목록까지
+          모든 컴포넌트가 같은 규칙을 물려받습니다.
         </p>
         <p className="text-muted-foreground text-16">
-          반대 선택지는 <code>word-break: keep-all</code>입니다. 어절을 통째로 묶어 낱말이 중간에서
-          잘리지 않지만, 어드민에서 글이 놓이는 자리는 사이드바·표 셀·다이얼로그처럼 좁습니다.
-          거기서는 긴 어절 하나가 통째로 다음 줄로 밀리면서 앞 줄이 크게 빕니다. 낱말 하나가 온전한
-          것보다 줄이 고르게 차는 쪽을 택했습니다. 띄어쓰기가 없는 URL이나 토큰은{' '}
-          <code>overflow-wrap: anywhere</code>가 따로 받아 상자 밖으로 넘치지 않게 합니다.
+          브라우저 기본값인 <code>word-break: normal</code>은 한글의 음절 사이를 모두 줄을 바꿀 수
+          있는 자리로 봅니다. 줄은 고르게 차지만 '삭제'가 '삭'과 '제'로, '기록됩니다'가 '기'와
+          '록됩니다'로 갈려 확인 창처럼 꼼꼼히 읽어야 하는 글에서 읽기가 끊겼습니다. 앞 줄이 조금 비는
+          것보다 낱말이 온전한 쪽을 택했습니다. 띄어쓰기가 없는 긴 영문, URL, 주소는{' '}
+          <code>overflow-wrap: anywhere</code>가 따로 받아 상자 밖으로 넘치지 않게 끊습니다.
         </p>
         <p className="text-muted-foreground text-16">
           같은 문장을 좁은 칸에 두 규칙으로 나란히 놓았습니다. 각 상자 아래 값은 그 상자에서 실측한
@@ -516,7 +516,7 @@ export function TypographyPage() {
             '강조를 위해 크기를 계속 키우지 않는다',
             '제품 화면에서는 스케일에 없는 임의 크기를 만들지 않는다',
             '본문 문단 전체에 font-bold를 걸지 않는다',
-            '읽는 글에 word-break: keep-all을 되살리지 않는다',
+            '읽는 글에 word-break: normal(break-normal)을 되살리지 않는다',
           ]}
         />
       </DocSection>
