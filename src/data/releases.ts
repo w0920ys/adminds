@@ -29,6 +29,26 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.30.0',
+    publishedAt: '2026-12-21',
+    title: '어드민 화면에서 덮어 쓰던 컴포넌트 문제 9건을 고쳤어요',
+    purpose: '어드민 화면을 다시 만들며 화면마다 덮어 둔 컴포넌트 문제를 원본에서 고쳤어요.',
+    changes: [
+      { target: 'Foundations / Typography', type: 'Updated', note: '줄바꿈 규칙을 음절 단위에서 어절 단위(word-break: keep-all)로 바꿨어요. 긴 영문과 주소는 넘치지 않게 끊어요.' },
+      { target: 'Components / App Shell', type: 'New', note: '메뉴 묶음(제목, 접고 펴기)을 더했어요. 지금 화면의 묶음은 펼친 채 시작하고, 평평한 nav도 그대로 돼요.' },
+      { target: 'Components / App Shell', type: 'Fixed', note: '긴 메뉴 이름은 말줄임하고 Tooltip으로 전체 이름을 보여요. 그래서 Tooltip을 함께 설치해요.' },
+      { target: 'Components / Data Table', type: 'Updated', note: '페이지 문구에 천 단위 쉼표와 unit을 더하고 가운뎃점을 뺐어요. 처음과 마지막 버튼을 더했어요.' },
+      { target: 'Components / Data Table', type: 'New', note: 'state에 error를 더해 표 자리에 오류 안내와 다시 시도(onRetry)를 보여요.' },
+      { target: 'Components / Data Table', type: 'Fixed', note: '빈 결과와 오류 안내가 가로 스크롤과 상관없이 표의 보이는 영역 가운데에 놓여요.' },
+      { target: 'Components / Table', type: 'Fixed', note: '정렬 머리가 열 폭을 잡아 겹치지 않고 숫자 열 머리는 오른쪽에 붙어요. 고정 열 hover 배경과 칸 안 Checkbox 자리도 고쳤어요.' },
+      { target: 'Components / Toast', type: 'Fixed', note: '성공과 오류 배경을 불투명한 -subtle 토큰으로 바꿨어요.' },
+      { target: 'Components / Combobox', type: 'Fixed', note: '목록 폭이 입력칸 폭 이상으로 넓어져요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Foundations', 'Components'],
+  },
+  {
     version: 'v0.29.1',
     publishedAt: '2026-12-17',
     title: 'Chart를 shadcn add로 받으면 components/ui에 깔려요',
