@@ -1,4 +1,5 @@
 import { Info } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TrendBadge } from '@/components/ui/trend-badge'
@@ -15,6 +16,10 @@ import { TrendBadge } from '@/components/ui/trend-badge'
  * hint(Info 아이콘)가 있으면 호출부가 트리를 TooltipProvider로 감싸야
  * 한다 — 안 감싸면 Tooltip이 런타임 에러를 던진다. 이 저장소는
  * AppShell이 최상단에서 감싸므로 문서·실제 화면 모두 안전하다.
+ *
+ * variant는 그대로 Card에 넘긴다. 기본은 outlined라 흰 면 위에 놓인 기존
+ * 화면은 바뀌지 않는다. canvas 바탕 위에 바로 놓일 때만 surface를 넘겨
+ * 다른 구획처럼 테두리 없는 흰 면으로 보이게 한다.
  */
 export function StatCard({
   label,
@@ -22,15 +27,17 @@ export function StatCard({
   deltaPct,
   higherIsBetter = true,
   hint,
+  variant = 'outlined',
 }: {
   label: string
   value: string
   deltaPct?: number
   higherIsBetter?: boolean
   hint?: string
+  variant?: ComponentProps<typeof Card>['variant']
 }) {
   return (
-    <Card>
+    <Card variant={variant}>
       <CardContent className="flex flex-col gap-2">
         <div className="flex items-center gap-1.5">
           <span className="text-muted-foreground text-12 font-medium">{label}</span>

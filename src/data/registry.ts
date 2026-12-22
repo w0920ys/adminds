@@ -3854,6 +3854,16 @@ export const components: ComponentMeta[] = [
     anatomy: [],
     properties: [
       {
+        name: 'variant',
+        title: 'Variant',
+        description: '타일을 Card의 어느 variant로 그릴지 정해요. 놓인 바탕에 맞춰 골라요.',
+        display: 'row',
+        options: [
+          { value: 'outlined', note: '기본. 흰 면 위에 놓일 때' },
+          { value: 'surface', note: 'App Shell 본문처럼 canvas 바탕 위에 바로 놓일 때' },
+        ],
+      },
+      {
         name: 'delta',
         title: 'Delta',
         description: '증감 배지를 보일지 정한다. deltaPct를 생략하면 배지 없이 값만 보인다.',
@@ -3893,6 +3903,11 @@ export const components: ComponentMeta[] = [
     usage: [
       { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 StatCard를 grid로 나란히 두어 핵심 지표를 한눈에 본다' },
       { id: 'with-hint', title: '설명이 필요한 지표', note: '지표 이름만으로 뜻이 짐작되지 않을 때 hint로 보충한다' },
+      {
+        id: 'on-canvas',
+        title: 'canvas 바탕 위의 요약 타일',
+        note: 'App Shell 본문에 바로 놓이면 variant를 surface로 넘겨 다른 구획처럼 테두리 없는 흰 면으로 보여요. 흰 면 위에서는 outlined를 그대로 써요',
+      },
     ],
     cases: [
       { id: 'no-delta', title: '증감이 없는 경우', note: 'deltaPct를 생략하면 배지 없이 값만 보인다' },

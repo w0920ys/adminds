@@ -5,17 +5,25 @@ import { StatCard } from '@/components/ui/stat-card'
 import { getComponent } from '@/data/registry'
 import { Placeholder } from '@/routes/Placeholder'
 
+/* surface는 canvas 바탕 위에서만 보이는 면이라 미리보기도 canvas 위에 둔다 */
+function OnCanvas({ children }: { children: ReactNode }) {
+  return <div className="bg-canvas rounded-lg p-4">{children}</div>
+}
+
 function render(options: RenderOptions) {
+  const variant = options.variant === 'surface' ? 'surface' : 'outlined'
   const showDelta = options.delta !== 'hidden'
   const showHint = options.hint === 'shown'
-  return (
+  const card = (
     <StatCard
       label="이번 달 매출"
       value="₩12,400,000"
       deltaPct={showDelta ? 8.2 : undefined}
       hint={showHint ? '이번 달 1일부터 오늘까지 누적된 결제 완료 금액이에요' : undefined}
+      variant={variant}
     />
   )
+  return variant === 'surface' ? <OnCanvas>{card}</OnCanvas> : card
 }
 
 function renderExample(exampleId: string): ReactNode {
@@ -40,6 +48,16 @@ function renderExample(exampleId: string): ReactNode {
         />
       )
 
+    case 'on-canvas':
+      return (
+        <OnCanvas>
+          <div className="grid grid-cols-2 gap-3">
+            <StatCard label="정산 예정 금액" value="₩8,240,000" variant="surface" />
+            <StatCard label="정산 완료 금액" value="₩31,560,000" variant="surface" />
+          </div>
+        </OnCanvas>
+      )
+
     case 'no-delta':
       return <StatCard label="누적 가입자" value="102,304명" />
 
@@ -59,7 +77,7 @@ export function StatCardPage() {
     <ComponentPage
       meta={meta}
       render={render}
-      preview={render({ delta: 'shown', hint: 'hidden' })}
+      preview={render({ variant: 'outlined', delta: 'shown', hint: 'hidden' })}
       renderExample={renderExample}
     />
   )
