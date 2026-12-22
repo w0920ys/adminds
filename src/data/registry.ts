@@ -5310,7 +5310,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '호버·포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫힌다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 글자는 text-14이고 트리거를 향한 작은 꼬리(Arrow)가 함께 붙는다. 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링된다',
+        note: '호버, 포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫혀요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-14, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 트리거 가운데를 가리키는 꼬리가 몸통과 같은 색으로 이음새 없이 붙고, showTail로 숨길 수 있어요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
       },
     ],
     /*
@@ -5322,6 +5322,12 @@ export const components: ComponentMeta[] = [
      * 같은 이유로 properties에 두지 않는다. side prop 자체는
      * 컴포넌트에 그대로 있고 위치 차이는 Usage·Cases에서 실제
      * 호버로 보인다.
+     *
+     * 위치(placement)와 꼬리(showTail)는 열린 말풍선끼리 비교해야 뜻이
+     * 있어서, Properties 축 대신 TooltipPage의 Placement·Tail 절에서
+     * open을 제어 값으로 넘겨 열어 둔 채로 보인다. 축 무대는 render가
+     * 말풍선을 붙일 무대(container)를 모르므로 열어 두면 body에 떠서
+     * 스크롤해도 GNB 위에 남는다.
      */
     properties: [],
     guidelines: [

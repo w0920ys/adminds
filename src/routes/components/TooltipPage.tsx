@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Info, Pencil, Trash2 } from 'lucide-react'
 import { Bounds } from '@/components/docs/Bounds'
 import { ComponentPage } from '@/components/docs/ComponentPage'
+import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger, type TooltipPlacement } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
 import { getComponent } from '@/data/registry'
 import { Placeholder } from '@/routes/Placeholder'
 
@@ -246,6 +248,173 @@ function AnatomyPreview() {
   )
 }
 
+/*
+ * 위치 표본은 열두 말풍선을 한꺼번에 열어 둔다. 우리 Tooltip은 open을
+ * 넘기면 그 값을 그대로 따르므로(Radix가 보내는 닫힘 신호는 onOpenChange로만
+ * 흘러간다) defaultOpen과 달리 호버가 빠져도 닫히지 않는다.
+ *
+ * 열린 말풍선은 document.body가 아니라 이 무대 안으로 내보낸다. body로
+ * 나가면 position:fixed라 main을 스크롤해도 GNB 위에 떠 있다. 무대에
+ * transform을 걸어 fixed의 기준 상자로 만들고 그 안에 붙이면 말풍선이
+ * 트리거와 함께 스크롤되고 main 바깥에서는 잘린다.
+ * 꼬리 예시도 같은 방식으로 연다.
+ *
+ * 표본은 이름이 가리키는 자리 그대로 보여야 하므로 avoidCollisions를 끈다.
+ * 켜 두면 무대가 아직 화면 아래에 있을 때 자리가 모자라다고 보고 뒤집는다.
+ */
+
+type PlacementGroup = {
+  side: string
+  /** 말풍선이 뜰 자리를 비워 두도록 트리거를 칸의 반대쪽으로 민다 */
+  cell: string
+  items: { placement: TooltipPlacement; label: string }[]
+}
+
+const PLACEMENT_GROUPS: PlacementGroup[] = [
+  {
+    side: 'top',
+    cell: 'items-end justify-center pb-4',
+    items: [
+      { placement: 'top-left', label: '왼쪽 맞춤' },
+      { placement: 'top-center', label: '가운데 맞춤' },
+      { placement: 'top-right', label: '오른쪽 맞춤' },
+    ],
+  },
+  {
+    side: 'bottom',
+    cell: 'items-start justify-center pt-4',
+    items: [
+      { placement: 'bottom-left', label: '왼쪽 맞춤' },
+      { placement: 'bottom-center', label: '가운데 맞춤' },
+      { placement: 'bottom-right', label: '오른쪽 맞춤' },
+    ],
+  },
+  {
+    side: 'left',
+    cell: 'items-center justify-end pr-4',
+    items: [
+      { placement: 'left-top', label: '위 맞춤' },
+      { placement: 'left-center', label: '가운데 맞춤' },
+      { placement: 'left-bottom', label: '아래 맞춤' },
+    ],
+  },
+  {
+    side: 'right',
+    cell: 'items-center justify-start pl-4',
+    items: [
+      { placement: 'right-top', label: '위 맞춤' },
+      { placement: 'right-center', label: '가운데 맞춤' },
+      { placement: 'right-bottom', label: '아래 맞춤' },
+    ],
+  },
+]
+
+const PLACEMENT_RULES = [
+  '기본 자리는 top-center예요. 따로 이유가 없으면 바꾸지 않아요.',
+  '위쪽에 GNB나 표 머리처럼 가리면 안 되는 내용이 바짝 붙어 있으면 bottom에 둬요.',
+  '세로로 늘어선 메뉴 항목에는 right를 써서 바로 위아래 항목을 가리지 않게 해요.',
+  '트리거가 화면이나 표의 왼쪽 끝에 있으면 left 정렬, 오른쪽 끝에 있으면 right 정렬로 말풍선이 안쪽으로 펼쳐지게 해요. 좌우 위치에서는 같은 이유로 top, bottom 정렬을 골라요.',
+  '자리가 모자라면 반대쪽으로 저절로 뒤집혀요. 처음 자리만 정하면 돼요.',
+]
+
+function PlacementSection() {
+  const [stage, setStage] = useState<HTMLDivElement | null>(null)
+  return (
+    <>
+      <p className="text-muted-foreground text-16">
+        위치는 말풍선이 트리거의 어느 쪽에 뜨는지, 정렬은 그쪽에서 어디에 맞추는지예요. placement에{' '}
+        <span className="whitespace-nowrap">'left-center'</span>,{' '}
+        <span className="whitespace-nowrap">'right-bottom'</span>처럼 위치와 정렬을 한 이름으로 줘요. 위아래에 뜨면 정렬을 left,
+        center, right로, 좌우에 뜨면 top, center, bottom으로 읽어요. 꼬리는 정렬과 상관없이 늘 트리거
+        가운데를 가리키고, 정렬에 따라 말풍선의 가운데, 앞쪽, 뒤쪽에 붙어요.
+      </p>
+      <p className="text-muted-foreground text-16">
+        placement는 Radix의 side와 align으로 풀려요. 앞 단어가 side, 뒤 단어가 align이고, left와 top은
+        start, right와 bottom은 end, center는 center예요. side와 align을 직접 줘도 되고, 둘 다 주면
+        placement가 우선해요.
+      </p>
+      <ExampleFrame>
+        <div ref={setStage} data-slot="tooltip-placement-stage" className="flex transform-gpu flex-col gap-6">
+          {PLACEMENT_GROUPS.map((group) => (
+            <div key={group.side} className="flex flex-col gap-2">
+              <span className="text-muted-foreground text-12 font-medium">{group.side}</span>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {group.items.map((item) => (
+                  <div key={item.placement} className={cn('bg-surface flex h-36 rounded-md border', group.cell)}>
+                    {stage && (
+                      <Tooltip open>
+                        <TooltipTrigger asChild>
+                          <Button variant="outline" size="sm" className="w-24">
+                            트리거
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent placement={item.placement} container={stage} avoidCollisions={false}>
+                          <span className="block font-medium">{item.placement}</span>
+                          <span className="block">{item.label}</span>
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </ExampleFrame>
+      <ol className="text-muted-foreground flex max-w-2xl list-decimal flex-col gap-2 pl-6 text-16">
+        {PLACEMENT_RULES.map((rule) => (
+          <li key={rule}>{rule}</li>
+        ))}
+      </ol>
+    </>
+  )
+}
+
+const TAIL_EXAMPLES = [
+  { id: 'shown', title: '꼬리 보이기', note: 'showTail 기본값(true)이에요.', showTail: true },
+  { id: 'hidden', title: '꼬리 숨기기', note: 'showTail={false}예요.', showTail: false },
+] as const
+
+function TailSection() {
+  const [stage, setStage] = useState<HTMLDivElement | null>(null)
+  return (
+    <>
+      <p className="text-muted-foreground text-16">
+        꼬리는 몸통과 같은 색으로 이어 붙여 둘 사이에 선이나 그림자가 없어요. 기본은 꼬리를 보여요.
+        아이콘 버튼처럼 작은 트리거가 여럿 붙어 있을 때 어느 것을 설명하는지 꼬리가 짚어 줘요. 가리킬
+        대상이 바로 아래 하나뿐이라 헷갈릴 일이 없을 때는 숨겨도 돼요. 꼬리를 숨기면 말풍선 모서리가
+        트리거 모서리에 맞춰져요.
+      </p>
+      <div ref={setStage} data-slot="tooltip-tail-stage" className="grid transform-gpu gap-4 sm:grid-cols-2">
+        {TAIL_EXAMPLES.map((example) => (
+          <div key={example.id} className="flex min-w-0 flex-col gap-3">
+            <div>
+              <strong className="text-16">{example.title}</strong>
+              <p className="text-muted-foreground mt-2 text-16">{example.note}</p>
+            </div>
+            <ExampleFrame>
+              <div className="flex h-28 items-end justify-center pb-2">
+                {stage && (
+                  <Tooltip open>
+                    <TooltipTrigger asChild>
+                      <Button variant="ghost" size="icon" aria-label="수정">
+                        <Pencil />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent showTail={example.showTail} container={stage} avoidCollisions={false}>
+                      수정
+                    </TooltipContent>
+                  </Tooltip>
+                )}
+              </div>
+            </ExampleFrame>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
 export function TooltipPage() {
   const meta = getComponent('tooltip')
   if (!meta) return <Placeholder title="Tooltip 메타를 찾을 수 없습니다" />
@@ -257,6 +426,10 @@ export function TooltipPage() {
       preview={<AnatomyPreview />}
       renderGuidelineExample={renderGuidelineExample}
       renderExample={renderExample}
+      extraSections={[
+        { title: 'Placement', node: <PlacementSection /> },
+        { title: 'Tail', node: <TailSection /> },
+      ]}
     />
   )
 }
