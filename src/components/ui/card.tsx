@@ -30,6 +30,12 @@ const CardPaddingContext = React.createContext<CardPadding>('default')
  * 단계 밝은 표면(--surface-raised)에 얹히고 그림자·테두리 둘 다
  * 두지 않는다. outlined는 라이트·다크 모두 테두리 + bg-card로 고정이다.
  *
+ * surface는 면으로만 갈리는 구획이다. 테두리도 그림자도 없이 bg-card
+ * 하나라, 바탕이 canvas인 화면(App Shell 본문)에서만 바탕과 갈린다.
+ * 조회 패널, 처리 띠, 요약 카드, 표 묶음처럼 바탕 위에 놓이는 구획에
+ * 쓴다. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 바탕과 같은 색이
+ * 되어 사라지므로 outlined를 쓴다.
+ *
  * min-w-0: Card는 grid/flex 칸(예: KPI 타일 그리드)의 자식으로도 자주
  * 쓰인다. 기본 min-width:auto 상태로는 내부에 줄바꿈 없는 텍스트가
  * 하나만 있어도 그 텍스트 폭만큼 칸을 억지로 넓혀 부모 그리드 전체가
@@ -42,6 +48,7 @@ const cardVariants = cva('flex min-w-0 flex-col gap-6 rounded-lg py-6 text-card-
     variant: {
       outlined: 'border bg-card',
       elevated: 'bg-card shadow-sm dark:bg-surface-raised dark:shadow-none',
+      surface: 'bg-card',
     },
   },
   defaultVariants: { variant: 'outlined' },

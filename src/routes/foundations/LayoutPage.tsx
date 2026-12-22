@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { cn } from '@/lib/utils'
@@ -252,6 +253,24 @@ export function LayoutPage() {
           <code className="text-12">Field</code>가 쓰는 <code className="text-12">grid-cols-[auto_1fr]</code>)는
           recipe의 대상이 아닙니다 — 카드 나열이 아닌 다른 문제입니다. 한 줄짜리 배치도 grid 대신
           flex로 충분합니다.
+        </p>
+      </DocSection>
+
+      <DocSection title="Background layers">
+        <p className="text-muted-foreground text-16">
+          <code className="text-12">App Shell</code> 화면은 바탕 위에 구획을 얹는 구조예요. 본문
+          뒤는 <code className="text-12">canvas</code> 바탕이고, Page Header와 탭 줄은 그 바탕 위에
+          그대로 놓여요. 사이드바와 본문의 구획(조회 패널, 처리 띠, 요약 카드, 표 묶음)은{' '}
+          <code className="text-12">card</code> 면으로 떠서 선 없이 갈려요. 본문의 구획은 Card를
+          variant <code className="text-12">surface</code>로 두고, 표는 페이지 줄과 함께 Card
+          surface 하나로 감싸요.
+        </p>
+        <p className="text-muted-foreground text-16">
+          층과 토큰, 테두리가 남는 곳과 없어지는 곳은{' '}
+          <Link to="/foundations/color-role" className="underline underline-offset-2">
+            Color Role
+          </Link>
+          의 Hierarchy에 있어요.
         </p>
       </DocSection>
 

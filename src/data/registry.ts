@@ -2993,7 +2993,7 @@ export const components: ComponentMeta[] = [
     changedIn: 'v0.29.0',
     purpose: '관련된 내용을 하나의 틀로 묶어 보인다. 안쪽 구획은 Separator로 나눈다.',
     anatomy: [
-      { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리·배경·그림자' },
+      { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리, 면, 그림자' },
       {
         part: 'header',
         label: 'Header',
@@ -3020,11 +3020,18 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         title: 'Variant',
-        description: '테두리를 쓸지 그림자를 쓸지 정한다.',
+        description: '구획을 테두리, 그림자, 면 가운데 무엇으로 가를지 정해요.',
         display: 'row',
         options: [
-          { value: 'outlined', note: '기본. 카드가 여럿 나란히 놓이는 화면. 그림자가 여럿이면 화면이 들뜬다' },
+          {
+            value: 'outlined',
+            note: '기본. 흰 면 위(확인 창, Sheet, 다른 Card 안)에 놓이는 카드. 바탕과 색이 같아 테두리로 갈라요',
+          },
           { value: 'elevated', note: '배경 위에 떠 있어야 하는 하나짜리 카드' },
+          {
+            value: 'surface',
+            note: 'canvas 바탕(App Shell 본문) 위의 구획. 테두리와 그림자 없이 bg-card 면 하나로 갈라요',
+          },
         ],
       },
       {
@@ -3060,12 +3067,31 @@ export const components: ComponentMeta[] = [
         do: ["표를 담을 때는 padding을 'none'으로 둔다"],
         dont: ['표와 카드 양쪽에 여백을 겹쳐 두지 않는다'],
       },
+      {
+        id: 'surface-on-canvas',
+        title: '바탕 위 구획은 surface로 둬요',
+        body: 'App Shell 본문의 바탕은 canvas예요. 그 위에 놓이는 조회 패널, 처리 띠, 요약 카드는 테두리 없이 흰 면으로 띄워 갈라요. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 써요.',
+        do: ['canvas 바탕 위 구획은 variant를 surface로 둬요', '흰 면 위에 놓이는 카드는 outlined로 둬요'],
+        dont: ['canvas 바탕 위 구획에 테두리를 다시 두르지 않아요', '흰 면 위에 surface를 두지 않아요'],
+      },
+      {
+        id: 'table-in-surface',
+        title: '표 묶음은 Card surface로 감싸요',
+        body: "표를 바탕 위에 바로 두지 않아요. 표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸 흰 구획 하나로 읽히게 해요. 표 그릇은 가로 스크롤 흐림을 쓰므로 면은 그릇이 아니라 바깥 Card에 칠해요.",
+        do: ["표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸요"],
+        dont: ['표를 canvas 바탕 위에 바로 두지 않아요', '표 그릇에 직접 면 색을 칠하지 않아요'],
+      },
     ],
     usage: [
       { id: 'dashboard-metric', title: '대시보드의 지표', note: '지표 하나를 카드 한 장에 담는다' },
       { id: 'detail-section', title: '상세 화면의 구획', note: '상세 화면을 여러 구획으로 나누고 구획마다 카드를 둔다' },
       { id: 'settings-group', title: '설정 묶음', note: '관련된 설정 항목을 하나의 카드로 묶는다' },
       { id: 'table-frame', title: '표를 담는 틀', note: 'padding을 none으로 두고 표의 여백을 그대로 쓴다' },
+      {
+        id: 'canvas-sections',
+        title: 'App Shell 본문의 구획',
+        note: 'canvas 바탕 위에 조회 패널과 표 묶음을 surface 카드로 얹어요. 선 없이 면의 밝기로 갈려요',
+      },
     ],
     cases: [
       { id: 'title-only', title: '제목만 있고 내용이 없는 경우', note: '내용 없이 제목만 있어도 카드 구조는 그대로 유지된다' },

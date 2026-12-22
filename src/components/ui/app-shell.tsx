@@ -160,9 +160,16 @@ export function AppShell({
        * 문서 전체가 스크롤됐다 — 네비 클릭 시 main.scrollTop이 0에
        * 고정되는 형태로 드러났다. 모바일은 그대로 셸 전체가 페이지처럼
        * 자연스럽게 스크롤되는 편이 사이드바 없는 레이아웃에 더 맞는다.
+       *
+       * 배경 층: 셸 바탕은 canvas, 사이드바와 모바일 상단 바는 구획이라
+       * bg-card로 얹는다. 면의 밝기 차이로 갈리므로 사이드바 오른쪽 선과
+       * 상단 바 아래 선은 두지 않는다.
        */}
-      <div className={cn('bg-background text-foreground flex flex-col md:h-svh md:flex-row', className)}>
-        <aside className="hidden min-w-0 shrink-0 flex-col border-r md:flex md:w-56">
+      <div
+        data-slot="app-shell"
+        className={cn('bg-canvas text-foreground flex flex-col md:h-svh md:flex-row', className)}
+      >
+        <aside data-slot="app-shell-sidebar" className="bg-card hidden min-w-0 shrink-0 flex-col md:flex md:w-56">
           <div className="flex h-14 items-center gap-2 px-4 font-semibold">{brand}</div>
           {nav.length > 0 && (
             /*
@@ -182,7 +189,7 @@ export function AppShell({
           {actions && <div className={cn('border-t p-2', nav.length === 0 && 'mt-auto')}>{actions}</div>}
         </aside>
 
-        <header className="border-b md:hidden">
+        <header className="bg-card md:hidden">
           <div className="flex h-14 items-center gap-2 px-4 font-semibold">
             {nav.length > 0 && (
               <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
@@ -214,7 +221,9 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="min-h-0 min-w-0 flex-1 md:overflow-y-auto">{children}</main>
+        <main data-slot="app-shell-main" className="min-h-0 min-w-0 flex-1 md:overflow-y-auto">
+          {children}
+        </main>
       </div>
     </TooltipProvider>
   )
