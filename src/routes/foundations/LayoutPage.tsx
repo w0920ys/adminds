@@ -48,7 +48,7 @@ const GRID_RECIPES = [
     name: 'Quarter',
     classes: 'col-span-1 sm:col-span-1 lg:col-span-3',
     spans: [3, 3, 3, 3],
-    usage: '차트·설명이 딸린 요약 카드 — 정보량이 있는 4-up',
+    usage: '차트·설명이 딸린 Metric Card — 정보량이 있는 4-up',
   },
   {
     name: 'Sixth',
@@ -260,7 +260,7 @@ export function LayoutPage() {
         <p className="text-muted-foreground text-16">
           <code className="text-12">App Shell</code> 화면은 바탕 위에 구획을 얹는 구조예요. 본문
           뒤는 <code className="text-12">canvas</code> 바탕이고, Page Header와 탭 줄은 그 바탕 위에
-          그대로 놓여요. 사이드바와 본문의 구획(조회 패널, 처리 띠, 요약 카드, 표 묶음)은{' '}
+          그대로 놓여요. 사이드바와 본문의 구획(조회 패널, 처리 띠, Metric Card, 표 묶음)은{' '}
           <code className="text-12">card</code> 면으로 떠서 선 없이 갈려요. 본문의 구획은 Card를
           variant <code className="text-12">surface</code>로 두고, 표는 페이지 줄과 함께 Card
           surface 하나로 감싸요.

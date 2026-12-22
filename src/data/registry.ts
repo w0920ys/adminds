@@ -3070,7 +3070,7 @@ export const components: ComponentMeta[] = [
       {
         id: 'surface-on-canvas',
         title: '바탕 위 구획은 surface로 둬요',
-        body: 'App Shell 본문의 바탕은 canvas예요. 그 위에 놓이는 조회 패널, 처리 띠, 요약 카드는 테두리 없이 흰 면으로 띄워 갈라요. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 써요.',
+        body: 'App Shell 본문의 바탕은 canvas예요. 그 위에 놓이는 조회 패널, 처리 띠, Metric Card는 테두리 없이 흰 면으로 띄워 갈라요. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 써요.',
         do: ['canvas 바탕 위 구획은 variant를 surface로 둬요', '흰 면 위에 놓이는 카드는 outlined로 둬요'],
         dont: ['canvas 바탕 위 구획에 테두리를 다시 두르지 않아요', '흰 면 위에 surface를 두지 않아요'],
       },
@@ -3582,6 +3582,79 @@ export const components: ComponentMeta[] = [
     verified: false,
   },
   {
+    id: 'metric-card',
+    name: 'Metric Card',
+    aliases: ['통계 카드', 'KPI 카드', '지표 카드', 'kpi'],
+    category: 'data-display',
+    status: 'stable',
+    addedIn: 'v0.21.0',
+    changedIn: 'v0.31.0',
+    purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.',
+    anatomy: [],
+    properties: [
+      {
+        name: 'variant',
+        title: 'Variant',
+        description: '타일을 Card의 어느 variant로 그릴지 정해요. 놓인 바탕에 맞춰 골라요.',
+        display: 'row',
+        options: [
+          { value: 'outlined', note: '기본. 흰 면 위에 놓일 때' },
+          { value: 'surface', note: 'App Shell 본문처럼 canvas 바탕 위에 바로 놓일 때' },
+        ],
+      },
+      {
+        name: 'delta',
+        title: 'Delta',
+        description: '증감 배지를 보일지 정한다. deltaPct를 생략하면 배지 없이 값만 보인다.',
+        display: 'row',
+        options: [
+          { value: 'shown', note: '기본. 이전 기간과 비교할 값이 있을 때' },
+          { value: 'hidden', note: '첫 집계처럼 비교할 이전 값이 아직 없을 때' },
+        ],
+      },
+      {
+        name: 'hint',
+        title: 'Hint',
+        description: '라벨 옆에 설명 툴팁을 보일지 정한다.',
+        display: 'row',
+        options: [
+          { value: 'hidden', note: '기본' },
+          { value: 'shown', note: '지표 이름만으로 뜻이 짐작되지 않을 때' },
+        ],
+      },
+    ],
+    guidelines: [
+      {
+        id: 'value-already-formatted',
+        title: '값은 이미 포맷된 문자열로 받는다',
+        body: '단위(₩, %, 만 단위 축약 등)는 서비스마다 다른 규칙이라 이 컴포넌트가 알지 못합니다. 호출하는 쪽이 포맷을 마친 문자열을 value로 넘깁니다.',
+        do: ['호출부의 format 유틸로 통화·퍼센트·단위를 미리 붙인 문자열을 넘긴다'],
+        dont: ['MetricCard 안에 단위나 자릿수 포맷 로직을 새로 넣지 않는다'],
+      },
+      {
+        id: 'tooltip-provider-required',
+        title: 'hint를 쓰려면 TooltipProvider가 필요하다',
+        body: '호출하는 쪽에서 트리를 TooltipProvider로 감싸지 않으면 hint가 있을 때 런타임 에러가 납니다. 이 저장소는 AppShell이 최상단에서 이미 감싸므로 별도 조치 없이 안전합니다.',
+        do: ['앱 최상단(AppShell 등)에서 TooltipProvider로 트리를 감싼 뒤 hint를 쓴다'],
+        dont: ['TooltipProvider 없는 트리에 hint만 급하게 추가하지 않는다'],
+      },
+    ],
+    usage: [
+      { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 MetricCard를 grid로 나란히 두어 핵심 지표를 한눈에 본다' },
+      { id: 'with-hint', title: '설명이 필요한 지표', note: '지표 이름만으로 뜻이 짐작되지 않을 때 hint로 보충한다' },
+      {
+        id: 'on-canvas',
+        title: 'canvas 바탕 위의 요약 타일',
+        note: 'App Shell 본문에 바로 놓이면 variant를 surface로 넘겨 다른 구획처럼 테두리 없는 흰 면으로 보여요. 흰 면 위에서는 outlined를 그대로 써요',
+      },
+    ],
+    cases: [
+      { id: 'no-delta', title: '증감이 없는 경우', note: 'deltaPct를 생략하면 배지 없이 값만 보인다' },
+      { id: 'negative-value', title: '값 자체가 음수인 경우', note: '순손실처럼 값 자체가 음수여도 포맷은 호출부 책임이라 그대로 보인다' },
+    ],
+    verified: true,
+  },
+  {
     id: 'page-header',
     name: 'Page Header',
     aliases: ['페이지 헤더', '페이지 타이틀', '상단 타이틀', 'title bar', 'page title'],
@@ -3843,79 +3916,6 @@ export const components: ComponentMeta[] = [
     verified: false,
   },
   {
-    id: 'stat-card',
-    name: 'Stat Card',
-    aliases: ['통계 카드', 'KPI 카드', '지표 카드', 'kpi', 'metric card'],
-    category: 'data-display',
-    status: 'stable',
-    addedIn: 'v0.21.0',
-    changedIn: 'v0.31.0',
-    purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.',
-    anatomy: [],
-    properties: [
-      {
-        name: 'variant',
-        title: 'Variant',
-        description: '타일을 Card의 어느 variant로 그릴지 정해요. 놓인 바탕에 맞춰 골라요.',
-        display: 'row',
-        options: [
-          { value: 'outlined', note: '기본. 흰 면 위에 놓일 때' },
-          { value: 'surface', note: 'App Shell 본문처럼 canvas 바탕 위에 바로 놓일 때' },
-        ],
-      },
-      {
-        name: 'delta',
-        title: 'Delta',
-        description: '증감 배지를 보일지 정한다. deltaPct를 생략하면 배지 없이 값만 보인다.',
-        display: 'row',
-        options: [
-          { value: 'shown', note: '기본. 이전 기간과 비교할 값이 있을 때' },
-          { value: 'hidden', note: '첫 집계처럼 비교할 이전 값이 아직 없을 때' },
-        ],
-      },
-      {
-        name: 'hint',
-        title: 'Hint',
-        description: '라벨 옆에 설명 툴팁을 보일지 정한다.',
-        display: 'row',
-        options: [
-          { value: 'hidden', note: '기본' },
-          { value: 'shown', note: '지표 이름만으로 뜻이 짐작되지 않을 때' },
-        ],
-      },
-    ],
-    guidelines: [
-      {
-        id: 'value-already-formatted',
-        title: '값은 이미 포맷된 문자열로 받는다',
-        body: '단위(₩, %, 만 단위 축약 등)는 서비스마다 다른 규칙이라 이 컴포넌트가 알지 못합니다. 호출하는 쪽이 포맷을 마친 문자열을 value로 넘깁니다.',
-        do: ['호출부의 format 유틸로 통화·퍼센트·단위를 미리 붙인 문자열을 넘긴다'],
-        dont: ['StatCard 안에 단위나 자릿수 포맷 로직을 새로 넣지 않는다'],
-      },
-      {
-        id: 'tooltip-provider-required',
-        title: 'hint를 쓰려면 TooltipProvider가 필요하다',
-        body: '호출하는 쪽에서 트리를 TooltipProvider로 감싸지 않으면 hint가 있을 때 런타임 에러가 납니다. 이 저장소는 AppShell이 최상단에서 이미 감싸므로 별도 조치 없이 안전합니다.',
-        do: ['앱 최상단(AppShell 등)에서 TooltipProvider로 트리를 감싼 뒤 hint를 쓴다'],
-        dont: ['TooltipProvider 없는 트리에 hint만 급하게 추가하지 않는다'],
-      },
-    ],
-    usage: [
-      { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 StatCard를 grid로 나란히 두어 핵심 지표를 한눈에 본다' },
-      { id: 'with-hint', title: '설명이 필요한 지표', note: '지표 이름만으로 뜻이 짐작되지 않을 때 hint로 보충한다' },
-      {
-        id: 'on-canvas',
-        title: 'canvas 바탕 위의 요약 타일',
-        note: 'App Shell 본문에 바로 놓이면 variant를 surface로 넘겨 다른 구획처럼 테두리 없는 흰 면으로 보여요. 흰 면 위에서는 outlined를 그대로 써요',
-      },
-    ],
-    cases: [
-      { id: 'no-delta', title: '증감이 없는 경우', note: 'deltaPct를 생략하면 배지 없이 값만 보인다' },
-      { id: 'negative-value', title: '값 자체가 음수인 경우', note: '순손실처럼 값 자체가 음수여도 포맷은 호출부 책임이라 그대로 보인다' },
-    ],
-    verified: true,
-  },
-  {
     id: 'table',
     name: 'Table',
     aliases: ['테이블', '표', '목록', 'grid', 'list'],
@@ -4076,7 +4076,7 @@ export const components: ComponentMeta[] = [
       },
     ],
     usage: [
-      { id: 'stat-card-delta', title: 'StatCard의 증감 표시', note: '라벨과 큰 숫자 옆에 붙여 증감을 함께 보인다' },
+      { id: 'metric-card-delta', title: 'MetricCard의 증감 표시', note: '라벨과 큰 숫자 옆에 붙여 증감을 함께 보인다' },
       { id: 'table-cell-delta', title: '표 셀의 증감 열', note: '행마다 직전 기간 대비 증감을 짧게 보인다' },
     ],
     cases: [

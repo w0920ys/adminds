@@ -87,7 +87,7 @@ const DECISION = [
  */
 const LAYERS: { name: string; layer: string; className: string; note: string }[] = [
   { name: 'canvas', layer: '바탕', className: 'bg-canvas', note: 'App Shell 본문 뒤, Page Header와 탭 줄이 놓이는 곳' },
-  { name: 'card', layer: '구획', className: 'bg-card', note: '사이드바, 조회 패널, 처리 띠, 요약 카드, 표 묶음' },
+  { name: 'card', layer: '구획', className: 'bg-card', note: '사이드바, 조회 패널, 처리 띠, Metric Card, 표 묶음' },
   { name: 'surface-raised', layer: '구획 안 묶음', className: 'bg-surface-raised', note: '구획 안에서 한 단계 더 뜬 묶음' },
   { name: 'popover', layer: '떠 있는 것', className: 'bg-popover border shadow-md', note: '선택 목록, 팝오버' },
 ]
@@ -106,7 +106,7 @@ const BORDERS_KEPT = [
 
 /* 면의 밝기가 대신 가르므로 테두리를 두지 않는 자리 */
 const BORDERS_REMOVED = [
-  '바탕 위 구획(조회 패널, 처리 띠, 요약 접이, 요약 카드)의 Card 바깥선. Card variant를 surface로 둬요',
+  '바탕 위 구획(조회 패널, 처리 띠, 요약 접이, Metric Card)의 Card 바깥선. Card variant를 surface로 둬요',
   '표 바깥선. 표 묶음을 감싼 Card surface가 대신 구획이 돼요',
   'App Shell 사이드바의 오른쪽 선',
   'Page Header의 아래 선',

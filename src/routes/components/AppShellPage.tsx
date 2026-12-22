@@ -149,7 +149,7 @@ function AppShellDemo({
        * whitespace-nowrap을 브랜드 슬롯 자체에 둔다 — brand는 셸이
        * 알지 못하는 opaque ReactNode라, 모바일 헤더에서 햄버거·actions와
        * 한 줄을 다툴 만큼 좁아지면 공백 없는 한글 문자열이 글자 단위로
-       * 줄바뀜된다(StatCard의 값 줄바꿈과 같은 종류의 함정). 이 슬롯을
+       * 줄바뀜된다(MetricCard의 값 줄바꿈과 같은 종류의 함정). 이 슬롯을
        * 채우는 쪽이 직접 막아야 한다.
        */
       brand={<span className="whitespace-nowrap">먹었지</span>}

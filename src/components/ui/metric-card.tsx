@@ -21,7 +21,7 @@ import { TrendBadge } from '@/components/ui/trend-badge'
  * 화면은 바뀌지 않는다. canvas 바탕 위에 바로 놓일 때만 surface를 넘겨
  * 다른 구획처럼 테두리 없는 흰 면으로 보이게 한다.
  */
-export function StatCard({
+export function MetricCard({
   label,
   value,
   deltaPct,

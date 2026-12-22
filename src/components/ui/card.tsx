@@ -32,7 +32,7 @@ const CardPaddingContext = React.createContext<CardPadding>('default')
  *
  * surface는 면으로만 갈리는 구획이다. 테두리도 그림자도 없이 bg-card
  * 하나라, 바탕이 canvas인 화면(App Shell 본문)에서만 바탕과 갈린다.
- * 조회 패널, 처리 띠, 요약 카드, 표 묶음처럼 바탕 위에 놓이는 구획에
+ * 조회 패널, 처리 띠, Metric Card, 표 묶음처럼 바탕 위에 놓이는 구획에
  * 쓴다. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 바탕과 같은 색이
  * 되어 사라지므로 outlined를 쓴다.
  *
