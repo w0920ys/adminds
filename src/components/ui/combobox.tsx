@@ -287,8 +287,16 @@ function Combobox(props: ComboboxProps) {
         읽힌다. 열리는 표면이 목록 하나가 아니라 검색 칸과 목록을 함께 담은
         대화상자라 트리거의 aria-haspopup도 listbox가 아니라 dialog다 —
         DatePicker의 트리거와 같은 값이다.
+
+        목록 폭은 입력칸 폭을 따르되 w-72(288px) 아래로는 줄지 않는다. 예전에는
+        w-72로 못 박아, 넓은 입력칸 아래에서 목록만 좁고 긴 이름이 꺾였다.
+        --radix-popover-trigger-width는 Radix가 Content에 내려 주는 트리거 폭이다.
       */}
-      <PopoverContent aria-label="선택 목록" align="start" className="w-72 p-0">
+      <PopoverContent
+        aria-label="선택 목록"
+        align="start"
+        className="w-(--radix-popover-trigger-width) min-w-72 p-0"
+      >
         <div className="relative border-b p-1.5">
           <Search
             aria-hidden

@@ -95,8 +95,43 @@ const wideColumns: DataTableColumn<Row>[] = [
   changedColumn,
 ]
 
+/*
+ * 열이 많아 가로로 구르는 표. 빈 결과와 오류에서는 행이 없어 머리 글자만
+ * 열 폭을 잡으므로, 머리가 많아야 표가 예시 칸보다 넓어진다. 안내가 표 전체
+ * 폭이 아니라 보이는 영역 가운데에 오는지 본다.
+ */
+const manyColumns: DataTableColumn<Row>[] = [
+  ...wideColumns,
+  { id: 'status', header: '상태', cell: (row) => row.status },
+  { id: 'verified', header: '검증 여부', cell: (row) => (row.verified ? '예' : '아니요') },
+  { id: 'usage-count', header: '쓰임 예시 수', numeric: true, cell: (row) => row.usage.length },
+  { id: 'case-count', header: '경우 예시 수', numeric: true, cell: (row) => row.cases.length },
+  { id: 'guideline-count', header: '지침 수', numeric: true, cell: (row) => row.guidelines.length },
+  { id: 'purpose', header: '설명', cell: (row) => row.purpose },
+]
+
 const axisColumns = [nameColumn, categoryColumn]
 const axisRows = components.slice(0, 7)
+
+/*
+ * 값은 한 자리인데 머리 글자는 여섯 자인 좁은 숫자 열. 정렬할 수 있어야
+ * 머리가 button이 된다 — 예전에 머리끼리 겹친 것은 그 button이었다.
+ */
+const narrowNumericColumns: DataTableColumn<Row>[] = [
+  nameColumn,
+  { ...aliasColumn, sortValue: (row) => row.aliases.length },
+  { ...addedColumn, header: '도입 버전', numeric: true },
+]
+
+/*
+ * 천 행이 넘는 목록. 이 저장소에 그만한 자료가 없어 컴포넌트 목록을 버전
+ * 묶음 수만큼 되풀이했다 — 행 수가 데이터에서 나오므로 컴포넌트가 늘면
+ * 함께 는다. 페이지 문구의 쉼표와 처음, 마지막 버튼을 보이는 것이 목적이다.
+ */
+const REPEAT = 20
+const manyRows: Row[] = Array.from({ length: REPEAT }, (_, round) =>
+  components.map((row) => ({ ...row, id: `${row.id}-${round + 1}` })),
+).flat()
 
 /*
  * label은 필수 prop이고 표를 감싼 role="region"의 이름이 된다. 한 화면에
@@ -112,7 +147,9 @@ function renderDataTable(options: RenderOptions, context?: RenderContext) {
   const density = options.density === 'default' ? 'default' : 'compact'
   const selection = options.selection ?? 'none'
   const state =
-    options.state === 'loading' ? 'loading' : options.state === 'empty' ? 'empty' : 'default'
+    options.state === 'loading' || options.state === 'empty' || options.state === 'error'
+      ? options.state
+      : 'default'
 
   const stage = context ? `${context.title} 축` : 'Playground'
 
@@ -126,6 +163,8 @@ function renderDataTable(options: RenderOptions, context?: RenderContext) {
         density={density}
         selectable={selection === 'multiple'}
         state={state}
+        /* 축 무대의 다시 시도는 버튼 모양을 보이는 것까지다. 실제로 다시 부르는 모습은 Cases의 '불러오지 못함'이 보인다 */
+        onRetry={state === 'error' ? () => undefined : undefined}
         perPage={3}
       />
     </div>
@@ -411,6 +450,38 @@ function FilterExample() {
   )
 }
 
+/*
+ * 불러오지 못한 표. 다시 시도를 누르면 onRetry가 불려 불러오는 중을 거쳐
+ * 행이 선다. 오류 화면을 다시 보려면 아래 버튼으로 되돌린다.
+ */
+function LoadErrorExample() {
+  const [state, setState] = useState<'error' | 'loading' | 'default'>('error')
+
+  function retry() {
+    setState('loading')
+    window.setTimeout(() => setState('default'), 800)
+  }
+
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <DataTable
+        label="불러오지 못한 컴포넌트 목록 예시"
+        columns={axisColumns}
+        rows={components}
+        getRowId={rowId}
+        state={state}
+        onRetry={retry}
+        perPage={4}
+      />
+      {state === 'default' ? (
+        <Button variant="outline" size="sm" className="self-start" onClick={() => setState('error')}>
+          오류 화면 다시 보기
+        </Button>
+      ) : null}
+    </div>
+  )
+}
+
 function renderExample(exampleId: string): ReactNode {
   switch (exampleId) {
     /*
@@ -477,6 +548,66 @@ function renderExample(exampleId: string): ReactNode {
           state="loading"
           perPage={4}
         />
+      )
+
+    case 'load-error':
+      return <LoadErrorExample />
+
+    case 'wide-empty-and-error':
+      return (
+        <div className="flex w-full flex-col gap-4">
+          <DataTable
+            label="열이 많은 빈 컴포넌트 목록"
+            columns={manyColumns}
+            rows={[]}
+            getRowId={rowId}
+            selectable
+            perPage={3}
+          />
+          <DataTable
+            label="열이 많은 불러오지 못한 컴포넌트 목록"
+            columns={manyColumns}
+            rows={components}
+            getRowId={rowId}
+            selectable
+            state="error"
+            onRetry={() => undefined}
+            perPage={3}
+          />
+        </div>
+      )
+
+    case 'many-rows':
+      return (
+        <DataTable
+          label="천 행이 넘는 컴포넌트 기록"
+          columns={[nameColumn, categoryColumn, addedColumn]}
+          rows={manyRows}
+          getRowId={rowId}
+          density="compact"
+          perPage={10}
+          unit="개"
+        />
+      )
+
+    case 'narrow-numeric-header':
+      return (
+        <div className="flex w-full flex-col gap-4">
+          <DataTable
+            label="좁은 숫자 열이 있는 컴포넌트 목록"
+            columns={narrowNumericColumns}
+            rows={components.slice(0, 3)}
+            getRowId={rowId}
+            perPage={3}
+          />
+          <DataTable
+            label="좁은 숫자 열이 있는 빈 컴포넌트 목록"
+            columns={narrowNumericColumns}
+            rows={[]}
+            getRowId={rowId}
+            perPage={3}
+          />
+        </div>
       )
 
     case 'selection-across-pages':

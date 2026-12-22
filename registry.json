@@ -242,6 +242,7 @@
         "https://adminds.vercel.app/r/button.json",
         "https://adminds.vercel.app/r/sheet.json",
         "https://adminds.vercel.app/r/tokens.json",
+        "https://adminds.vercel.app/r/tooltip.json",
         "https://adminds.vercel.app/r/utils.json"
       ],
       "files": [

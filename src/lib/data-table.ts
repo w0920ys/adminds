@@ -131,3 +131,13 @@ export function pageSelectionState(
   if (picked === 0) return 'none'
   return picked === pageIds.length ? 'all' : 'some'
 }
+
+/*
+ * 표 아래 페이지 문구의 숫자. 천 단위 쉼표를 넣는다 — 1240건보다 1,240건이
+ * 자릿수를 한눈에 읽는다. 표 안 숫자 칸과 같은 ko-KR 규칙이다.
+ */
+const countFormat = new Intl.NumberFormat('ko-KR')
+
+export function formatCount(n: number): string {
+  return countFormat.format(n)
+}

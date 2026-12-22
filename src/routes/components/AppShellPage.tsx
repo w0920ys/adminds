@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { LayoutDashboard, Settings, ShoppingCart, Users } from 'lucide-react'
+import { Calculator, ClipboardCheck, LayoutDashboard, Settings, ShoppingCart, Ticket, Users } from 'lucide-react'
 import { ComponentPage } from '@/components/docs/ComponentPage'
 import type { RenderOptions } from '@/components/docs/PropertyBlock'
-import { AppShell, type AppShellNavItem } from '@/components/ui/app-shell'
+import { AppShell, isAppShellNavGroup, type AppShellNavEntry, type AppShellNavItem } from '@/components/ui/app-shell'
 import { Button } from '@/components/ui/button'
 import { getComponent } from '@/data/registry'
 import { cn } from '@/lib/utils'
@@ -29,6 +29,64 @@ const MANY_NAV_ITEMS: AppShellNavItem[] = [
   { id: 'reports', label: '리포트' },
   { id: 'settings', label: '설정', icon: Settings },
 ]
+
+/*
+ * 어드민 메뉴처럼 묶음과 긴 이름이 섞인 목록. 묶음 밖 항목(대시보드)과 묶음이
+ * 한 배열에 함께 들어간다. 지금 화면은 '정산 관리' 묶음 안이라 그 묶음이
+ * 펼친 채 시작한다.
+ */
+const GROUPED_NAV: AppShellNavEntry[] = [
+  { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
+  {
+    id: 'order-user',
+    label: '주문/유저',
+    items: [
+      { id: 'orders', label: '주문 관리', icon: ShoppingCart },
+      { id: 'users', label: '유저 관리', icon: Users },
+      { id: 'user-membership', label: '유저 이용권 보유 관리', icon: Ticket },
+    ],
+  },
+  {
+    id: 'expert',
+    label: '엑스퍼트 관리',
+    items: [
+      { id: 'expert-quality-en', label: '엑스퍼트 영어 문항 품질 점검 대상 관리', icon: ClipboardCheck },
+      { id: 'expert-quality-ko', label: '엑스퍼트 국어 문항 품질 점검 대상 관리' },
+      { id: 'expert-words', label: '엑스퍼트 영어 단어 관리' },
+    ],
+  },
+  {
+    id: 'settlement',
+    label: '정산 관리',
+    items: [
+      { id: 'settlement-history', label: '정산 내역 조회' },
+      { id: 'expert-settlement', label: '엑스퍼트 정산 관리', icon: Calculator },
+      { id: 'settlement-errors', label: '정산 에러 관리' },
+    ],
+  },
+  { id: 'settings', label: '설정', icon: Settings },
+]
+
+/* 묶음 없이 긴 이름만 섞인 평평한 목록 */
+const LONG_LABEL_NAV: AppShellNavItem[] = [
+  { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
+  { id: 'expert-quality-en', label: '엑스퍼트 영어 문항 품질 점검 대상 관리', icon: ClipboardCheck },
+  { id: 'expert-outer', label: '엑스퍼트 영어 외부지문 리스트' },
+  { id: 'category-bulk', label: '에디션 카테고리 일괄 업데이트' },
+  { id: 'settings', label: '설정', icon: Settings },
+]
+
+/* 묶음 안까지 훑어 지금 항목의 이름을 찾는다 */
+function findLabel(nav: readonly AppShellNavEntry[], id: string | undefined): string | undefined {
+  for (const entry of nav) {
+    if (entry.id === id && !isAppShellNavGroup(entry)) return entry.label
+    if (isAppShellNavGroup(entry)) {
+      const found = entry.items.find((item) => item.id === id)
+      if (found) return found.label
+    }
+  }
+  return undefined
+}
 
 function DemoContent({ label, compact = false }: { label: string; compact?: boolean }) {
   /*
@@ -70,15 +128,20 @@ function DemoContent({ label, compact = false }: { label: string; compact?: bool
  */
 function AppShellDemo({
   nav = NAV_ITEMS,
+  initialActiveId,
   withActions = false,
   compact = false,
+  briefContent = false,
 }: {
-  nav?: AppShellNavItem[]
+  nav?: AppShellNavEntry[]
+  initialActiveId?: string
   withActions?: boolean
   compact?: boolean
+  /* 높이는 그대로 두고 본문만 한 줄로 줄인다. 묶음이 펼쳐진 메뉴는 220px 상자에 다 들지 않는다 */
+  briefContent?: boolean
 }) {
-  const [activeId, setActiveId] = useState(nav[0]?.id)
-  const activeLabel = nav.find((item) => item.id === activeId)?.label ?? '대시보드'
+  const [activeId, setActiveId] = useState(initialActiveId ?? nav[0]?.id)
+  const activeLabel = findLabel(nav, activeId) ?? '대시보드'
 
   return (
     <AppShell
@@ -102,15 +165,17 @@ function AppShellDemo({
       }
       className={cn('overflow-hidden rounded-lg border', compact ? 'md:h-[220px]' : 'md:h-[420px]')}
     >
-      <DemoContent label={activeLabel} compact={compact} />
+      <DemoContent label={activeLabel} compact={compact || briefContent} />
     </AppShell>
   )
 }
 
 function render(options: RenderOptions) {
+  const nav = options.nav === 'empty' ? [] : options.nav === 'grouped' ? GROUPED_NAV : NAV_ITEMS
   return (
     <AppShellDemo
-      nav={options.nav === 'empty' ? [] : NAV_ITEMS}
+      nav={nav}
+      initialActiveId={options.nav === 'grouped' ? 'expert-settlement' : undefined}
       withActions={options.actions === 'shown'}
     />
   )
@@ -126,6 +191,12 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'many-nav-items':
       return <AppShellDemo nav={MANY_NAV_ITEMS} compact />
+
+    case 'grouped-nav':
+      return <AppShellDemo nav={GROUPED_NAV} initialActiveId="expert-settlement" briefContent />
+
+    case 'long-labels':
+      return <AppShellDemo nav={LONG_LABEL_NAV} initialActiveId="expert-quality-en" briefContent />
 
     default:
       return null

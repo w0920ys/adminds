@@ -897,7 +897,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.30.0',
     purpose: '많은 항목 중에서 검색해 하나 이상을 고르게 한다. Popover 위에 세우고 트리거는 Select와 같은 모양이다. 항목이 열 개 이하면 Select로 충분하다.',
     /*
      * Search·List·Item·Empty message는 열린 표면 안에서만 존재하고
@@ -993,6 +993,11 @@ export const components: ComponentMeta[] = [
       { id: 'many-options', title: '항목이 아주 많은 경우', note: '목록이 뷰포트를 넘으면 목록 안에서 스크롤된다' },
       { id: 'many-selected', title: '고른 것이 많은 경우', note: '배지가 늘어나며 트리거가 여러 줄로 늘어난다' },
       { id: 'narrow-screen', title: '좁은 화면', note: '트리거 폭이 줄어도 배지는 줄바꿈되어 잘리지 않는다' },
+      {
+        id: 'wide-trigger',
+        title: '넓은 입력칸',
+        note: '목록 폭은 입력칸 폭을 따른다. 입력칸이 좁아도 w-72 아래로는 줄지 않아 긴 이름이 꺾이지 않는다',
+      },
     ],
     verified: false,
   },
@@ -2140,8 +2145,8 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
-    purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다.',
+    changedIn: 'v0.30.0',
+    purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 쓴다.',
     anatomy: [],
     properties: [
       {
@@ -2151,6 +2156,7 @@ export const components: ComponentMeta[] = [
         display: 'row',
         options: [
           { value: 'with-items', note: '기본. 섹션을 오갈 수 있는 목록을 보인다' },
+          { value: 'grouped', note: '메뉴가 많을 때. 묶음 제목을 눌러 접고 펴고, 지금 화면의 묶음은 펼친 채 시작한다' },
           { value: 'empty', note: '단일 화면 도구처럼 오갈 섹션이 없을 때. actions는 하단에 고정된다' },
         ],
       },
@@ -2187,6 +2193,16 @@ export const components: ComponentMeta[] = [
     cases: [
       { id: 'no-nav', title: 'nav가 없는 경우', note: '사이드바의 nav 영역을 생략하고 actions를 하단에 고정한다' },
       { id: 'many-nav-items', title: 'nav 항목이 많은 경우', note: '사이드바는 스크롤로, 모바일은 Sheet 세로 목록으로 전부 보여준다' },
+      {
+        id: 'grouped-nav',
+        title: '메뉴 묶음',
+        note: "nav에 { id, label, items }인 묶음을 넣는다. 지금 화면(activeId)이 든 묶음은 펼친 채 시작하고, 나머지는 제목을 눌러 펼친다. 펼친 묶음을 부모가 쥐려면 openGroups와 onOpenGroupsChange를 준다",
+      },
+      {
+        id: 'long-labels',
+        title: '긴 메뉴 이름',
+        note: '한 줄에서 말줄임하고, 잘린 이름에 마우스나 포커스를 두면 Tooltip으로 전체 이름을 보인다. 메뉴에 가로 스크롤은 생기지 않는다',
+      },
     ],
     verified: true,
   },
@@ -3155,7 +3171,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.13.0',
-    changedIn: 'v0.13.0',
+    changedIn: 'v0.30.0',
     purpose:
       '여러 행을 훑어보고 골라 한꺼번에 다루는 어드민 표다. 정렬·페이지 나눔·선택을 한 벌로 갖춰 목록 화면마다 그 셋을 다시 짜지 않게 한다. 세 상태 모두 비제어가 기본이고, 이름이 같은 prop을 주면 그때부터 부모가 쥔다.',
     anatomy: [
@@ -3174,7 +3190,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'sortable-header',
         label: 'Sortable header',
-        note: 'sortValue를 준 열의 머리. 이름 전체가 button이 되어 누르면 없음 → 오름차순 → 내림차순 → 없음 순으로 돈다. 정렬 기준을 바꾸면 페이지도 1로 돌아간다',
+        note: 'sortValue를 준 열의 머리. 이름 전체가 button이 되어 누르면 정렬 없음, 오름차순, 내림차순, 정렬 없음 순으로 돈다. 정렬 기준을 바꾸면 페이지도 1로 돌아간다. button은 흐름 안에 있어 머리 글자가 열 폭을 잡고, 숫자 열의 머리는 오른쪽에 붙는다',
       },
       {
         part: 'sort-indicator',
@@ -3195,7 +3211,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'footer',
         label: 'Footer',
-        note: 'Pagination을 담는 자리. 전체 건수·페이지당 건수와 이전·번호·다음 버튼을 보인다. 불러오는 중에는 내용을 비우고 버튼 하나 높이(h-control-sm)만큼 자리만 예약해 둔다',
+        note: 'Pagination을 담는 자리. 전체 건수와 페이지당 건수(천 단위 쉼표, unit으로 단위를 바꾼다)와 처음, 이전, 쪽 번호, 다음, 마지막 버튼을 보인다. 불러오는 중에는 내용을 비우고 버튼 하나 높이(h-control-sm)만큼 자리만 예약해 두고, 불러오지 못했을 때는 두지 않는다',
       },
     ],
     properties: [
@@ -3232,6 +3248,10 @@ export const components: ComponentMeta[] = [
           { value: 'default' },
           { value: 'loading', note: '행 자리에 Skeleton을 두고, 화면에 보이지 않는 문구로 불러오는 중임을 소리로도 알린다' },
           { value: 'empty', note: '머리는 남기고 몸에 EmptyState를 둔다. rows가 비어 있으면 state를 따로 주지 않아도 같은 화면이 된다' },
+          {
+            value: 'error',
+            note: '머리는 남기고 몸에 EmptyState error로 오류를 알린다. onRetry를 주면 다시 시도 버튼이 생기고, 페이지 줄은 두지 않는다',
+          },
         ],
       },
     ],
@@ -3308,6 +3328,26 @@ export const components: ComponentMeta[] = [
         id: 'loading',
         title: '불러오는 중',
         note: '행 자리에 Skeleton을 최대 다섯 줄 두고, 화면에 보이지 않는 문구로 불러오는 중임을 함께 알린다',
+      },
+      {
+        id: 'load-error',
+        title: '불러오지 못함',
+        note: "state를 error로 두면 표 자리에 오류 안내가 서고, onRetry를 주면 '다시 시도' 버튼이 그 콜백을 부른다. 문구를 바꾸려면 errorContent를 준다",
+      },
+      {
+        id: 'wide-empty-and-error',
+        title: '열이 많은 표의 빈 결과와 오류',
+        note: '가로로 구르는 표에서도 안내는 표 전체 폭이 아니라 보이는 영역의 가운데에 놓인다. 맨 오른쪽까지 굴려도 잘리지 않는다',
+      },
+      {
+        id: 'many-rows',
+        title: '천 행이 넘는 목록',
+        note: "페이지 문구의 숫자에 천 단위 쉼표가 들어가고, unit으로 '건' 대신 다른 단위를 쓴다. 처음과 마지막 버튼으로 끝 쪽에 바로 간다",
+      },
+      {
+        id: 'narrow-numeric-header',
+        title: '좁은 숫자 열의 머리',
+        note: '값보다 머리 글자가 긴 숫자 열도 머리 글자가 열 폭을 잡아 겹치지 않는다. 빈 결과에서도 같다. 숫자 열의 머리는 값과 같이 오른쪽에 붙는다',
       },
       {
         id: 'selection-across-pages',
@@ -3834,7 +3874,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.30.0',
     purpose: '어드민의 중심 화면이다. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러낸다. 다음 방향을 고르는 일은 호출하는 쪽의 몫이다.',
     anatomy: [
       { part: 'header', label: 'Header', note: 'bg-surface. 열 이름을 담는 행. text-12 font-bold' },
@@ -5125,7 +5165,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.30.0',
     purpose: '잠깐 나타났다 사라지는 알림을 보인다. 화면에 계속 남아야 하면 Alert를 쓴다.',
     anatomy: [
       {

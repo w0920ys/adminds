@@ -34,6 +34,11 @@ function ToastViewport({
 /*
  * variant는 Badge·Alert와 같은 상태 색 체계를 쓰되 아이콘은 두지 않는다
  * — Toast의 구조에는 icon이 없다. 테두리와 배경 색조만으로 구분한다.
+ *
+ * 배경은 불투명한 -subtle 토큰이다. 예전 bg-success/10·bg-destructive/10은
+ * 색을 10%만 탄 반투명이라, 화면 위에 떠 있는 Toast 뒤로 표·글자가 비쳐
+ * 알림 글과 겹쳐 읽혔다. Alert처럼 제자리에 놓이는 것과 달리 Toast는 늘
+ * 다른 내용 위에 뜨므로 바탕이 비치면 안 된다.
  */
 const toastVariants = cva(
   'bg-popover text-popover-foreground pointer-events-auto relative flex w-full items-start gap-3 rounded-md border p-4 text-16 shadow-md',
@@ -41,8 +46,8 @@ const toastVariants = cva(
     variants: {
       variant: {
         default: '',
-        success: 'border-success/30 bg-success/10',
-        destructive: 'border-destructive/30 bg-destructive/10',
+        success: 'border-success/30 bg-success-subtle',
+        destructive: 'border-destructive/30 bg-destructive-subtle',
       },
     },
     defaultVariants: { variant: 'default' },

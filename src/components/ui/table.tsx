@@ -39,6 +39,7 @@ function Table({
 }: React.ComponentProps<'table'> & { density?: TableDensity; label: string }) {
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const [fade, setFade] = React.useState<{ left: boolean; right: boolean }>({ left: false, right: false })
+  const [viewportWidth, setViewportWidth] = React.useState<number | null>(null)
 
   const updateFade = React.useCallback(() => {
     const el = scrollRef.current
@@ -47,6 +48,7 @@ function Table({
       left: el.scrollLeft > 1,
       right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
     })
+    setViewportWidth(el.clientWidth)
   }, [])
 
   React.useLayoutEffect(() => {
@@ -63,6 +65,19 @@ function Table({
     ? `linear-gradient(to right, ${fade.left ? 'transparent, black ' + FADE_PX + 'px' : 'black'}, black calc(100% - ${fade.right ? FADE_PX : 0}px), ${fade.right ? 'transparent' : 'black'})`
     : undefined
 
+  /*
+   * --table-viewport-width는 스크롤 그릇에서 눈에 보이는 폭(clientWidth)이다.
+   * 표 전체 폭에 걸친 칸(colSpan) 안에 빈 결과나 오류 안내처럼 가운데에
+   * 놓을 것이 있을 때, 그 칸은 가로 스크롤 전체 폭만큼 넓어 그 가운데가
+   * 화면 밖으로 나간다. 안내를 이 폭으로 잡고 sticky left-0으로 세우면 어디까지
+   * 굴렀든 보이는 영역 가운데에 온다(DataTable의 상태 칸이 쓴다). 재기 전에는
+   * 변수가 없어 그 칸의 폭이 auto로 돌아가므로 처음 그릴 때도 깨지지 않는다.
+   */
+  const style: React.CSSProperties & Record<'--table-viewport-width', string | undefined> = {
+    '--table-viewport-width': viewportWidth === null ? undefined : `${viewportWidth}px`,
+    ...(maskImage ? { WebkitMaskImage: maskImage, maskImage } : {}),
+  }
+
   return (
     <TableDensityContext.Provider value={density}>
       <div
@@ -71,7 +86,7 @@ function Table({
         aria-label={label}
         tabIndex={0}
         onScroll={updateFade}
-        style={maskImage ? { WebkitMaskImage: maskImage, maskImage } : undefined}
+        style={style}
         className={cn(
           'w-full overflow-x-auto rounded-md border outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
           className,
@@ -130,6 +145,29 @@ function TableRow({
 }
 
 /*
+ * 표 칸 바로 안의 Checkbox는 블록으로 세운다. Checkbox는 inline-block인
+ * button이라 칸 안에서 글자 기준선에 앉는데, 꺼진 상자는 안에 글자 줄이
+ * 없어 아래 가장자리가 기준선에 붙고 행 가운데보다 위로 떴다. 블록이면
+ * 칸의 align-middle이 상자 자체를 행 가운데에 놓는다. 가로 자리는 칸의
+ * 정렬을 따르지 않으므로 가운데가 필요하면 부르는 쪽이 mx-auto를 준다.
+ */
+const CHECKBOX_IN_CELL = '[&>[data-slot=checkbox]]:flex'
+
+/*
+ * 고정 칸의 배경은 불투명해야 한다. 가로로 구르면 다른 칸이 이 칸 밑을
+ * 지나가므로, 행 hover의 bg-muted/50을 그대로 쓰면 반쯤 비쳐 밑의 글자가
+ * 겹쳐 보였다. 그래서 바탕색은 bg-background로 두고, hover일 때는 그 위에
+ * 같은 muted/50을 한 겹 그림(gradient 한 색)으로 얹는다 — 행의 다른 칸이
+ * 표 바탕 위에 muted/50을 얹은 것과 같은 색이 되면서 밑은 가린다.
+ * 선택된 행은 bg-accent가 이미 불투명이라 얹은 겹을 걷는다.
+ */
+const STICKY_CELL = cn(
+  'bg-background sticky left-0 z-sticky',
+  'group-hover:bg-linear-to-r group-hover:from-muted/50 group-hover:to-muted/50',
+  'group-data-[state=selected]:bg-accent group-data-[state=selected]:bg-none',
+)
+
+/*
  * sticky는 첫 열을 고정할 때만 켠다. 배경은 group-hover·
  * group-data-[state=selected]로 부모 행의 배경을 그대로 따라간다 —
  * 그렇지 않으면 스크롤로 다른 칸이 밑을 지나갈 때 고정된 칸만 색이
@@ -164,13 +202,14 @@ function TableHead({
       onClick={sortable ? undefined : onClick}
       className={cn(
         /*
-         * relative는 sortable일 때만 뜻이 있다 — 아래 button이 absolute로
-         * 이 th를 기준 삼는 자리다(비정렬 열도 relative 자체는 부작용이
-         * 없어 조건 없이 둔다).
+         * relative는 sortable일 때만 뜻이 있다 — 아래 button의 ::after가
+         * absolute로 이 th를 기준 삼아 누를 자리를 칸 전체로 넓힌다(비정렬
+         * 열도 relative 자체는 부작용이 없어 조건 없이 둔다).
          */
         'text-muted-foreground relative h-full px-3 text-left align-middle text-12 font-bold whitespace-nowrap',
         numeric && 'text-right',
         sticky && 'bg-surface sticky left-0 z-sticky',
+        CHECKBOX_IN_CELL,
         className,
       )}
       {...props}
@@ -188,20 +227,26 @@ function TableHead({
            */
           onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}
           /*
-           * h-full/w-full(퍼센트 높이)은 th 안에서 먹지 않는다 — 표 칸의
-           * 안쪽 높이는 "명시적으로 지정된 높이"로 안 쳐서, 자식의
-           * height:100%가 CSS 표 레이아웃에서는 풀리지 않는다(실제로
-           * 재본 값도 20px였다, th는 48px인데도). absolute inset-0으로
-           * 대신 th 테두리 안쪽 전체를 덮는다 — top/bottom:0은 퍼센트
-           * 계산이 아니라 위치 지정 요소의 포함 블록 가장자리에 바로
-           * 붙는 값이라 이 제약을 받지 않는다. th의 px-3 padding은 이제
-           * button 바깥에서 무의미해지므로(absolute 자식은 padding
-           * box를 기준으로 놓인다) 같은 값을 button 자신의 padding으로
-           * 옮겨 글자 위치를 그대로 지킨다.
+           * button 자체는 흐름 안에 둔다. 예전에는 button을 absolute
+           * inset-0으로 th 전체에 덮었는데, absolute 자식은 열 폭 계산에
+           * 들어가지 않아 머리 글자가 폭을 못 잡았다 — 행이 있을 때는 칸
+           * 내용이 대신 폭을 벌려 가려졌지만, 빈 결과·불러오는 중·좁은 숫자
+           * 열에서는 열이 글자보다 좁아져 머리끼리 겹쳤다.
+           *
+           * 누를 자리는 ::after가 넓힌다. h-full(퍼센트 높이)은 th 안에서
+           * 먹지 않으므로(표 칸의 안쪽 높이는 명시 높이로 안 친다) button만
+           * 두면 글자 한 줄 높이만 눌린다. ::after를 absolute inset-0으로
+           * relative인 th에 붙이면 칸 전체가 button의 일부로 눌리고, 포커스
+           * 링도 그 ::after에 그려 칸 전체를 두른다.
+           *
+           * 숫자 열은 flex-row-reverse로 아이콘을 글자 앞에 두고 justify-start로
+           * 오른쪽 끝에 붙인다 — 뒤집힌 줄에서는 시작이 오른쪽이다. 머리 글자의
+           * 오른쪽 끝이 아래 숫자의 오른쪽 끝과 맞는다.
            */
           className={cn(
-            'text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 absolute inset-0 flex items-center gap-1 rounded px-3 outline-none focus-visible:ring-2',
-            numeric ? 'flex-row-reverse justify-end' : 'justify-start',
+            'text-muted-foreground hover:text-foreground flex w-full items-center justify-start gap-1 outline-none',
+            'after:absolute after:inset-0 after:rounded focus-visible:after:ring-ring/50 focus-visible:after:ring-2',
+            numeric && 'flex-row-reverse',
           )}
         >
           {children}
@@ -239,7 +284,8 @@ function TableCell({
       className={cn(
         'px-3 align-middle text-14 whitespace-nowrap',
         numeric && 'text-right tabular-nums',
-        sticky && 'bg-background sticky left-0 z-sticky group-hover:bg-muted/50 group-data-[state=selected]:bg-accent',
+        sticky && STICKY_CELL,
+        CHECKBOX_IN_CELL,
         className,
       )}
       {...props}

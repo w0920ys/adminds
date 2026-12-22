@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatCount,
   nextSortState,
   pageSelectionState,
   paginate,
@@ -221,5 +222,17 @@ describe('pageSelectionState', () => {
   it('다른 페이지의 선택은 이 페이지의 상태를 바꾸지 않는다', () => {
     expect(pageSelectionState(new Set(['a', 'b', 'z']), ['a', 'b'])).toBe('all')
     expect(pageSelectionState(new Set(['a']), ['a', 'b'])).toBe('some')
+  })
+})
+
+describe('formatCount', () => {
+  it('천 단위마다 쉼표를 넣는다', () => {
+    expect(formatCount(1240)).toBe('1,240')
+    expect(formatCount(1234567)).toBe('1,234,567')
+  })
+
+  it('천 아래는 그대로다', () => {
+    expect(formatCount(0)).toBe('0')
+    expect(formatCount(999)).toBe('999')
   })
 })
