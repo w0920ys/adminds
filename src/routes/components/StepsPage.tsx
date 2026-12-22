@@ -1,12 +1,13 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { ComponentPage } from '@/components/docs/ComponentPage'
-import type { RenderOptions } from '@/components/docs/PropertyBlock'
+import type { RenderContext, RenderOptions } from '@/components/docs/PropertyBlock'
 import { Progress } from '@/components/ui/progress'
 import { Step, StepDescription, StepIndicator, StepLabel, Steps } from '@/components/ui/steps'
 import { getComponent } from '@/data/registry'
 import { Placeholder } from '@/routes/Placeholder'
 
 type StepsOrientation = NonNullable<ComponentProps<typeof Steps>['orientation']>
+type StepsSize = NonNullable<ComponentProps<typeof Steps>['size']>
 type StepState = NonNullable<ComponentProps<typeof Step>['state']>
 type StepsLayout = 'label' | 'with-description'
 
@@ -30,13 +31,35 @@ function stepStateAt(index: number, focal: StepState): StepState {
   return 'pending'
 }
 
-function renderSteps(options: RenderOptions) {
+/*
+ * Size 무대는 한 줄(row)에 크기 셋을 늘어놓는데, 그 칸은 내용만큼만
+ * 자라서(Hug) w-full을 주면 단계가 눌려 라벨이 꺾인다. 그 무대에서만
+ * 크기마다 폭을 Fixed로 준다 — sm은 처리 띠에서 쓰는 w-80 그대로다.
+ */
+const SIZE_STAGE_WIDTH: Record<StepsSize, string> = {
+  sm: 'w-80',
+  default: 'w-md',
+  lg: 'w-xl',
+}
+
+function renderSteps(options: RenderOptions, context?: RenderContext) {
   const orientation = (options.orientation ?? 'horizontal') as StepsOrientation
+  const size = (options.size ?? 'default') as StepsSize
   const focal = (options.state ?? 'pending') as StepState
   const layout = (options.layout ?? 'label') as StepsLayout
 
   const list = (
-    <Steps orientation={orientation} className={orientation === 'horizontal' ? 'w-full max-w-xl' : 'w-64'}>
+    <Steps
+      orientation={orientation}
+      size={size}
+      className={
+        orientation === 'vertical'
+          ? 'w-64'
+          : context?.property === 'size'
+            ? SIZE_STAGE_WIDTH[size]
+            : 'w-full max-w-xl'
+      }
+    >
       {DEMO_STEPS.map((step, index) => (
         <Step key={step.title} state={stepStateAt(index, focal)}>
           <StepIndicator>{index + 1}</StepIndicator>
@@ -176,6 +199,21 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
             </Step>
           </Steps>
           <Progress value={67} size="sm" />
+        </div>
+      )
+
+    case 'size-by-place':
+      return (
+        <div className="flex items-center gap-4">
+          <p className="shrink-0 text-14 font-semibold">11월 검수</p>
+          <Steps size={kind === 'do' ? 'sm' : 'default'} className="w-64" aria-label="진행 단계">
+            {['배치 집계', '월 검수', '분기 확정'].map((title, index) => (
+              <Step key={title} state={index === 0 ? 'complete' : index === 1 ? 'current' : 'pending'}>
+                <StepIndicator>{index + 1}</StepIndicator>
+                <StepLabel className={kind === 'do' ? undefined : 'text-14'}>{title}</StepLabel>
+              </Step>
+            ))}
+          </Steps>
         </div>
       )
 

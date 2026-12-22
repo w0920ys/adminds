@@ -2520,6 +2520,27 @@ export const components: ComponentMeta[] = [
         ],
       },
       {
+        name: 'size',
+        title: 'Size',
+        description:
+          '원 한 변을 기준으로 원 안의 숫자와 아이콘, 라벨과 설명 글자, 원과 글자 사이 간격, 세로 방향의 단계 사이, 커넥터의 자리와 굵기를 함께 정해요. 놓이는 자리의 폭과 주변 글자 크기에 맞춰 골라요.',
+        display: 'row',
+        options: [
+          {
+            value: 'sm',
+            note: '원 size-6, 라벨 text-14, 설명 text-12. 어드민 처리 띠, 카드 머리, 사이드 패널처럼 좁은 자리에 써요',
+          },
+          {
+            value: 'default',
+            note: '기본. 원 size-8, 라벨 text-16, 설명 text-12. 본문 폭을 쓰는 여러 단계 폼에 써요',
+          },
+          {
+            value: 'lg',
+            note: '원 size-10, 라벨 text-18, 설명 text-14, 커넥터 h-0.5. 설치 안내처럼 단계가 화면의 중심일 때 써요',
+          },
+        ],
+      },
+      {
         name: 'state',
         title: 'State',
         description: '단계 하나의 진행 상태를 나타낸다. 격자의 칸마다 그 상태인 단계 하나를 보인다.',
@@ -2570,6 +2591,13 @@ export const components: ComponentMeta[] = [
         body: '진행률 막대와 함께 쓰지 않습니다. 같은 것을 두 번 말합니다.',
         do: ['단계 진행은 Steps 하나로만 보인다'],
         dont: ['Steps 옆에 진행률 막대를 나란히 두어 같은 정보를 반복하지 않는다'],
+      },
+      {
+        id: 'size-by-place',
+        title: 'Size by place',
+        body: '크기는 놓이는 자리로 골라요. 제목, 안내 문구, 버튼과 한 줄에 서는 처리 띠처럼 좁은 자리에는 sm을 써요. 이때 Steps 폭은 Fixed(w-64)로 두고 각 단계는 Fill로 나눠요. 라벨만 className으로 줄이면 원과 커넥터는 그대로 커서 주변 글자보다 Steps가 먼저 눈에 들어와요.',
+        do: ['좁은 자리에는 size="sm"을 넘겨 원, 글자, 간격을 함께 줄여요'],
+        dont: ['StepLabel에 text-14를 덮어 라벨만 줄이지 않아요'],
       },
     ],
     usage: [
