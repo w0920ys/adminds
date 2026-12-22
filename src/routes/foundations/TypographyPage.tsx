@@ -5,6 +5,7 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { Button } from '@/components/ui/button'
+import { CodeBlock } from '@/components/ui/code-block'
 
 /** 크기 비교는 같은 글자로 해야 눈이 속지 않는다 */
 const SPECIMEN = '사용자 관리'
@@ -144,11 +145,14 @@ export function TypographyPage() {
   const [scale, setScale] = useState<ScaleRow[]>([])
   const [weights, setWeights] = useState<WeightRow[]>([])
   const [fontStack, setFontStack] = useState('')
+  const [monoStack, setMonoStack] = useState('')
   const [wrapRules, setWrapRules] = useState<Record<string, string>>({})
 
   useEffect(() => {
     /* 문서에 적어 둔 스택이 아니라 브라우저가 실제로 적용한 스택을 읽는다 */
     setFontStack(getComputedStyle(document.body).fontFamily)
+    /* 등폭 글꼴도 문서에 옮겨 적지 않고 tokens.css가 실제로 내놓은 값을 읽는다 */
+    setMonoStack(getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim())
 
     const probe = probeRef.current
     if (probe) {
@@ -256,6 +260,25 @@ export function TypographyPage() {
             className="bg-surface-raised w-full resize-y rounded-md border p-3 font-mono text-12 leading-relaxed"
           />
         </div>
+        <p className="text-muted-foreground text-16">
+          코드, 명령, 토큰 이름처럼 글자 폭이 같아야 하는 글은 등폭 글꼴 토큰 <code>--font-mono</code>를
+          써요. 클래스는 <code>font-mono</code>예요. 값은 Tailwind 기본 스택과 같지만 tokens.css에
+          이름으로 두어서, 토큰을 받은 프로젝트는 어디서나 같은 글꼴을 써요. 운영체제마다 있는 등폭
+          글꼴을 앞에서부터 찾고, 맨 끝 monospace가 마지막 자리예요. 크기는 본문보다 한 단계 작은
+          text-14로 두고, 복사해 가는 글은{' '}
+          <Link to="/components/code-block" className="underline underline-offset-2">
+            Code Block
+          </Link>
+          에 담아요.
+        </p>
+        {monoStack && (
+          <CodeBlock
+            code={`--font-mono: ${monoStack};`}
+            title="--font-mono"
+            wrap
+            copyLabel="등폭 글꼴 스택 복사"
+          />
+        )}
       </DocSection>
 
       <DocSection title="Scale">

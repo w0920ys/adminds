@@ -14,6 +14,7 @@ import { ButtonPage } from '@/routes/components/ButtonPage'
 import { ButtonGroupPage } from '@/routes/components/ButtonGroupPage'
 import { CalendarPage } from '@/routes/components/CalendarPage'
 import { CardPage } from '@/routes/components/CardPage'
+import { CodeBlockPage } from '@/routes/components/CodeBlockPage'
 import { ChartAreaPage } from '@/routes/components/ChartAreaPage'
 import { ChartBarPage } from '@/routes/components/ChartBarPage'
 import { ChartFunnelPage } from '@/routes/components/ChartFunnelPage'
@@ -156,6 +157,7 @@ export const routes: RouteObject[] = [
           { path: 'badge', element: <BadgePage /> },
           { path: 'avatar', element: <AvatarPage /> },
           { path: 'card', element: <CardPage /> },
+          { path: 'code-block', element: <CodeBlockPage /> },
           { path: 'collapsible', element: <CollapsiblePage /> },
           { path: 'scroll-area', element: <ScrollAreaPage /> },
           { path: 'separator', element: <SeparatorPage /> },

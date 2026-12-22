@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { Anatomy } from '@/components/docs/Anatomy'
+import { CodeSection } from '@/components/docs/CodeSection'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DocStatus } from '@/components/docs/DocStatus'
 import { ExampleList } from '@/components/docs/ExampleList'
 import { GuidelineBlock } from '@/components/docs/GuidelineBlock'
 import { Playground } from '@/components/docs/Playground'
-import { PropertyBlock, type PropertyRender } from '@/components/docs/PropertyBlock'
+import { PropertyBlock, type PropertyRender, type RenderOptions } from '@/components/docs/PropertyBlock'
 import type { ComponentMeta } from '@/data/registry'
 
 export type ComponentPageProps = {
@@ -24,6 +25,8 @@ export type ComponentPageProps = {
   renderGuidelineExample?: (guidelineId: string, kind: 'do' | 'dont') => ReactNode
   /** usage·cases 항목의 예시를 주입한다 */
   renderExample?: (exampleId: string) => ReactNode
+  /** Playground에서 고른 옵션의 JSX를 문자열로 돌려준다. 주면 Playground 아래에 코드가 보인다 */
+  renderCode?: (options: RenderOptions) => string
 }
 
 export function ComponentPage({
@@ -33,6 +36,7 @@ export function ComponentPage({
   extraSections = [],
   renderGuidelineExample,
   renderExample,
+  renderCode,
 }: ComponentPageProps) {
   return (
     <DocPage
@@ -67,8 +71,19 @@ export function ComponentPage({
       )}
 
       <DocSection title="Playground">
-        <Playground meta={meta} render={render} />
+        <Playground meta={meta} render={render} renderCode={renderCode} />
       </DocSection>
+
+      {/*
+       * Code는 Playground 바로 뒤에 둔다. 놀이터에서 조합을 고른 사람이 다음에
+       * 찾는 것이 그 조합을 받아 쓰는 법이라서다. meta.code가 없는 문서에서는
+       * 빈 절 규칙대로 절 자체가 없다.
+       */}
+      {meta.code && (
+        <DocSection title="Code">
+          <CodeSection meta={meta} />
+        </DocSection>
+      )}
 
       {meta.properties.length > 0 && (
         <DocSection title="Properties">

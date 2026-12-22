@@ -3,6 +3,7 @@ import { RotateCcw } from 'lucide-react'
 import type { ComponentMeta } from '@/data/registry'
 import type { PropertyRender, RenderOptions } from '@/components/docs/PropertyBlock'
 import { forcedStateClass } from '@/components/docs/state-preview'
+import { CodeBlock } from '@/components/ui/code-block'
 import { cn } from '@/lib/utils'
 
 function initialOptions(meta: ComponentMeta): RenderOptions {
@@ -12,19 +13,28 @@ function initialOptions(meta: ComponentMeta): RenderOptions {
 export function Playground({
   meta,
   render,
+  renderCode,
 }: {
   meta: ComponentMeta
   render: PropertyRender
+  /** 고른 옵션의 JSX. 주면 무대와 옵션 아래에 코드가 보인다 */
+  renderCode?: (options: RenderOptions) => string
 }) {
   const [options, setOptions] = useState<RenderOptions>(() => initialOptions(meta))
   const base = initialOptions(meta)
   const isInitial = meta.properties.every((p) => options[p.name] === base[p.name])
 
-  return (
-    <div className="grid gap-4 md:gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
+  /*
+   * 좁은 화면의 한 칸 격자도 minmax(0,1fr)로 묶는다. 기본 열(auto)은 칸 안
+   * 내용의 최소 폭을 따라가서, 무대에 고정 폭 예시가 놓이면 390 폭에서 격자가
+   * 화면 밖으로 밀려났다. 무대 자신의 격자(grid-cols-1)도 같은 이유로 묶어,
+   * 예시의 max-w-full이 무대 안쪽 폭에 걸리게 한다.
+   */
+  const stage = (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <div
         className={cn(
-          'bg-surface-raised grid min-h-44 place-items-center rounded-lg border p-6 md:p-8',
+          'bg-surface-raised grid min-h-44 grid-cols-1 place-items-center rounded-lg border p-6 md:p-8',
           forcedStateClass(options.state),
         )}
       >
@@ -74,6 +84,15 @@ export function Playground({
           </fieldset>
         ))}
       </div>
+    </div>
+  )
+
+  if (!renderCode) return stage
+
+  return (
+    <div className="flex flex-col gap-4 md:gap-5">
+      {stage}
+      <CodeBlock code={renderCode(options)} title="고른 옵션의 코드" copyLabel="고른 옵션의 코드 복사" />
     </div>
   )
 }

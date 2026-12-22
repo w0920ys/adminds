@@ -64,7 +64,7 @@ export const sections: NavSection[] = [
           { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', updatedAt: '2026-12-17' },
         ],
       },
-      { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', updatedAt: '2026-08-29' },
+      { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', updatedAt: '2026-12-22' },
       { to: '/foundations/spacing', label: 'Spacing', summary: '4px 기반 간격과 어드민 밀도 축', updatedAt: '2026-08-29' },
       { to: '/foundations/layout', label: 'Layout', summary: '반응형 기준점, 콘텐츠 폭, Container Grid System', updatedAt: '2026-12-22' },
       { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기·스트로크·사용 규칙', updatedAt: '2026-08-29' },
@@ -82,7 +82,7 @@ export const sections: NavSection[] = [
       {
         label: 'Actions',
         items: [
-          { to: '/components/button', label: 'Button', updatedAt: '2026-08-29' },
+          { to: '/components/button', label: 'Button', updatedAt: '2026-12-22' },
           { to: '/components/button-group', label: 'Button Group', updatedAt: '2026-08-31' },
           { to: '/components/context-menu', label: 'Context Menu', updatedAt: '2026-08-29' },
           { to: '/components/dropdown-menu', label: 'Dropdown Menu', updatedAt: '2026-08-29' },
@@ -128,6 +128,7 @@ export const sections: NavSection[] = [
           { to: '/components/avatar', label: 'Avatar', updatedAt: '2026-08-29' },
           { to: '/components/badge', label: 'Badge', updatedAt: '2026-08-29' },
           { to: '/components/card', label: 'Card', updatedAt: '2026-12-22' },
+          { to: '/components/code-block', label: 'Code Block', updatedAt: '2026-12-22' },
           { to: '/components/collapsible', label: 'Collapsible', updatedAt: '2026-08-29' },
           { to: '/components/data-table', label: 'Data Table', updatedAt: '2026-12-22' },
           { to: '/components/description-list', label: 'Description List', updatedAt: '2026-08-26' },

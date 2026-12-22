@@ -482,6 +482,13 @@
     'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic',
     sans-serif;
 
+  /* 코드, 명령, 토큰 이름처럼 글자 폭이 같아야 하는 글. 값은 Tailwind 기본
+     스택과 같다. 기본값에 기대지 않고 이름으로 두어, 받는 쪽 프로젝트가
+     font-mono를 어디서 오는지 몰라도 같은 글꼴이 나오게 한다. */
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
   /* z-index 레이어. 값이 컴포넌트마다 흩어지지 않게 한 곳에 모은다.
      Tailwind v4는 --z-index-* 네임스페이스를 z-* 유틸리티로 노출한다. */
   --z-index-sticky: 10;

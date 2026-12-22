@@ -78,6 +78,28 @@ export type Example = {
   note: string
 }
 
+/** 코드에서 쓰는 prop 하나. Properties의 디자인 축과 달리 실제 타입과 기본값을 적는다 */
+export type ComponentProp = {
+  name: string
+  /** TypeScript 타입 그대로. 값이 정해진 문자열이면 '\'a\' | \'b\'' 꼴로 적는다 */
+  type: string
+  /** 기본값. 없으면 적지 않는다 */
+  default?: string
+  description: string
+}
+
+/**
+ * 컴포넌트를 코드로 가져다 쓰는 데 필요한 것. 설치 명령은 여기에 적지 않는다 —
+ * registry.json의 항목 이름에서 만들어 레지스트리와 어긋나지 않게 한다.
+ */
+export type ComponentCode = {
+  /** import 한 줄 */
+  import: string
+  /** 가장 짧은 사용 예 */
+  usage: string
+  props: ComponentProp[]
+}
+
 export type ComponentMeta = {
   id: string
   name: string
@@ -99,6 +121,8 @@ export type ComponentMeta = {
   guidelines: Guideline[]
   usage: Example[]
   cases: Example[]
+  /** 코드로 가져다 쓰는 법. 있으면 문서에 Code 절이 생긴다 */
+  code?: ComponentCode
   verified: boolean
 }
 
@@ -234,6 +258,46 @@ export const components: ComponentMeta[] = [
       { id: 'in-progress', title: '처리 중', note: 'disabled + 스피너. 라벨을 진행형으로 바꿔 상태를 알린다' },
       { id: 'narrow-screen', title: '좁은 화면', note: '라벨을 숨기고 아이콘만 남길 때는 aria-label을 유지한다' },
     ],
+    code: {
+      import: "import { Button } from '@/components/ui/button'",
+      usage: '<Button>저장</Button>',
+      props: [
+        {
+          name: 'variant',
+          type: "'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'",
+          default: "'default'",
+          description: '동작의 위계와 성격이에요. 한 화면의 주요 동작에만 default를 써요.',
+        },
+        {
+          name: 'size',
+          type: "'sm' | 'default' | 'lg' | 'icon'",
+          default: "'default'",
+          description: '높이예요. sm은 h-control-sm, default는 h-control, lg는 h-control-lg, icon은 size-control 정사각형이에요.',
+        },
+        {
+          name: 'asChild',
+          type: 'boolean',
+          default: 'false',
+          description: '켜면 버튼 대신 자식 요소에 모양을 입혀요. 링크를 버튼 모양으로 보일 때 a를 자식으로 둬요.',
+        },
+        {
+          name: 'disabled',
+          type: 'boolean',
+          default: 'false',
+          description: '누를 수 없게 해요. 처리 중에는 disabled와 함께 Loader2 아이콘과 진행형 라벨을 둬요.',
+        },
+        {
+          name: 'className',
+          type: 'string',
+          description: "폭처럼 자리에 따라 바뀌는 것만 더해요. 좁은 화면에서 가득 채울 때 'w-full'을 줘요.",
+        },
+        {
+          name: '...props',
+          type: "React.ComponentProps<'button'>",
+          description: 'type, onClick, aria-label처럼 button 요소가 받는 속성을 그대로 받아요. 아이콘만 둘 때는 aria-label이 꼭 있어야 해요.',
+        },
+      ],
+    },
     verified: true,
   },
   {
@@ -3135,6 +3199,102 @@ export const components: ComponentMeta[] = [
         note: '폭이 좁아져도 Header의 두 번째 열은 줄지 않아 Action이 자리를 지킨다',
       },
     ],
+    verified: false,
+  },
+  {
+    id: 'code-block',
+    name: 'Code Block',
+    aliases: ['코드 블록', '코드블록', '코드', 'code', 'codeblock', 'snippet', '스니펫', 'pre', '명령어', '복사'],
+    category: 'data-display',
+    status: 'review',
+    addedIn: 'v0.32.0',
+    changedIn: 'v0.32.0',
+    purpose: '명령, 코드, 설정값처럼 그대로 복사해 가는 글을 등폭 글꼴로 보이고, 늘 보이는 복사 버튼을 붙여요.',
+    anatomy: [
+      { part: 'container', label: 'Container', note: 'bg-surface-raised, 테두리, rounded-lg' },
+      {
+        part: 'title',
+        label: 'Title',
+        note: 'text-12 text-muted-foreground. 있으면 머리 줄이 생기고 아래에 border-b가 그어져요',
+        optional: true,
+      },
+      { part: 'code', label: 'Code', note: 'font-mono text-14, 좌우 여백 px-4, 위아래 py-3' },
+      { part: 'copy', label: 'Copy Button', note: "Button ghost, size sm. 아이콘과 '복사' 글자가 늘 보여요" },
+    ],
+    properties: [
+      {
+        name: 'header',
+        title: 'Header',
+        description: '머리 줄을 둘지 정해요. title을 주면 머리 줄이 생기고 복사 버튼이 그 줄로 올라가요.',
+        display: 'row',
+        options: [
+          { value: 'none', note: '기본. 한 줄 명령처럼 무엇인지 앞 문장이 이미 말해 주는 코드' },
+          { value: 'title', note: '파일 이름이나 언어처럼 코드만 보고는 알 수 없는 것을 알려야 할 때' },
+        ],
+      },
+      {
+        name: 'wrap',
+        title: 'Wrap',
+        description: '상자보다 긴 줄을 어떻게 보일지 정해요.',
+        display: 'row',
+        options: [
+          { value: 'scroll', note: '기본. 줄을 바꾸지 않고 상자 안에서 가로로 굴려요. 복사해 간 모양과 화면의 모양이 같아요' },
+          { value: 'wrap', note: '키나 주소처럼 한 덩어리 값을 한눈에 다 보여야 할 때. 공백에서 꺾고, 공백 없는 긴 값은 아무 자리에서 끊어요' },
+        ],
+      },
+    ],
+    guidelines: [
+      {
+        id: 'copy-only',
+        title: '복사해 갈 글만 담아요',
+        body: 'Code Block 안의 글은 버튼 한 번에 통째로 복사돼요. 설명이나 주석을 함께 넣으면 붙여 넣은 쪽에서 지워야 해요. 무엇을 하는 코드인지는 상자 앞 문장이나 title로 알려요.',
+        do: ['설명은 상자 앞 문장에 써요', '파일 이름은 title로 알려요'],
+        dont: ['명령 앞에 설명 문장을 함께 넣지 않아요'],
+      },
+      {
+        id: 'one-command',
+        title: '명령은 상자 하나에 하나씩 둬요',
+        body: '명령 여러 개를 한 상자에 넣으면 한 번에 복사되어 앞 명령이 끝나기 전에 다음 명령이 실행돼요. 차례가 있는 명령은 상자를 나누고 Steps로 차례를 매겨요.',
+        do: ['차례가 있는 명령은 상자를 나눠요'],
+        dont: ['명령 여러 개를 한 상자에 이어 붙이지 않아요'],
+      },
+      {
+        id: 'keep-lines',
+        title: '코드는 줄을 바꾸지 않아요',
+        body: '코드가 화면에서 꺾이면 줄이 어디서 끝나는지 알 수 없어요. 코드와 명령은 기본인 scroll로 두고, wrap은 한 덩어리 값을 다 보여야 할 때만 써요.',
+        do: ['코드와 명령은 scroll로 둬요'],
+        dont: ['여러 줄 코드에 wrap을 켜지 않아요'],
+      },
+    ],
+    usage: [
+      { id: 'install-command', title: '설치 명령', note: '머리 줄 없이 한 줄로 둬요. 무엇을 설치하는지는 앞 문장이 말해요' },
+      { id: 'webhook-url', title: '연동 설정의 주소', note: '받는 쪽에 붙여 넣을 웹훅 주소는 wrap으로 한눈에 다 보여요' },
+      { id: 'config-snippet', title: '설정 예시', note: '여러 줄 코드에는 title로 파일 이름을 알려요' },
+    ],
+    cases: [
+      { id: 'long-line', title: '상자보다 긴 한 줄', note: '상자 안에서 가로로 굴러요. 복사 버튼은 오른쪽 자리를 지켜요' },
+      { id: 'narrow-screen', title: '좁은 화면', note: '코드 칸만 줄고 복사 버튼 폭은 그대로예요' },
+    ],
+    code: {
+      import: "import { CodeBlock } from '@/components/ui/code-block'",
+      usage: '<CodeBlock code="npm run dev" />',
+      props: [
+        { name: 'code', type: 'string', description: '보이고 그대로 복사되는 글이에요. 여러 줄이면 줄바꿈 문자로 이어요.' },
+        { name: 'title', type: 'string', description: '머리 줄에 보일 이름이에요. 없으면 머리 줄 없이 복사 버튼이 코드 오른쪽에 서요.' },
+        { name: 'wrap', type: 'boolean', default: 'false', description: '켜면 상자보다 긴 줄을 꺾어요. 끄면 가로로 굴려요.' },
+        {
+          name: 'copyLabel',
+          type: 'string',
+          description: "복사 버튼의 접근성 이름이에요. 없으면 title이 있을 때 '{title} 복사', 없을 때 '코드 복사'예요.",
+        },
+        { name: 'className', type: 'string', description: '바깥 상자에 더할 클래스예요. 폭과 바깥 여백만 바꿔요.' },
+        {
+          name: '...props',
+          type: "React.ComponentProps<'div'>",
+          description: '바깥 상자 div가 받는 속성을 그대로 받아요. children은 받지 않고 code로만 글을 넣어요.',
+        },
+      ],
+    },
     verified: false,
   },
   {

@@ -35,6 +35,37 @@ function renderButton(options: RenderOptions) {
   )
 }
 
+/*
+ * Playground에서 고른 조합을 renderButton과 같은 규칙으로 JSX 문자열로 옮긴다.
+ * 기본값(variant default, size default)은 적지 않는다 — 받아 쓰는 쪽이
+ * 그대로 붙여 넣었을 때 군더더기가 없어야 해서다. hover와 focus는 사용자의
+ * 입력이 만드는 상태라 코드에는 나타나지 않고 default와 같은 코드가 나온다.
+ */
+function buttonCode(options: RenderOptions): string {
+  const { variant, size, layout, width, state } = options
+  const isIconOnly = layout === 'icon-only' || size === 'icon'
+  const isLoading = state === 'loading'
+  const isDisabled = state === 'disabled' || isLoading
+  const effectiveSize = isIconOnly ? 'icon' : size
+
+  const attrs: string[] = []
+  if (variant && variant !== 'default') attrs.push(`variant="${variant}"`)
+  if (effectiveSize && effectiveSize !== 'default') attrs.push(`size="${effectiveSize}"`)
+  if (isDisabled) attrs.push('disabled')
+  if (isIconOnly) attrs.push(`aria-label="${LABEL} 추가"`)
+  if (width === 'fill' && !isIconOnly) attrs.push('className="w-full"')
+
+  const children: string[] = []
+  if (isLoading) children.push('<Loader2 className="animate-spin" />')
+  if (!isLoading && (layout === 'icon-leading' || isIconOnly)) children.push('<Plus />')
+  if (!isIconOnly) children.push(isLoading ? '저장 중' : LABEL)
+  if (!isLoading && !isIconOnly && layout === 'icon-trailing') children.push('<ChevronRight />')
+
+  const open = attrs.length ? `<Button ${attrs.join(' ')}>` : '<Button>'
+  if (children.length === 1 && !children[0].startsWith('<')) return `${open}${children[0]}</Button>`
+  return [open, ...children.map((child) => `  ${child}`), '</Button>'].join('\n')
+}
+
 /* ------------------------------------------------------------------ *
  * 예시 조합
  *
@@ -288,6 +319,7 @@ export function ButtonPage() {
       }
       renderGuidelineExample={renderGuidelineExample}
       renderExample={renderExample}
+      renderCode={buttonCode}
     />
   )
 }
