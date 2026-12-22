@@ -2476,7 +2476,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.31.0',
     purpose:
       '여러 단계로 이루어진 흐름에서 지금 단계와 전체 진행 상태를 보인다. state는 단계 하나의 상태이므로 Steps가 현재 단계 번호로 계산하지 않고 각 Step이 직접 받는다.',
     anatomy: [

@@ -117,7 +117,7 @@ export const sections: NavSection[] = [
           { to: '/components/breadcrumb', label: 'Breadcrumb', updatedAt: '2026-08-29' },
           { to: '/components/command', label: 'Command', updatedAt: '2026-08-29' },
           { to: '/components/pagination', label: 'Pagination', updatedAt: '2026-08-29' },
-          { to: '/components/steps', label: 'Steps', updatedAt: '2026-08-29' },
+          { to: '/components/steps', label: 'Steps', updatedAt: '2026-12-22' },
           { to: '/components/tabs', label: 'Tabs', updatedAt: '2026-08-26' },
         ],
       },

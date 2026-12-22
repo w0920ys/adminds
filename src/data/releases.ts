@@ -31,7 +31,7 @@ export const releases: Release[] = [
   {
     version: 'v0.31.0',
     publishedAt: '2026-12-22',
-    title: '회색 바탕에 흰 구획을 얹는 배경 층 규칙과 새 Tooltip을 더했어요',
+    title: '회색 바탕에 흰 구획을 얹는 배경 층 규칙과 새 Tooltip, Steps 크기를 더했어요',
     purpose: '어드민 화면의 바탕과 구획을 선 대신 면의 밝기로 가르고, Tooltip을 검정 말풍선과 꼬리, 위치 열두 가지로 다시 만들었어요.',
     changes: [
       { target: 'Foundations / Color Role', type: 'New', note: 'canvas 토큰과 배경 층 규칙(바탕, 구획, 구획 안 묶음, 떠 있는 것)을 더했어요.' },
@@ -44,6 +44,7 @@ export const releases: Release[] = [
       { target: 'Components / Metric Card', type: 'New', note: 'variant를 더해 canvas 위에서는 surface로 그려요.' },
       { target: 'Components / Tooltip', type: 'Updated', note: '라이트는 검정, 다크는 흰 바탕으로 바꾸고 몸통과 꼬리를 이음새 없이 그려요. App Shell 메뉴와 Metric Card hint 말풍선도 함께 바뀌어요.' },
       { target: 'Components / Tooltip', type: 'New', note: 'showTail과 placement 열두 가지를 더하고 문서에 Placement와 Tail 절을 적었어요.' },
+      { target: 'Components / Steps', type: 'New', note: 'size(sm, default, lg)를 더해 원, 글자, 간격, 커넥터를 함께 줄이고 늘려요. 기본은 지금 크기(default)라 이미 쓰는 화면은 그대로예요.' },
     ],
     requests: [],
     reviewItems: [],
