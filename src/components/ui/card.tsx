@@ -36,6 +36,12 @@ const CardPaddingContext = React.createContext<CardPadding>('default')
  * 쓴다. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 바탕과 같은 색이
  * 되어 사라지므로 outlined를 쓴다.
  *
+ * surface는 안에 놓인 표에 자기 면 색을 --table-surface로 알린다. 표의
+ * 고정 칸은 가로로 구를 때 밑을 가려야 해서 불투명하게 칠하는데, 그 색이
+ * 표가 놓인 면과 달라지면(다크의 card 위) 고정 칸만 한 열 끊겨 보였다.
+ * 표 그릇의 바깥선과 페이지 줄 여백은 data-variant를 보고 Table과
+ * DataTable이 스스로 맞춘다.
+ *
  * min-w-0: Card는 grid/flex 칸(예: KPI 타일 그리드)의 자식으로도 자주
  * 쓰인다. 기본 min-width:auto 상태로는 내부에 줄바꿈 없는 텍스트가
  * 하나만 있어도 그 텍스트 폭만큼 칸을 억지로 넓혀 부모 그리드 전체가
@@ -48,7 +54,7 @@ const cardVariants = cva('flex min-w-0 flex-col gap-6 rounded-lg py-6 text-card-
     variant: {
       outlined: 'border bg-card',
       elevated: 'bg-card shadow-sm dark:bg-surface-raised dark:shadow-none',
-      surface: 'bg-card',
+      surface: 'bg-card [--table-surface:var(--color-card)]',
     },
   },
   defaultVariants: { variant: 'outlined' },
@@ -63,7 +69,22 @@ type CardProps = React.ComponentProps<'div'> &
 function Card({ className, variant = 'outlined', padding = 'default', ...props }: CardProps) {
   return (
     <CardPaddingContext.Provider value={padding}>
-      <div data-slot="card" className={cn(cardVariants({ variant, className }))} {...props} />
+      <div
+        data-slot="card"
+        data-variant={variant ?? 'outlined'}
+        className={cn(
+          cardVariants({ variant }),
+          /*
+           * padding이 none이고 내용(CardContent)이 처음이나 끝에 오면 그쪽 위아래
+           * 여백도 없앤다. 제목 없이 표만 담은 카드에서 표 머리 위와 페이지 줄
+           * 아래에 빈 띠가 생기지 않게 한다. Header나 Footer가 있으면 그쪽 여백은 남는다.
+           */
+          padding === 'none' &&
+            'has-[>[data-slot=card-content]:first-child]:pt-0 has-[>[data-slot=card-content]:last-child]:pb-0',
+          className,
+        )}
+        {...props}
+      />
     </CardPaddingContext.Provider>
   )
 }

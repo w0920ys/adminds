@@ -13,6 +13,7 @@ import {
 import { Pagination, PaginationContent, PaginationInfo, PaginationItem } from '@/components/ui/pagination'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { cn } from '@/lib/utils'
 import {
   formatCount,
   nextSortState,
@@ -214,10 +215,23 @@ export function DataTable<T>({
   /* 고를 것이 없으면 toolbar를 부르지 않는다 — 부르면 빈 막대가 자리를 차지한다 */
   const toolbarContent = toolbar && selectedCount > 0 ? toolbar({ selectedCount, clearSelection }) : null
 
+  /*
+   * Card surface 안에서는 표가 구획 끝까지 닿고, 표 바깥의 줄(toolbar, 페이지
+   * 줄)만 안쪽 여백을 갖는다. 표 칸의 여백(px-3)과 같은 값이라 글자 시작이 맞는다.
+   */
+  const ON_SURFACE_INSET = 'in-[[data-slot=card][data-variant=surface]]:px-3'
+
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col gap-4 in-[[data-slot=card][data-variant=surface]]:pb-3">
       {toolbarContent ? (
-        <div className="flex flex-wrap items-center gap-2">{toolbarContent}</div>
+        <div
+          className={cn(
+            'flex flex-wrap items-center gap-2 in-[[data-slot=card][data-variant=surface]]:pt-3',
+            ON_SURFACE_INSET,
+          )}
+        >
+          {toolbarContent}
+        </div>
       ) : null}
 
       {/*
@@ -434,7 +448,7 @@ export function DataTable<T>({
       {isError ? null : isLoading ? (
         <div className="h-control-sm" aria-hidden />
       ) : (
-        <Pagination>
+        <Pagination className={ON_SURFACE_INSET}>
           <PaginationInfo className="flex flex-wrap gap-x-3">
             <span>
               전체 {formatCount(rows.length)}

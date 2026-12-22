@@ -576,7 +576,8 @@
         "https://adminds.vercel.app/r/pagination.json",
         "https://adminds.vercel.app/r/skeleton.json",
         "https://adminds.vercel.app/r/table.json",
-        "https://adminds.vercel.app/r/tokens.json"
+        "https://adminds.vercel.app/r/tokens.json",
+        "https://adminds.vercel.app/r/utils.json"
       ],
       "files": [
         {

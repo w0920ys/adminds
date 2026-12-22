@@ -3283,6 +3283,13 @@ export const components: ComponentMeta[] = [
     ],
     guidelines: [
       {
+        id: 'wrap-in-surface-card',
+        title: 'Card surface로 감싸요',
+        body: "목록 화면에서는 Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요. 그 안에서 표는 구획 끝까지 닿고 위 여백이 없어요. toolbar와 페이지 줄만 표 칸과 같은 좌우 여백을 갖고, 페이지 줄 아래에 여백이 남아요.",
+        do: ["Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요"],
+        dont: ['Data Table을 canvas 바탕 위에 바로 두지 않아요', '페이지 줄 여백을 화면 코드에서 따로 주지 않아요'],
+      },
+      {
         id: 'label-names-the-region',
         title: '표마다 다른 이름을 준다',
         body: 'label은 필수 prop이다. 가로로 구르는 그릇이 role="region"이라 이름이 있어야 하는데, 그 표에 무엇이 들었는지는 부르는 쪽만 안다. 기본값을 두지 않은 것도 그래서다 — 한 화면의 표 둘이 같은 이름의 랜드마크가 되면 이름을 요구한 목적이 오류 하나 없이 사라진다.',
@@ -3903,7 +3910,7 @@ export const components: ComponentMeta[] = [
     changedIn: 'v0.30.0',
     purpose: '어드민의 중심 화면이다. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러낸다. 다음 방향을 고르는 일은 호출하는 쪽의 몫이다.',
     anatomy: [
-      { part: 'header', label: 'Header', note: 'bg-surface. 열 이름을 담는 행. text-12 font-bold' },
+      { part: 'header', label: 'Header', note: 'bg-surface-raised. 열 이름을 담는 행. text-12 font-bold' },
       { part: 'row', label: 'Row', note: '높이는 density가 정한다 — --spacing-row 또는 --spacing-row-compact' },
       { part: 'cell', label: 'Cell', note: 'text-14. 숫자 칸은 text-right에 tabular-nums' },
       {
@@ -3958,6 +3965,13 @@ export const components: ComponentMeta[] = [
       },
     ],
     guidelines: [
+      {
+        id: 'follow-the-surface',
+        title: '표가 놓인 면을 따라가요',
+        body: "머리 행과 고정 머리 칸은 구획 안 묶음 층이라 surface-raised로 칠해요. 고정 칸은 가로로 구를 때 밑을 가려야 해서 표가 놓인 면의 색(--table-surface)으로 칠하고, 알려 준 면이 없으면 background를 써요. variant 'surface'인 Card 안에서는 Card가 card를 알려 주고, 흰 구획이 표의 틀이 되어 표 그릇의 바깥선을 그리지 않아요.",
+        do: ["표는 variant 'surface', padding 'none'인 Card 안에 둬요"],
+        dont: ['Card surface 안의 표에 바깥선을 다시 두르지 않아요', '고정 칸 바탕을 화면마다 따로 칠하지 않아요'],
+      },
       {
         id: 'numeric-align',
         title: 'Numeric alignment',
