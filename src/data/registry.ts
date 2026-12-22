@@ -2145,7 +2145,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.31.0',
     purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 쓴다.',
     anatomy: [],
     properties: [
@@ -2990,7 +2990,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.29.0',
+    changedIn: 'v0.31.0',
     purpose: '관련된 내용을 하나의 틀로 묶어 보인다. 안쪽 구획은 Separator로 나눈다.',
     anatomy: [
       { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리, 면, 그림자' },
@@ -3197,7 +3197,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.13.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.31.0',
     purpose:
       '여러 행을 훑어보고 골라 한꺼번에 다루는 어드민 표다. 정렬·페이지 나눔·선택을 한 벌로 갖춰 목록 화면마다 그 셋을 다시 짜지 않게 한다. 세 상태 모두 비제어가 기본이고, 이름이 같은 prop을 주면 그때부터 부모가 쥔다.',
     anatomy: [
@@ -3588,7 +3588,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.31.0',
     purpose: '페이지 상단의 타이틀 영역이다. 제목과 설명을 왼쪽에, 기간 선택 같은 동작을 오른쪽에 둔다.',
     anatomy: [],
     properties: [
@@ -3849,7 +3849,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.31.0',
     purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.',
     anatomy: [],
     properties: [
@@ -3922,7 +3922,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.31.0',
     purpose: '어드민의 중심 화면이다. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러낸다. 다음 방향을 고르는 일은 호출하는 쪽의 몫이다.',
     anatomy: [
       { part: 'header', label: 'Header', note: 'bg-surface-raised. 열 이름을 담는 행. text-12 font-bold' },
@@ -5304,7 +5304,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.16.0',
+    changedIn: 'v0.31.0',
     purpose: '가리키는 것의 이름이나 짧은 설명을 보인다.',
     anatomy: [
       {

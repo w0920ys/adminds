@@ -29,6 +29,26 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.31.0',
+    publishedAt: '2026-12-22',
+    title: '회색 바탕에 흰 구획을 얹는 배경 층 규칙과 새 Tooltip을 더했어요',
+    purpose: '어드민 화면의 바탕과 구획을 선 대신 면의 밝기로 가르고, Tooltip을 검정 말풍선과 꼬리, 위치 열두 가지로 다시 만들었어요.',
+    changes: [
+      { target: 'Foundations / Color Role', type: 'New', note: 'canvas 토큰과 배경 층 규칙(바탕, 구획, 구획 안 묶음, 떠 있는 것)을 더했어요.' },
+      { target: 'Components / App Shell', type: 'Updated', note: '본문 바탕을 canvas로 바꾸고 사이드바 오른쪽 선을 지웠어요.' },
+      { target: 'Components / Page Header', type: 'Updated', note: '아래 선을 지웠어요.' },
+      { target: 'Components / Card', type: 'New', note: 'canvas 위 구획에 쓰는 surface variant를 더했어요.' },
+      { target: 'Components / Table', type: 'Updated', note: 'Card surface 안에서 바깥선을 지우고 고정 칸이 놓인 면을 따르며, 머리 행을 surface-raised로 칠해요.' },
+      { target: 'Components / Data Table', type: 'Updated', note: 'Card surface 안에서는 표를 위에 붙이고 페이지 줄에 좌우와 아래 여백을 줘요.' },
+      { target: 'Components / Stat Card', type: 'New', note: 'variant를 더해 canvas 위에서는 surface로 그려요.' },
+      { target: 'Components / Tooltip', type: 'Updated', note: '라이트는 검정, 다크는 흰 바탕으로 바꾸고 몸통과 꼬리를 이음새 없이 그려요. App Shell 메뉴와 Stat Card hint 말풍선도 함께 바뀌어요.' },
+      { target: 'Components / Tooltip', type: 'New', note: 'showTail과 placement 열두 가지를 더하고 문서에 Placement와 Tail 절을 적었어요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Foundations', 'Components'],
+  },
+  {
     version: 'v0.30.0',
     publishedAt: '2026-12-21',
     title: '어드민 화면에서 덮어 쓰던 컴포넌트 문제 9건을 고쳤어요',
