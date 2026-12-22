@@ -5338,7 +5338,18 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '호버, 포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫혀요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-14, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 트리거 가운데를 가리키는 꼬리가 몸통과 같은 색으로 이음새 없이 붙고, showTail로 숨길 수 있어요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
+        note: '말풍선을 여는 요소예요. 호버, 포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫혀요',
+      },
+      {
+        part: 'content',
+        label: 'Content',
+        note: '말풍선 몸통이에요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-14, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
+      },
+      {
+        part: 'tail',
+        label: 'Tail',
+        note: '트리거 가운데를 가리키는 꼬리예요. 몸통과 같은 색으로 이음새 없이 붙고, showTail로 숨길 수 있어요',
+        optional: true,
       },
     ],
     /*

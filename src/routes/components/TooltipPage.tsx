@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Info, Pencil, Trash2 } from 'lucide-react'
 import { Bounds } from '@/components/docs/Bounds'
 import { ComponentPage } from '@/components/docs/ComponentPage'
@@ -229,22 +229,49 @@ function renderExample(exampleId: string): ReactNode {
 }
 
 /*
- * Anatomy 무대에는 trigger만 남는다. 말풍선·꼬리는 Portal로 렌더링되어
- * document.body에 그려지므로 stage.querySelector가 찾지 못한다 —
- * Select가 열린 목록을 부위에서 뺀 것과 같은 이유다. 강제로 열지도
- * 않는다. trigger 하나만 측정하면 되므로 실제로 호버해야 여는 진짜
- * 컴포넌트를 그대로 둔다.
+ * Anatomy 무대에는 말풍선을 열어 둔 채로 그린다. 그림이 실제 말풍선과
+ * 따로 놀지 않게 진짜 Tooltip을 open으로 열고, Placement 절과 같은
+ * 방식으로 말풍선을 이 무대 안(container)으로 내보낸다. document.body로
+ * 나가면 Anatomy가 무대 안에서 부위를 찾지 못한다. 무대에 transform을
+ * 걸어 fixed의 기준 상자로 만든다.
+ *
+ * 꼬리는 TooltipContent 안쪽에서 그려져 data-anatomy를 넘길 통로가
+ * 없다. 말풍선이 붙은 뒤 무대 안의 꼬리 svg에 표시만 단다.
+ *
+ * 위쪽 여백(pt-28)은 말풍선 자리이자, 꼬리를 무대 세로 가운데보다 아래로
+ * 내리는 몫이다. 꼬리가 가운데에 있으면 Tail 지시선이 아래 라벨에서
+ * 올라오며 트리거를 가로지른다.
  */
 function AnatomyPreview() {
+  const [stage, setStage] = useState<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!stage) return
+    const markTail = () => {
+      const tail = stage.querySelector('[data-slot="tooltip-content"] svg')
+      if (tail && tail.getAttribute('data-anatomy') !== 'tail') tail.setAttribute('data-anatomy', 'tail')
+    }
+    markTail()
+    const observer = new MutationObserver(markTail)
+    observer.observe(stage, { subtree: true, childList: true })
+    return () => observer.disconnect()
+  }, [stage])
+
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button data-anatomy="trigger" variant="outline">
-          담당자
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>홍길동</TooltipContent>
-    </Tooltip>
+    <div ref={setStage} data-slot="tooltip-anatomy-stage" className="transform-gpu pt-28">
+      {stage && (
+        <Tooltip open>
+          <TooltipTrigger asChild>
+            <Button data-anatomy="trigger" variant="outline">
+              담당자
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent data-anatomy="content" container={stage} avoidCollisions={false}>
+            홍길동
+          </TooltipContent>
+        </Tooltip>
+      )}
+    </div>
   )
 }
 
