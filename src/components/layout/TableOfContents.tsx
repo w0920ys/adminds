@@ -137,7 +137,12 @@ export function TableOfContents() {
       aria-label="이 문서의 목차"
       className="sticky top-8 hidden h-fit w-56 shrink-0 self-start xl:block"
     >
-      <p className="text-muted-foreground mb-3 text-16 font-semibold">Contents</p>
+      {/*
+        * 목차 항목은 메뉴 항목과 같은 Label 2 Medium(text-14)이고, 목록 이름은
+        * 메뉴 묶음 이름과 같은 Caption 1 Regular다. 본문과 같은 크기면 오른쪽
+        * 목록이 본문과 겨룬다.
+        */}
+      <p className="text-muted-foreground text-caption-1-regular mb-3">Contents</p>
       <ul className="flex flex-col gap-1">
         {headings.map((heading) => (
           <li key={heading.id}>
@@ -151,10 +156,10 @@ export function TableOfContents() {
                 history.replaceState(history.state, '', `#${heading.id}`)
               }}
               className={cn(
-                'block border-l py-1.5 text-16',
+                'text-label-2-medium block border-l py-1.5',
                 heading.level === 3 ? 'pl-6' : 'pl-3',
                 active === heading.id
-                  ? 'border-foreground text-foreground font-medium'
+                  ? 'border-foreground text-foreground'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >

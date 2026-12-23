@@ -6,6 +6,7 @@ import { DoDont } from '@/components/docs/DoDont'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /** 크기 비교는 같은 글자로 해야 눈이 속지 않는다 */
 const SPECIMEN = '사용자 관리'
@@ -138,6 +139,27 @@ function CopyStackButton({ value }: { value: string }) {
     </>
   )
 }
+
+/*
+ * Text Style. 크기, 줄 간격, 굵기, 자간을 한 묶음으로 갖는 글자 규칙이다.
+ * tokens.css의 @utility text-* 13개와 같은 목록이고, 화면에 보이는 견본도
+ * 그 유틸리티로 칠한다. 피그마 이름과 코드 이름은 같은 단어다.
+ */
+const TEXT_STYLES: { figma: string; code: string; size: string; weight: string; where: string }[] = [
+  { figma: 'Display 1/Semibold', code: 'text-display-1-semibold', size: 'text-32', weight: 'semibold', where: '문서 페이지 제목' },
+  { figma: 'Display 2/Semibold', code: 'text-display-2-semibold', size: 'text-24', weight: 'semibold', where: 'Metric Card 숫자' },
+  { figma: 'Heading 1/Semibold', code: 'text-heading-1-semibold', size: 'text-20', weight: 'semibold', where: 'Page Header, Dialog, 문서 절 제목' },
+  { figma: 'Heading 2/Semibold', code: 'text-heading-2-semibold', size: 'text-18', weight: 'semibold', where: 'Card 제목, 문서 소절 제목' },
+  { figma: 'Body 1/Regular', code: 'text-body-1-regular', size: 'text-18', weight: 'regular', where: '문서 첫 설명' },
+  { figma: 'Body 2/Regular', code: 'text-body-2-regular', size: 'text-16', weight: 'regular', where: '본문, 입력 값' },
+  { figma: 'Body 2/Semibold', code: 'text-body-2-semibold', size: 'text-16', weight: 'semibold', where: '본문 안 강조' },
+  { figma: 'Body 3/Regular', code: 'text-body-3-regular', size: 'text-14', weight: 'regular', where: '설명 문장, 표 칸, Tooltip, 인라인 코드 크기' },
+  { figma: 'Body 3/Semibold', code: 'text-body-3-semibold', size: 'text-14', weight: 'semibold', where: '표 칸 안 강조' },
+  { figma: 'Label 1/Medium', code: 'text-label-1-medium', size: 'text-16', weight: 'medium', where: 'Button, Field 라벨, Tabs' },
+  { figma: 'Label 2/Medium', code: 'text-label-2-medium', size: 'text-14', weight: 'medium', where: '메뉴 항목(상단 메뉴, 왼쪽 메뉴, 목차)' },
+  { figma: 'Caption 1/Regular', code: 'text-caption-1-regular', size: 'text-12', weight: 'regular', where: '도움말, 상태 표시, 옵션 이름, 메뉴 묶음 이름' },
+  { figma: 'Caption 1/Semibold', code: 'text-caption-1-semibold', size: 'text-12', weight: 'semibold', where: '표 머리, Badge' },
+]
 
 export function TypographyPage() {
   const probeRef = useRef<HTMLDivElement>(null)
@@ -398,6 +420,64 @@ export function TypographyPage() {
             </tbody>
           </table>
         </div>
+      </DocSection>
+
+      <DocSection title="Text Style">
+        <p className="text-muted-foreground text-body-2-regular">
+          Text Style은 크기, 줄 간격, 굵기, 자간을 한 묶음으로 정하고 이름을 붙인 글자 규칙이에요.
+          adminds를 쓰는 모든 어드민 화면이 함께 쓰고, 이 문서 사이트도 그중 하나예요. 크기는 위
+          Scale의 단계를 그대로 쓰고 새 크기는 만들지 않아요. 아래 13개 밖의 조합은 쓰지 않아요.
+        </p>
+        <p className="text-muted-foreground text-body-2-regular">
+          이름은 역할, 번호, 굵기 순서로 지어요. 번호는 크기만, 굵기 말은 굵기만 뜻하고, 번호가
+          작을수록 커요. 피그마 이름과 코드 이름은 같은 단어이고 표기만 달라요. 피그마의 Body 2/Regular는
+          코드에서 <code className="text-body-3-regular font-mono">text-body-2-regular</code>예요.
+          메뉴, 표 머리처럼 놓이는 자리의 이름은 Text Style 이름으로 쓰지 않아요.
+        </p>
+        <Table label="Text Style 13개">
+          <TableHeader>
+            <TableRow>
+              <TableHead>이름</TableHead>
+              <TableHead>크기, 굵기</TableHead>
+              <TableHead>견본</TableHead>
+              <TableHead>쓰는 곳</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {TEXT_STYLES.map((row) => (
+              <TableRow key={row.code}>
+                <TableCell className="py-3 align-top">
+                  <span className="text-body-3-semibold block">{row.figma}</span>
+                  <span className="text-muted-foreground text-body-3-regular block font-mono">{row.code}</span>
+                </TableCell>
+                <TableCell className="text-body-3-regular py-3 align-top">
+                  <span className="font-mono">{row.size}</span>, {row.weight}
+                </TableCell>
+                <TableCell className="py-3 align-top">
+                  <span className={row.code}>{SPECIMEN}</span>
+                </TableCell>
+                <TableCell className="text-body-3-regular min-w-48 py-3 align-top whitespace-normal">
+                  {row.where}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <p className="text-muted-foreground text-body-2-regular">
+          굵기는 regular, medium, semibold 세 가지만 써요. 읽는 글은 Regular, 누르거나 고르는 대상의
+          이름(Label)은 Medium, 제목과 강조는 Semibold예요. 위 Weight의 bold는 Text Style에서 쓰지
+          않아요. 자간은 Display와 Heading만 tracking-tight로 조금 좁히고, 나머지는 0이에요.
+        </p>
+        <p className="text-muted-foreground text-body-2-regular">
+          Caption 1과 Body 3은 길이가 아니라 글의 종류로 골라요. 훑어보는 한 줄 라벨(상태 표시, 도움말,
+          옵션 이름, 메뉴 묶음 이름)은 Caption 1 Regular, 읽어야 하는 설명 문장은 길이와 상관없이 Body 3
+          Regular예요. 표 머리와 Badge처럼 더 눈에 띄어야 하는 라벨만 Caption 1 Semibold를 써요.
+        </p>
+        <p className="text-muted-foreground text-body-2-regular">
+          모바일 폭(md 미만)에서는 text-12를 text-14로 키우는 규칙이 Caption 1 두 가지에도 그대로
+          적용돼요. 코드 글꼴(--font-mono)은 Text Style이 아니라 글꼴 토큰이에요. 인라인 코드와 Code
+          Block은 Body 3 크기에 --font-mono를 더해 써요.
+        </p>
       </DocSection>
 
       <DocSection title="Line breaking">

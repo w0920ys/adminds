@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { DocSection, docProse } from '@/components/docs/DocPage'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
+import { useDocTextStyles } from '@/components/docs/doc-text'
 import { CodeBlock } from '@/components/ui/code-block'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { componentInstallCommand } from '@/data/component-install'
@@ -23,10 +24,12 @@ function CodeSubsection({
   level: 2 | 3
   children: ReactNode
 }) {
+  const textStyles = useDocTextStyles()
+  const descriptionClass = textStyles ? 'text-body-2-regular' : 'text-16'
   if (level === 2) {
     return (
       <DocSection title={title}>
-        <p className="text-muted-foreground text-16">{description}</p>
+        <p className={cn('text-muted-foreground', descriptionClass)}>{description}</p>
         {children}
       </DocSection>
     )
@@ -35,10 +38,10 @@ function CodeSubsection({
     <section className="flex flex-col gap-4">
       <div>
         <div className="group flex items-center">
-          <h3 className="text-18 font-semibold">{title}</h3>
+          <h3 className={textStyles ? 'text-heading-2-semibold' : 'text-18 font-semibold'}>{title}</h3>
           <HeadingAnchor />
         </div>
-        <p className={cn('text-muted-foreground mt-2 text-16', docProse)}>{description}</p>
+        <p className={cn('text-muted-foreground mt-2', descriptionClass, docProse)}>{description}</p>
       </div>
       {children}
     </section>
@@ -53,6 +56,13 @@ function CodeSubsection({
  * 세로로 쌓이지 않게 하는 바닥이다.
  */
 function PropsTable({ name, code }: { name: string; code: ComponentCode }) {
+  /*
+   * Text Style을 켠 문서에서는 칸을 모두 Body 3 Regular로 둔다. prop 이름, 타입,
+   * 기본값은 코드라 같은 크기에 --font-mono만 더한다. 이름을 medium으로 굵히던
+   * 것은 Text Style에 없는 조합이라 글꼴로만 가른다.
+   */
+  const textStyles = useDocTextStyles()
+  const cell = textStyles ? 'text-body-3-regular' : undefined
   return (
     <Table label={`${name} props`}>
       <TableHeader>
@@ -66,10 +76,10 @@ function PropsTable({ name, code }: { name: string; code: ComponentCode }) {
       <TableBody>
         {code.props.map((prop) => (
           <TableRow key={prop.name}>
-            <TableCell className="py-3 align-top font-mono font-medium">{prop.name}</TableCell>
-            <TableCell className="min-w-48 py-3 align-top font-mono whitespace-normal">{prop.type}</TableCell>
-            <TableCell className="text-muted-foreground py-3 align-top font-mono">{prop.default ?? '없음'}</TableCell>
-            <TableCell className="min-w-64 py-3 align-top whitespace-normal">{prop.description}</TableCell>
+            <TableCell className={cn('py-3 align-top font-mono', cell ?? 'font-medium')}>{prop.name}</TableCell>
+            <TableCell className={cn('min-w-48 py-3 align-top font-mono whitespace-normal', cell)}>{prop.type}</TableCell>
+            <TableCell className={cn('text-muted-foreground py-3 align-top font-mono', cell)}>{prop.default ?? '없음'}</TableCell>
+            <TableCell className={cn('min-w-64 py-3 align-top whitespace-normal', cell)}>{prop.description}</TableCell>
           </TableRow>
         ))}
       </TableBody>

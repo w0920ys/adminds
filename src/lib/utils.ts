@@ -68,10 +68,32 @@ import { extendTailwindMerge } from 'tailwind-merge'
  * isAny에 떨어질 일이 없어 색 유틸과 충돌하지 않고, text-11과 text-14가
  * 나란히 오면 font-size 그룹 안에서 정상적으로 하나만 남는다.
  */
+/*
+ * Text Style(text-body-2-regular 같은 이름)도 같은 틈에 빠진다. 등록하지 않으면
+ * text-color 그룹에 떨어져, 함께 쓰는 text-muted-foreground 같은 색 유틸과
+ * 충돌로 잡혀 한쪽이 지워진다. 크기 이름과 함께 font-size 그룹에 둔다 — Text
+ * Style은 크기를 품고 있으므로 text-14와 나란히 오면 하나만 남는 것이 맞다.
+ */
+const TEXT_STYLES = [
+  'display-1-semibold',
+  'display-2-semibold',
+  'heading-1-semibold',
+  'heading-2-semibold',
+  'body-1-regular',
+  'body-2-regular',
+  'body-2-semibold',
+  'body-3-regular',
+  'body-3-semibold',
+  'label-1-medium',
+  'label-2-medium',
+  'caption-1-regular',
+  'caption-1-semibold',
+]
+
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['11', '12', '14', '16', '18', '20', '22', '24', '28', '32', '40', '48'],
+      text: ['11', '12', '14', '16', '18', '20', '22', '24', '28', '32', '40', '48', ...TEXT_STYLES],
     },
     classGroups: {
       h: [{ h: ['control', 'control-sm', 'control-lg', 'row', 'row-compact'] }],

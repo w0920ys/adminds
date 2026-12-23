@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { useDocTextStyles } from '@/components/docs/doc-text'
 import type { AnatomyPart, ComponentMeta } from '@/data/registry'
 import { cn } from '@/lib/utils'
 
@@ -39,6 +40,7 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [narrow, setNarrow] = useState(false)
   const [active, setActive] = useState<number | null>(null)
+  const textStyles = useDocTextStyles()
 
   const measure = useCallback(() => {
     const stage = stageRef.current
@@ -216,8 +218,12 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
                   )}
                   style={{ top: item.labelY, [item.side]: GUTTER }}
                 >
-                  <strong className="block text-12 font-medium">{item.part.label}</strong>
-                  {item.part.optional && <span className="text-12">(Optional)</span>}
+                  <strong className={cn('block', textStyles ? 'text-caption-1-regular' : 'text-12 font-medium')}>
+                    {item.part.label}
+                  </strong>
+                  {item.part.optional && (
+                    <span className={textStyles ? 'text-caption-1-regular' : 'text-12'}>(Optional)</span>
+                  )}
                 </div>
               ))}
             </div>
@@ -230,7 +236,8 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
               <span
                 key={item.index}
                 className={cn(
-                  'absolute grid size-5 place-items-center rounded-full text-12 font-bold',
+                  'absolute grid size-5 place-items-center rounded-full',
+                  textStyles ? 'text-caption-1-semibold' : 'text-12 font-bold',
                   active === item.index
                     ? 'bg-annotation text-background'
                     : 'bg-annotation-muted text-background',
@@ -261,7 +268,8 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
               >
                 <span
                   className={cn(
-                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-12 font-bold',
+                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full',
+                    textStyles ? 'text-caption-1-semibold' : 'text-12 font-bold',
                     isActive
                       ? 'bg-annotation text-background'
                       : 'bg-muted text-neutral-on-tint',
@@ -270,13 +278,19 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
                   {index + 1}
                 </span>
                 <span>
-                  <strong className="text-16">
+                  <strong className={textStyles ? 'text-body-2-semibold' : 'text-16'}>
                     {part.label}
                     {part.optional && (
                       <span className="text-muted-foreground font-normal"> (Optional)</span>
                     )}
                   </strong>
-                  <span className="text-muted-foreground block text-12">{part.note}</span>
+                  {/*
+                    * 부위 설명은 읽어야 하는 설명 문장이다. Text Style을 켠 문서에서는
+                    * 한 줄 라벨의 Caption 1이 아니라 Body 3 Regular로 둔다.
+                    */}
+                  <span className={cn('text-muted-foreground block', textStyles ? 'text-body-3-regular mt-0.5' : 'text-12')}>
+                    {part.note}
+                  </span>
                 </span>
               </button>
             </li>
