@@ -82,6 +82,7 @@ function Table({
     <TableDensityContext.Provider value={density}>
       <div
         ref={scrollRef}
+        data-slot="table-container"
         role="region"
         aria-label={label}
         tabIndex={0}
@@ -89,6 +90,11 @@ function Table({
         style={style}
         className={cn(
           'w-full overflow-x-auto rounded-md border outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
+          /*
+           * Card surface 안에서는 바깥선을 두지 않는다. 흰 구획 자체가 표의
+           * 틀이라 선을 두르면 틀이 두 겹이 된다(배경 층 규칙).
+           */
+          'in-[[data-slot=card][data-variant=surface]]:border-transparent',
           className,
         )}
       >
@@ -101,7 +107,7 @@ function Table({
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
-  return <thead data-slot="table-header" className={cn('bg-surface', className)} {...props} />
+  return <thead data-slot="table-header" className={cn('bg-surface-raised', className)} {...props} />
 }
 
 /*
@@ -156,13 +162,18 @@ const CHECKBOX_IN_CELL = '[&>[data-slot=checkbox]]:flex'
 /*
  * 고정 칸의 배경은 불투명해야 한다. 가로로 구르면 다른 칸이 이 칸 밑을
  * 지나가므로, 행 hover의 bg-muted/50을 그대로 쓰면 반쯤 비쳐 밑의 글자가
- * 겹쳐 보였다. 그래서 바탕색은 bg-background로 두고, hover일 때는 그 위에
+ * 겹쳐 보였다. 그래서 바탕색은 표가 놓인 면으로 칠하고, hover일 때는 그 위에
  * 같은 muted/50을 한 겹 그림(gradient 한 색)으로 얹는다 — 행의 다른 칸이
  * 표 바탕 위에 muted/50을 얹은 것과 같은 색이 되면서 밑은 가린다.
  * 선택된 행은 bg-accent가 이미 불투명이라 얹은 겹을 걷는다.
  */
 const STICKY_CELL = cn(
-  'bg-background sticky left-0 z-sticky',
+  /*
+   * 표가 놓인 면은 --table-surface로 받는다. Card surface가 card로 알려 주고,
+   * 아무도 알려 주지 않으면 background다. 다크에서 표가 card 위에 놓였을 때
+   * background로 칠하면 고정 칸만 한 단계 어둡게 끊겼다.
+   */
+  'bg-(--table-surface,var(--color-background)) sticky left-0 z-sticky',
   'group-hover:bg-linear-to-r group-hover:from-muted/50 group-hover:to-muted/50',
   'group-data-[state=selected]:bg-accent group-data-[state=selected]:bg-none',
 )
@@ -208,7 +219,7 @@ function TableHead({
          */
         'text-muted-foreground relative h-full px-3 text-left align-middle text-12 font-bold whitespace-nowrap',
         numeric && 'text-right',
-        sticky && 'bg-surface sticky left-0 z-sticky',
+        sticky && 'bg-surface-raised sticky left-0 z-sticky',
         CHECKBOX_IN_CELL,
         className,
       )}

@@ -9,6 +9,7 @@ import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { getComponent } from '@/data/registry'
+import { cn } from '@/lib/utils'
 import { Placeholder } from '@/routes/Placeholder'
 
 type CardVariant = NonNullable<ComponentProps<typeof Card>['variant']>
@@ -38,12 +39,21 @@ function RecentOrdersTable() {
   )
 }
 
+/*
+ * surface는 canvas 바탕 위에서만 갈리는 면이다. 문서의 흰 스테이지에
+ * 그대로 두면 카드가 사라져 보이므로, surface 예시는 App Shell 본문과
+ * 같은 canvas 바탕을 깔고 그 위에 얹는다.
+ */
+function OnCanvas({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn('bg-canvas flex flex-col gap-3 rounded-lg p-4', className)}>{children}</div>
+}
+
 function renderCard(options: RenderOptions) {
   const variant = (options.variant ?? 'outlined') as CardVariant
   const padding = (options.padding ?? 'default') as CardPaddingValue
 
-  if (padding === 'none') {
-    return (
+  const card =
+    padding === 'none' ? (
       <Card variant={variant} padding={padding} className="w-72">
         <CardHeader>
           <CardTitle>최근 주문</CardTitle>
@@ -52,20 +62,19 @@ function renderCard(options: RenderOptions) {
           <RecentOrdersTable />
         </CardContent>
       </Card>
+    ) : (
+      <Card variant={variant} padding={padding} className="w-72">
+        <CardHeader>
+          <CardTitle>워크스페이스 사용량</CardTitle>
+          <CardDescription>이번 달 기준</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-32 font-bold">128 / 200</p>
+        </CardContent>
+      </Card>
     )
-  }
 
-  return (
-    <Card variant={variant} padding={padding} className="w-72">
-      <CardHeader>
-        <CardTitle>워크스페이스 사용량</CardTitle>
-        <CardDescription>이번 달 기준</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-32 font-bold">128 / 200</p>
-      </CardContent>
-    </Card>
-  )
+  return variant === 'surface' ? <OnCanvas>{card}</OnCanvas> : card
 }
 
 /*
@@ -157,6 +166,42 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         </Card>
       )
 
+    case 'surface-on-canvas':
+      return kind === 'do' ? (
+        <OnCanvas className="w-72">
+          <Card variant="surface">
+            <CardHeader>
+              <CardTitle>조회 조건</CardTitle>
+              <CardDescription>기간과 결제 상태로 거릅니다</CardDescription>
+            </CardHeader>
+          </Card>
+        </OnCanvas>
+      ) : (
+        <OnCanvas className="w-72">
+          <Card variant="outlined">
+            <CardHeader>
+              <CardTitle>조회 조건</CardTitle>
+              <CardDescription>기간과 결제 상태로 거릅니다</CardDescription>
+            </CardHeader>
+          </Card>
+        </OnCanvas>
+      )
+
+    case 'table-in-surface':
+      return kind === 'do' ? (
+        <OnCanvas className="w-80">
+          <Card variant="surface" padding="none">
+            <CardContent>
+              <RecentOrdersTable />
+            </CardContent>
+          </Card>
+        </OnCanvas>
+      ) : (
+        <OnCanvas className="w-80">
+          <RecentOrdersTable />
+        </OnCanvas>
+      )
+
     default:
       return null
   }
@@ -229,6 +274,23 @@ function renderExample(exampleId: string): ReactNode {
             <RecentOrdersTable />
           </CardContent>
         </Card>
+      )
+
+    case 'canvas-sections':
+      return (
+        <OnCanvas className="w-96">
+          <Card variant="surface">
+            <CardHeader>
+              <CardTitle>조회 조건</CardTitle>
+              <CardDescription>기간과 결제 상태로 거릅니다</CardDescription>
+            </CardHeader>
+          </Card>
+          <Card variant="surface" padding="none">
+            <CardContent>
+              <RecentOrdersTable />
+            </CardContent>
+          </Card>
+        </OnCanvas>
       )
 
     case 'title-only':

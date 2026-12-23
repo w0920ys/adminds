@@ -80,12 +80,36 @@ const DECISION = [
   '무언가를 담는 바닥인가 — Surface',
 ]
 
-/** 위에서 아래로 갈수록 바닥에서 멀어진다. 클래스는 Tailwind가 찾을 수 있게 그대로 적는다 */
-const LAYERS: { name: string; className: string; note: string }[] = [
-  { name: 'background', className: 'bg-background', note: '화면 전체의 바닥' },
-  { name: 'surface', className: 'bg-surface', note: '바닥 위에 놓인 카드와 패널' },
-  { name: 'surface-raised', className: 'bg-surface-raised', note: '면 안에서 한 단계 더 뜬 영역' },
-  { name: 'popover', className: 'bg-popover', note: '흐름 위에 잠깐 떠오르는 면' },
+/*
+ * 위에서 아래로 갈수록 바닥에서 멀어진다. 클래스는 Tailwind가 찾을 수 있게 그대로 적는다.
+ * 테두리는 실제 화면과 같게 떠 있는 것(popover)에만 둔다. 바탕과 구획, 구획 안 묶음은
+ * 면의 밝기로만 갈린다는 것을 상자 자체로 보이기 위해서다.
+ */
+const LAYERS: { name: string; layer: string; className: string; note: string }[] = [
+  { name: 'canvas', layer: '바탕', className: 'bg-canvas', note: 'App Shell 본문 뒤, Page Header와 탭 줄이 놓이는 곳' },
+  { name: 'card', layer: '구획', className: 'bg-card', note: '사이드바, 조회 패널, 처리 띠, Metric Card, 표 묶음' },
+  { name: 'surface-raised', layer: '구획 안 묶음', className: 'bg-surface-raised', note: '구획 안에서 한 단계 더 뜬 묶음' },
+  { name: 'popover', layer: '떠 있는 것', className: 'bg-popover border shadow-md', note: '선택 목록, 팝오버' },
+]
+
+/* 배경 층 규칙에서 테두리가 남는 자리. 모두 뜻이 있는 선이다 */
+const BORDERS_KEPT = [
+  '입력칸, 선택칸, 날짜 칸의 input 테두리와 hover, 포커스 링',
+  'outline 버튼의 테두리와 페이지 번호의 현재 쪽 표시',
+  '표 안의 행 구분선과 머리 행 아래 선',
+  'line 탭의 아래 줄과 선택 표시줄',
+  'Alert의 상태색 테두리',
+  'Steps의 대기 단계 원 테두리와 단계 연결선',
+  '선택 목록, 팝오버, 확인 창의 테두리와 그림자',
+  '흰 면 위(확인 창, Sheet, 다른 Card 안)에 놓인 outlined 카드',
+]
+
+/* 면의 밝기가 대신 가르므로 테두리를 두지 않는 자리 */
+const BORDERS_REMOVED = [
+  '바탕 위 구획(조회 패널, 처리 띠, 요약 접이, Metric Card)의 Card 바깥선. Card variant를 surface로 둬요',
+  '표 바깥선. 표 묶음을 감싼 Card surface가 대신 구획이 돼요',
+  'App Shell 사이드바의 오른쪽 선',
+  'Page Header의 아래 선',
 ]
 
 const STATUS_MEANING: Record<string, { when: string; not: string }> = {
@@ -159,8 +183,9 @@ function Layer({ index, hexes }: { index: number; hexes: Record<string, string> 
   if (!layer) return null
 
   return (
-    <div className={cn('rounded-lg border p-3', layer.className)}>
+    <div className={cn('rounded-lg p-3', layer.className)}>
       <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span className="text-12 font-semibold">{layer.layer}</span>
         <code className="text-12 font-medium">{layer.name}</code>
         <span className="text-muted-foreground text-12">{hexes[layer.name]}</span>
         <span className="text-muted-foreground text-12">{layer.note}</span>
@@ -253,18 +278,74 @@ export function ColorRolePage() {
 
       <DocSection title="Hierarchy">
         <p className="text-muted-foreground text-16">
-          표면은 바닥에서 위로 네 층입니다. 층이 올라갈수록 바닥에서 멀어지고, 같은 높이에
-          값이 둘이면 층이 무너집니다. 새 면을 만들 때는 새 토큰을 만들기 전에 이 순서에서
-          자기 높이를 찾습니다. <code>card</code>는 <code>surface</code>와 같은 높이에 있으면서
-          짝이 되는 전경을 따로 가진 이름입니다.
+          표면은 아래에서 위로 바탕, 구획, 구획 안 묶음, 떠 있는 것의 네 층이에요. 위 층일수록
+          밝고, 라이트와 다크가 같은 방향이라 두 테마에서 같은 규칙을 써요. 같은 높이에 값이
+          둘이면 층이 무너지므로, 새 면을 만들 때는 새 토큰을 만들기 전에 이 순서에서 자기
+          높이를 찾아요.
         </p>
         <div className="rounded-lg border p-3">
           <Layer index={0} hexes={hexes} />
         </div>
         <p className="text-muted-foreground text-16">
-          위 상자는 실제 토큰으로 칠한 것이라 지금 테마의 층 차이를 그대로 보여줍니다. 라이트에서는
-          네 층의 hex가 같아 선으로만 갈리고, 다크로 바꾸면 밝기로 갈립니다. 라이트에서 층을 색으로
-          구분해야 한다면 면을 더 밝히는 대신 선과 그림자로 나눕니다.
+          위 상자는 실제 토큰으로 칠한 것이라 지금 테마의 층 차이를 그대로 보여 줘요. 바탕과
+          구획은 선 없이 면의 밝기로만 갈려요(라이트 1.09:1, 다크 1.10:1). 테두리와 그림자는
+          떠 있는 것에만 둬요.
+        </p>
+        <div className="overflow-x-auto rounded-lg border">
+          <table className="w-full text-left text-14">
+            <thead>
+              <tr className="text-muted-foreground text-12 tracking-widest">
+                <th scope="col" className="px-3 py-2 font-bold">층</th>
+                <th scope="col" className="px-3 py-2 font-bold">토큰</th>
+                <th scope="col" className="px-3 py-2 font-bold">쓰는 곳</th>
+              </tr>
+            </thead>
+            <tbody>
+              {LAYERS.map((layer) => (
+                <tr key={layer.name}>
+                  <th scope="row" className="border-t px-3 py-2 font-medium whitespace-nowrap">
+                    {layer.layer}
+                  </th>
+                  <td className="border-t px-3 py-2 whitespace-nowrap">
+                    <code className="text-12">{layer.name}</code>
+                  </td>
+                  <td className="text-muted-foreground border-t px-3 py-2">{layer.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-muted-foreground text-16">
+          <code>card</code>와 <code>surface</code>는 같은 높이예요. <code>card</code>는 짝이
+          되는 전경을 따로 가진 이름이라 구획에는 <code>card</code>를 써요.{' '}
+          <code>background</code>는 층이 아니라 구획 안 컨트롤(입력칸, 선택칸, outline 버튼)의
+          바닥이고, App Shell 없이 한 장으로 쓰는 화면의 바닥이에요. 다크에서{' '}
+          <code>canvas</code>는 <code>background</code>와 같은 값이에요.
+        </p>
+        <p className="text-muted-foreground text-16 font-semibold">테두리가 남는 곳</p>
+        <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-6 text-16">
+          {BORDERS_KEPT.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <p className="text-muted-foreground text-16 font-semibold">테두리가 없어지는 곳</p>
+        <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-6 text-16">
+          {BORDERS_REMOVED.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <p className="text-muted-foreground text-16">
+          표는 바탕 위에 바로 두지 않아요. 표와 페이지 줄을 variant <code>surface</code>,
+          padding <code>none</code>인 Card 하나로 감싸 흰 구획 하나로 읽히게 해요. 자세한 쓰임은{' '}
+          <Link to="/components/card" className="underline underline-offset-2">
+            Card
+          </Link>
+          에 있어요.
+        </p>
+        <p className="text-muted-foreground text-16">
+          <code>canvas</code>의 라이트 값은 <code>accent</code>와 같아요. 바탕 위에{' '}
+          <code>accent</code>로 hover를 그리는 컨트롤(ghost 버튼 등)을 바로 두면 hover가 보이지
+          않아요. 바탕 위 컨트롤은 outline으로 두거나 구획 안에 둬요.
         </p>
       </DocSection>
 
@@ -383,12 +464,14 @@ export function ColorRolePage() {
           do={[
             '배경 토큰을 쓰면 그 짝이 되는 Foreground를 함께 쓴다',
             '새 면은 Hierarchy에서 자기 높이를 먼저 찾는다',
+            'canvas 바탕 위 구획은 테두리 대신 Card surface의 면으로 갈라요',
             '상태 색은 사건이 그 뜻을 정할 때만 쓴다',
             '한 화면의 주 동작은 primary 하나로 유지한다',
           ]}
           dont={[
             '배경과 Foreground를 다른 짝에서 가져와 섞지 않는다',
             '이미 층이 있는 높이에 새 Surface 토큰을 만들지 않는다',
+            '표를 canvas 바탕 위에 바로 두지 않아요',
             'success나 warning을 장식으로 쓰지 않는다',
             'annotation을 제품 UI에 쓰지 않는다',
           ]}

@@ -59,11 +59,11 @@ React 19 + TypeScript 프로젝트에서 반복적으로 쓰는 어드민 컴포
 - [Data Table](https://adminds.vercel.app/components/data-table) (`data-table`) — 여러 행을 훑어보고 골라 한꺼번에 다루는 어드민 표다. 정렬·페이지 나눔·선택을 한 벌로 갖춰 목록 화면마다 그 셋을 다시 짜지 않게 한다. 세 상태 모두 비제어가 기본이고, 이름이 같은 prop을 주면 그때부터 부모가 쥔다.
 - [Description List](https://adminds.vercel.app/components/description-list) (`description-list`) — 라벨과 값의 쌍을 나열해 상세 정보를 보인다. <dl>·<dt>·<dd>를 써 키와 값이라는 뜻을 마크업에 그대로 담는다.
 - [Item](https://adminds.vercel.app/components/item) (`item`) — media·title·description·actions 조합이 행마다 달라지는 목록 한 칸을 만든다. 열이 고정된 데이터는 Table을, 폼 입력을 보여야 하면 Field를 대신 쓴다.
+- [Metric Card](https://adminds.vercel.app/components/metric-card) (`metric-card`) — 라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.
 - [Page Header](https://adminds.vercel.app/components/page-header) (`page-header`) — 페이지 상단의 타이틀 영역이다. 제목과 설명을 왼쪽에, 기간 선택 같은 동작을 오른쪽에 둔다.
 - [Resizable](https://adminds.vercel.app/components/resizable) (`resizable`) — 화면을 여러 패널로 나누고, 경계를 드래그해 각 패널의 크기를 바꾸게 한다.
 - [Scroll Area](https://adminds.vercel.app/components/scroll-area) (`scroll-area`) — 브라우저의 기본 스크롤바는 운영체제마다 다르게 생기고 다크 모드에서 색이 따라오지 않는다. Radix가 그 자리에 자기 스크롤바를 그려 토큰으로 칠할 수 있게 한다. 굴리는 일 자체는 브라우저가 그대로 한다.
 - [Separator](https://adminds.vercel.app/components/separator) (`separator`) — 가로 또는 세로로 선을 그어 화면의 영역을 나눈다. 기본은 장식이므로 뜻이 있는 경계에서만 decorative를 거짓으로 둔다.
-- [Stat Card](https://adminds.vercel.app/components/stat-card) (`stat-card`) — 라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.
 - [Table](https://adminds.vercel.app/components/table) (`table`) — 어드민의 중심 화면이다. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러낸다. 다음 방향을 고르는 일은 호출하는 쪽의 몫이다.
 - [Trend Badge](https://adminds.vercel.app/components/trend-badge) (`trend-badge`) — 증감률을 화살표와 색으로 보인다. 색만으로 좋고 나쁨을 말하지 않는다.
 

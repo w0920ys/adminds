@@ -576,7 +576,8 @@
         "https://adminds.vercel.app/r/pagination.json",
         "https://adminds.vercel.app/r/skeleton.json",
         "https://adminds.vercel.app/r/table.json",
-        "https://adminds.vercel.app/r/tokens.json"
+        "https://adminds.vercel.app/r/tokens.json",
+        "https://adminds.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -644,6 +645,26 @@
       "files": [
         {
           "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric Card",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://adminds.vercel.app/r/card.json",
+        "https://adminds.vercel.app/r/tokens.json",
+        "https://adminds.vercel.app/r/tooltip.json",
+        "https://adminds.vercel.app/r/trend-badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/metric-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -971,26 +992,6 @@
       "files": [
         {
           "path": "src/components/ui/separator.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "stat-card",
-      "type": "registry:ui",
-      "title": "Stat Card",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://adminds.vercel.app/r/card.json",
-        "https://adminds.vercel.app/r/tokens.json",
-        "https://adminds.vercel.app/r/tooltip.json",
-        "https://adminds.vercel.app/r/trend-badge.json"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/stat-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1324,6 +1325,7 @@
         "https://adminds.vercel.app/r/input.json",
         "https://adminds.vercel.app/r/input-group.json",
         "https://adminds.vercel.app/r/menubar.json",
+        "https://adminds.vercel.app/r/metric-card.json",
         "https://adminds.vercel.app/r/pagination.json",
         "https://adminds.vercel.app/r/password-input.json",
         "https://adminds.vercel.app/r/popover.json",
@@ -1333,7 +1335,6 @@
         "https://adminds.vercel.app/r/scroll-area.json",
         "https://adminds.vercel.app/r/select.json",
         "https://adminds.vercel.app/r/separator.json",
-        "https://adminds.vercel.app/r/stat-card.json",
         "https://adminds.vercel.app/r/sheet.json",
         "https://adminds.vercel.app/r/skeleton.json",
         "https://adminds.vercel.app/r/slider.json",

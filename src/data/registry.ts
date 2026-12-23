@@ -2145,7 +2145,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.31.0',
     purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 쓴다.',
     anatomy: [],
     properties: [
@@ -2476,7 +2476,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.31.0',
     purpose:
       '여러 단계로 이루어진 흐름에서 지금 단계와 전체 진행 상태를 보인다. state는 단계 하나의 상태이므로 Steps가 현재 단계 번호로 계산하지 않고 각 Step이 직접 받는다.',
     anatomy: [
@@ -2517,6 +2517,27 @@ export const components: ComponentMeta[] = [
         options: [
           { value: 'horizontal', note: '기본. 가로로 늘어놓는다' },
           { value: 'vertical', note: '세로로 늘어놓는다' },
+        ],
+      },
+      {
+        name: 'size',
+        title: 'Size',
+        description:
+          '원 한 변을 기준으로 원 안의 숫자와 아이콘, 라벨과 설명 글자, 원과 글자 사이 간격, 세로 방향의 단계 사이, 커넥터의 자리와 굵기를 함께 정해요. 놓이는 자리의 폭과 주변 글자 크기에 맞춰 골라요.',
+        display: 'row',
+        options: [
+          {
+            value: 'sm',
+            note: '원 size-6, 라벨 text-14, 설명 text-12. 어드민 처리 띠, 카드 머리, 사이드 패널처럼 좁은 자리에 써요',
+          },
+          {
+            value: 'default',
+            note: '기본. 원 size-8, 라벨 text-16, 설명 text-12. 본문 폭을 쓰는 여러 단계 폼에 써요',
+          },
+          {
+            value: 'lg',
+            note: '원 size-10, 라벨 text-18, 설명 text-14, 커넥터 h-0.5. 설치 안내처럼 단계가 화면의 중심일 때 써요',
+          },
         ],
       },
       {
@@ -2570,6 +2591,13 @@ export const components: ComponentMeta[] = [
         body: '진행률 막대와 함께 쓰지 않습니다. 같은 것을 두 번 말합니다.',
         do: ['단계 진행은 Steps 하나로만 보인다'],
         dont: ['Steps 옆에 진행률 막대를 나란히 두어 같은 정보를 반복하지 않는다'],
+      },
+      {
+        id: 'size-by-place',
+        title: 'Size by place',
+        body: '크기는 놓이는 자리로 골라요. 제목, 안내 문구, 버튼과 한 줄에 서는 처리 띠처럼 좁은 자리에는 sm을 써요. 이때 Steps 폭은 Fixed(w-64)로 두고 각 단계는 Fill로 나눠요. 라벨만 className으로 줄이면 원과 커넥터는 그대로 커서 주변 글자보다 Steps가 먼저 눈에 들어와요.',
+        do: ['좁은 자리에는 size="sm"을 넘겨 원, 글자, 간격을 함께 줄여요'],
+        dont: ['StepLabel에 text-14를 덮어 라벨만 줄이지 않아요'],
       },
     ],
     usage: [
@@ -2990,10 +3018,10 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.29.0',
+    changedIn: 'v0.31.0',
     purpose: '관련된 내용을 하나의 틀로 묶어 보인다. 안쪽 구획은 Separator로 나눈다.',
     anatomy: [
-      { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리·배경·그림자' },
+      { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리, 면, 그림자' },
       {
         part: 'header',
         label: 'Header',
@@ -3020,11 +3048,18 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         title: 'Variant',
-        description: '테두리를 쓸지 그림자를 쓸지 정한다.',
+        description: '구획을 테두리, 그림자, 면 가운데 무엇으로 가를지 정해요.',
         display: 'row',
         options: [
-          { value: 'outlined', note: '기본. 카드가 여럿 나란히 놓이는 화면. 그림자가 여럿이면 화면이 들뜬다' },
+          {
+            value: 'outlined',
+            note: '기본. 흰 면 위(확인 창, Sheet, 다른 Card 안)에 놓이는 카드. 바탕과 색이 같아 테두리로 갈라요',
+          },
           { value: 'elevated', note: '배경 위에 떠 있어야 하는 하나짜리 카드' },
+          {
+            value: 'surface',
+            note: 'canvas 바탕(App Shell 본문) 위의 구획. 테두리와 그림자 없이 bg-card 면 하나로 갈라요',
+          },
         ],
       },
       {
@@ -3060,12 +3095,31 @@ export const components: ComponentMeta[] = [
         do: ["표를 담을 때는 padding을 'none'으로 둔다"],
         dont: ['표와 카드 양쪽에 여백을 겹쳐 두지 않는다'],
       },
+      {
+        id: 'surface-on-canvas',
+        title: '바탕 위 구획은 surface로 둬요',
+        body: 'App Shell 본문의 바탕은 canvas예요. 그 위에 놓이는 조회 패널, 처리 띠, Metric Card는 테두리 없이 흰 면으로 띄워 갈라요. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 써요.',
+        do: ['canvas 바탕 위 구획은 variant를 surface로 둬요', '흰 면 위에 놓이는 카드는 outlined로 둬요'],
+        dont: ['canvas 바탕 위 구획에 테두리를 다시 두르지 않아요', '흰 면 위에 surface를 두지 않아요'],
+      },
+      {
+        id: 'table-in-surface',
+        title: '표 묶음은 Card surface로 감싸요',
+        body: "표를 바탕 위에 바로 두지 않아요. 표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸 흰 구획 하나로 읽히게 해요. 표 그릇은 가로 스크롤 흐림을 쓰므로 면은 그릇이 아니라 바깥 Card에 칠해요.",
+        do: ["표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸요"],
+        dont: ['표를 canvas 바탕 위에 바로 두지 않아요', '표 그릇에 직접 면 색을 칠하지 않아요'],
+      },
     ],
     usage: [
       { id: 'dashboard-metric', title: '대시보드의 지표', note: '지표 하나를 카드 한 장에 담는다' },
       { id: 'detail-section', title: '상세 화면의 구획', note: '상세 화면을 여러 구획으로 나누고 구획마다 카드를 둔다' },
       { id: 'settings-group', title: '설정 묶음', note: '관련된 설정 항목을 하나의 카드로 묶는다' },
       { id: 'table-frame', title: '표를 담는 틀', note: 'padding을 none으로 두고 표의 여백을 그대로 쓴다' },
+      {
+        id: 'canvas-sections',
+        title: 'App Shell 본문의 구획',
+        note: 'canvas 바탕 위에 조회 패널과 표 묶음을 surface 카드로 얹어요. 선 없이 면의 밝기로 갈려요',
+      },
     ],
     cases: [
       { id: 'title-only', title: '제목만 있고 내용이 없는 경우', note: '내용 없이 제목만 있어도 카드 구조는 그대로 유지된다' },
@@ -3171,7 +3225,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.13.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.31.0',
     purpose:
       '여러 행을 훑어보고 골라 한꺼번에 다루는 어드민 표다. 정렬·페이지 나눔·선택을 한 벌로 갖춰 목록 화면마다 그 셋을 다시 짜지 않게 한다. 세 상태 모두 비제어가 기본이고, 이름이 같은 prop을 주면 그때부터 부모가 쥔다.',
     anatomy: [
@@ -3256,6 +3310,13 @@ export const components: ComponentMeta[] = [
       },
     ],
     guidelines: [
+      {
+        id: 'wrap-in-surface-card',
+        title: 'Card surface로 감싸요',
+        body: "목록 화면에서는 Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요. 그 안에서 표는 구획 끝까지 닿고 위 여백이 없어요. toolbar와 페이지 줄만 표 칸과 같은 좌우 여백을 갖고, 페이지 줄 아래에 여백이 남아요.",
+        do: ["Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요"],
+        dont: ['Data Table을 canvas 바탕 위에 바로 두지 않아요', '페이지 줄 여백을 화면 코드에서 따로 주지 않아요'],
+      },
       {
         id: 'label-names-the-region',
         title: '표마다 다른 이름을 준다',
@@ -3549,13 +3610,86 @@ export const components: ComponentMeta[] = [
     verified: false,
   },
   {
+    id: 'metric-card',
+    name: 'Metric Card',
+    aliases: ['통계 카드', 'KPI 카드', '지표 카드', 'kpi'],
+    category: 'data-display',
+    status: 'stable',
+    addedIn: 'v0.21.0',
+    changedIn: 'v0.31.0',
+    purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.',
+    anatomy: [],
+    properties: [
+      {
+        name: 'variant',
+        title: 'Variant',
+        description: '타일을 Card의 어느 variant로 그릴지 정해요. 놓인 바탕에 맞춰 골라요.',
+        display: 'row',
+        options: [
+          { value: 'outlined', note: '기본. 흰 면 위에 놓일 때' },
+          { value: 'surface', note: 'App Shell 본문처럼 canvas 바탕 위에 바로 놓일 때' },
+        ],
+      },
+      {
+        name: 'delta',
+        title: 'Delta',
+        description: '증감 배지를 보일지 정한다. deltaPct를 생략하면 배지 없이 값만 보인다.',
+        display: 'row',
+        options: [
+          { value: 'shown', note: '기본. 이전 기간과 비교할 값이 있을 때' },
+          { value: 'hidden', note: '첫 집계처럼 비교할 이전 값이 아직 없을 때' },
+        ],
+      },
+      {
+        name: 'hint',
+        title: 'Hint',
+        description: '라벨 옆에 설명 툴팁을 보일지 정한다.',
+        display: 'row',
+        options: [
+          { value: 'hidden', note: '기본' },
+          { value: 'shown', note: '지표 이름만으로 뜻이 짐작되지 않을 때' },
+        ],
+      },
+    ],
+    guidelines: [
+      {
+        id: 'value-already-formatted',
+        title: '값은 이미 포맷된 문자열로 받는다',
+        body: '단위(₩, %, 만 단위 축약 등)는 서비스마다 다른 규칙이라 이 컴포넌트가 알지 못합니다. 호출하는 쪽이 포맷을 마친 문자열을 value로 넘깁니다.',
+        do: ['호출부의 format 유틸로 통화·퍼센트·단위를 미리 붙인 문자열을 넘긴다'],
+        dont: ['MetricCard 안에 단위나 자릿수 포맷 로직을 새로 넣지 않는다'],
+      },
+      {
+        id: 'tooltip-provider-required',
+        title: 'hint를 쓰려면 TooltipProvider가 필요하다',
+        body: '호출하는 쪽에서 트리를 TooltipProvider로 감싸지 않으면 hint가 있을 때 런타임 에러가 납니다. 이 저장소는 AppShell이 최상단에서 이미 감싸므로 별도 조치 없이 안전합니다.',
+        do: ['앱 최상단(AppShell 등)에서 TooltipProvider로 트리를 감싼 뒤 hint를 쓴다'],
+        dont: ['TooltipProvider 없는 트리에 hint만 급하게 추가하지 않는다'],
+      },
+    ],
+    usage: [
+      { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 MetricCard를 grid로 나란히 두어 핵심 지표를 한눈에 본다' },
+      { id: 'with-hint', title: '설명이 필요한 지표', note: '지표 이름만으로 뜻이 짐작되지 않을 때 hint로 보충한다' },
+      {
+        id: 'on-canvas',
+        title: 'canvas 바탕 위의 요약 타일',
+        note: 'App Shell 본문에 바로 놓이면 variant를 surface로 넘겨 다른 구획처럼 테두리 없는 흰 면으로 보여요. 흰 면 위에서는 outlined를 그대로 써요',
+      },
+    ],
+    cases: [
+      { id: 'no-delta', title: '증감이 없는 경우', note: 'deltaPct를 생략하면 배지 없이 값만 보인다' },
+      { id: 'negative-value', title: '값 자체가 음수인 경우', note: '순손실처럼 값 자체가 음수여도 포맷은 호출부 책임이라 그대로 보인다' },
+    ],
+    verified: true,
+  },
+  {
     id: 'page-header',
     name: 'Page Header',
     aliases: ['페이지 헤더', '페이지 타이틀', '상단 타이틀', 'title bar', 'page title'],
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.31.0',
     purpose: '페이지 상단의 타이틀 영역이다. 제목과 설명을 왼쪽에, 기간 선택 같은 동작을 오른쪽에 둔다.',
     anatomy: [],
     properties: [
@@ -3810,74 +3944,16 @@ export const components: ComponentMeta[] = [
     verified: false,
   },
   {
-    id: 'stat-card',
-    name: 'Stat Card',
-    aliases: ['통계 카드', 'KPI 카드', '지표 카드', 'kpi', 'metric card'],
-    category: 'data-display',
-    status: 'stable',
-    addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
-    purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.',
-    anatomy: [],
-    properties: [
-      {
-        name: 'delta',
-        title: 'Delta',
-        description: '증감 배지를 보일지 정한다. deltaPct를 생략하면 배지 없이 값만 보인다.',
-        display: 'row',
-        options: [
-          { value: 'shown', note: '기본. 이전 기간과 비교할 값이 있을 때' },
-          { value: 'hidden', note: '첫 집계처럼 비교할 이전 값이 아직 없을 때' },
-        ],
-      },
-      {
-        name: 'hint',
-        title: 'Hint',
-        description: '라벨 옆에 설명 툴팁을 보일지 정한다.',
-        display: 'row',
-        options: [
-          { value: 'hidden', note: '기본' },
-          { value: 'shown', note: '지표 이름만으로 뜻이 짐작되지 않을 때' },
-        ],
-      },
-    ],
-    guidelines: [
-      {
-        id: 'value-already-formatted',
-        title: '값은 이미 포맷된 문자열로 받는다',
-        body: '단위(₩, %, 만 단위 축약 등)는 서비스마다 다른 규칙이라 이 컴포넌트가 알지 못합니다. 호출하는 쪽이 포맷을 마친 문자열을 value로 넘깁니다.',
-        do: ['호출부의 format 유틸로 통화·퍼센트·단위를 미리 붙인 문자열을 넘긴다'],
-        dont: ['StatCard 안에 단위나 자릿수 포맷 로직을 새로 넣지 않는다'],
-      },
-      {
-        id: 'tooltip-provider-required',
-        title: 'hint를 쓰려면 TooltipProvider가 필요하다',
-        body: '호출하는 쪽에서 트리를 TooltipProvider로 감싸지 않으면 hint가 있을 때 런타임 에러가 납니다. 이 저장소는 AppShell이 최상단에서 이미 감싸므로 별도 조치 없이 안전합니다.',
-        do: ['앱 최상단(AppShell 등)에서 TooltipProvider로 트리를 감싼 뒤 hint를 쓴다'],
-        dont: ['TooltipProvider 없는 트리에 hint만 급하게 추가하지 않는다'],
-      },
-    ],
-    usage: [
-      { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 StatCard를 grid로 나란히 두어 핵심 지표를 한눈에 본다' },
-      { id: 'with-hint', title: '설명이 필요한 지표', note: '지표 이름만으로 뜻이 짐작되지 않을 때 hint로 보충한다' },
-    ],
-    cases: [
-      { id: 'no-delta', title: '증감이 없는 경우', note: 'deltaPct를 생략하면 배지 없이 값만 보인다' },
-      { id: 'negative-value', title: '값 자체가 음수인 경우', note: '순손실처럼 값 자체가 음수여도 포맷은 호출부 책임이라 그대로 보인다' },
-    ],
-    verified: true,
-  },
-  {
     id: 'table',
     name: 'Table',
     aliases: ['테이블', '표', '목록', 'grid', 'list'],
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.31.0',
     purpose: '어드민의 중심 화면이다. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러낸다. 다음 방향을 고르는 일은 호출하는 쪽의 몫이다.',
     anatomy: [
-      { part: 'header', label: 'Header', note: 'bg-surface. 열 이름을 담는 행. text-12 font-bold' },
+      { part: 'header', label: 'Header', note: 'bg-surface-raised. 열 이름을 담는 행. text-12 font-bold' },
       { part: 'row', label: 'Row', note: '높이는 density가 정한다 — --spacing-row 또는 --spacing-row-compact' },
       { part: 'cell', label: 'Cell', note: 'text-14. 숫자 칸은 text-right에 tabular-nums' },
       {
@@ -3932,6 +4008,13 @@ export const components: ComponentMeta[] = [
       },
     ],
     guidelines: [
+      {
+        id: 'follow-the-surface',
+        title: '표가 놓인 면을 따라가요',
+        body: "머리 행과 고정 머리 칸은 구획 안 묶음 층이라 surface-raised로 칠해요. 고정 칸은 가로로 구를 때 밑을 가려야 해서 표가 놓인 면의 색(--table-surface)으로 칠하고, 알려 준 면이 없으면 background를 써요. variant 'surface'인 Card 안에서는 Card가 card를 알려 주고, 흰 구획이 표의 틀이 되어 표 그릇의 바깥선을 그리지 않아요.",
+        do: ["표는 variant 'surface', padding 'none'인 Card 안에 둬요"],
+        dont: ['Card surface 안의 표에 바깥선을 다시 두르지 않아요', '고정 칸 바탕을 화면마다 따로 칠하지 않아요'],
+      },
       {
         id: 'numeric-align',
         title: 'Numeric alignment',
@@ -4021,7 +4104,7 @@ export const components: ComponentMeta[] = [
       },
     ],
     usage: [
-      { id: 'stat-card-delta', title: 'StatCard의 증감 표시', note: '라벨과 큰 숫자 옆에 붙여 증감을 함께 보인다' },
+      { id: 'metric-card-delta', title: 'MetricCard의 증감 표시', note: '라벨과 큰 숫자 옆에 붙여 증감을 함께 보인다' },
       { id: 'table-cell-delta', title: '표 셀의 증감 열', note: '행마다 직전 기간 대비 증감을 짧게 보인다' },
     ],
     cases: [
@@ -5249,13 +5332,24 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.16.0',
+    changedIn: 'v0.31.0',
     purpose: '가리키는 것의 이름이나 짧은 설명을 보인다.',
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '호버·포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫힌다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 글자는 text-14이고 트리거를 향한 작은 꼬리(Arrow)가 함께 붙는다. 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링된다',
+        note: '말풍선을 여는 요소예요. 호버, 포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫혀요',
+      },
+      {
+        part: 'content',
+        label: 'Content',
+        note: '말풍선 몸통이에요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-14, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
+      },
+      {
+        part: 'tail',
+        label: 'Tail',
+        note: '트리거 가운데를 가리키는 꼬리예요. 몸통과 같은 색으로 이음새 없이 붙고, showTail로 숨길 수 있어요',
+        optional: true,
       },
     ],
     /*
@@ -5267,6 +5361,12 @@ export const components: ComponentMeta[] = [
      * 같은 이유로 properties에 두지 않는다. side prop 자체는
      * 컴포넌트에 그대로 있고 위치 차이는 Usage·Cases에서 실제
      * 호버로 보인다.
+     *
+     * 위치(placement)와 꼬리(showTail)는 열린 말풍선끼리 비교해야 뜻이
+     * 있어서, Properties 축 대신 TooltipPage의 Placement·Tail 절에서
+     * open을 제어 값으로 넘겨 열어 둔 채로 보인다. 축 무대는 render가
+     * 말풍선을 붙일 무대(container)를 모르므로 열어 두면 body에 떠서
+     * 스크롤해도 GNB 위에 남는다.
      */
     properties: [],
     guidelines: [

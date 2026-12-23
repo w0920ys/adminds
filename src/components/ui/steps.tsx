@@ -4,10 +4,11 @@ import { Check, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type StepsOrientation = 'horizontal' | 'vertical'
+type StepsSize = 'sm' | 'default' | 'lg'
 type StepState = 'pending' | 'current' | 'complete' | 'error'
 
 /*
- * orientation은 Steps가 정하고 Step·StepIndicator·StepLabel·StepDescription이
+ * orientation과 size는 Steps가 정하고 Step·StepIndicator·StepLabel·StepDescription이
  * Context로 읽는다 — EmptyState의 variant·size가 EmptyStateIcon으로 내려가는
  * 것과 같은 구조다. 각 부위가 자기 orientation을 스스로 읽어 자리를 잡으므로
  * Step은 children의 타입을 들여다보지 않는다 — Steps가 자식 수를 세지 않는
@@ -18,7 +19,10 @@ type StepState = 'pending' | 'current' | 'complete' | 'error'
  * Step이 자기 state를 직접 받고, 그 값만 StepIndicator에게 Context로
  * 내려준다.
  */
-const StepsOrientationContext = React.createContext<StepsOrientation>('horizontal')
+const StepsContext = React.createContext<{ orientation: StepsOrientation; size: StepsSize }>({
+  orientation: 'horizontal',
+  size: 'default',
+})
 const StepStateContext = React.createContext<StepState>('pending')
 
 const stepsVariants = cva('flex', {
@@ -33,19 +37,70 @@ const stepsVariants = cva('flex', {
 
 type StepsProps = React.ComponentProps<'ol'> & {
   orientation?: StepsOrientation
+  size?: StepsSize
 }
 
-function Steps({ className, orientation = 'horizontal', ...props }: StepsProps) {
+function Steps({ className, orientation = 'horizontal', size = 'default', ...props }: StepsProps) {
   return (
-    <StepsOrientationContext.Provider value={orientation}>
+    <StepsContext.Provider value={{ orientation, size }}>
       <ol
         data-slot="steps"
+        data-size={size}
         className={cn(stepsVariants({ orientation, className }))}
         {...props}
       />
-    </StepsOrientationContext.Provider>
+    </StepsContext.Provider>
   )
 }
+
+/*
+ * size는 원 한 변을 축으로 나머지를 함께 줄이고 늘린다 — 원 안의 숫자와
+ * 아이콘, 라벨과 설명의 글자, 원과 글자 사이, 세로 방향의 단계 사이,
+ * 그리고 커넥터의 자리와 굵기까지. default는 size가 생기기 전의 값
+ * 그대로다.
+ *
+ * 커넥터는 원의 가운데를 지나야 하므로 자리(top·left)가 원 한 변의
+ * 절반이고, 세로에서는 원 바로 아래(원 한 변)에서 시작한다. 1px 선은
+ * 그 자리에 그대로 두고, 2px로 굵어지는 lg만 반만큼 되돌려(translate)
+ * 선의 가운데를 원의 가운데에 맞춘다. sm은 default와 같은 1px이다 —
+ * border 한 줄보다 가늘어질 수는 없다.
+ *
+ * 세로에서 라벨은 첫 줄 칸의 위에 붙는다. sm은 라벨 줄 높이(text-14)가
+ * 원 한 변과 같아 그대로 맞고, lg는 원이 라벨 줄보다 한참 커서 라벨이
+ * 원 위쪽에 떠 보이므로 원의 가운데 높이로 내린다(self-center).
+ */
+const stepSizes = {
+  sm: {
+    indicator: 'size-6 text-12 [&>svg]:size-3.5',
+    label: 'text-14',
+    labelVertical: '',
+    description: 'text-12',
+    horizontal: 'gap-1',
+    vertical: 'gap-x-2 gap-y-0 pb-6',
+    connectorHorizontal: 'top-3 h-px',
+    connectorVertical: 'top-6 left-3 w-px',
+  },
+  default: {
+    indicator: 'size-8 text-16 [&>svg]:size-4',
+    label: 'text-16',
+    labelVertical: '',
+    description: 'text-12',
+    horizontal: 'gap-1.5',
+    vertical: 'gap-x-3 gap-y-0.5 pb-8',
+    connectorHorizontal: 'top-4 h-px',
+    connectorVertical: 'top-8 left-4 w-px',
+  },
+  lg: {
+    indicator: 'size-10 text-18 [&>svg]:size-5',
+    label: 'text-18',
+    labelVertical: 'self-center',
+    description: 'text-14',
+    horizontal: 'gap-2',
+    vertical: 'gap-x-4 gap-y-1 pb-10',
+    connectorHorizontal: 'top-5 h-0.5 -translate-y-1/2',
+    connectorVertical: 'top-10 left-5 w-0.5 -translate-x-1/2',
+  },
+} satisfies Record<StepsSize, Record<string, string>>
 
 /*
  * 네 상태 모두 배경을 불투명하게 채운다 — pending도 bg-background를
@@ -59,7 +114,7 @@ function Steps({ className, orientation = 'horizontal', ...props }: StepsProps) 
  * 배경 위에 얹어 어둡게 하고 text-white로 짝짓는다.
  */
 const stepIndicatorVariants = cva(
-  'bg-background relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full text-16 font-medium',
+  'bg-background relative z-10 flex shrink-0 items-center justify-center rounded-full font-medium',
   {
     variants: {
       state: {
@@ -84,32 +139,34 @@ const stepIndicatorVariants = cva(
  */
 function StepIndicator({ className, children, ...props }: React.ComponentProps<'span'>) {
   const state = React.useContext(StepStateContext)
-  const orientation = React.useContext(StepsOrientationContext)
+  const { orientation, size } = React.useContext(StepsContext)
   return (
     <span
       data-slot="step-indicator"
       className={cn(
         stepIndicatorVariants({ state }),
+        stepSizes[size].indicator,
         orientation === 'vertical' && 'col-start-1 row-start-1',
         className,
       )}
       {...props}
     >
-      {state === 'complete' && <Check className="size-4" aria-hidden />}
-      {state === 'error' && <X className="size-4" aria-hidden />}
+      {state === 'complete' && <Check aria-hidden />}
+      {state === 'error' && <X aria-hidden />}
       {state !== 'complete' && state !== 'error' && children}
     </span>
   )
 }
 
 function StepLabel({ className, ...props }: React.ComponentProps<'p'>) {
-  const orientation = React.useContext(StepsOrientationContext)
+  const { orientation, size } = React.useContext(StepsContext)
   return (
     <p
       data-slot="step-label"
       className={cn(
-        'text-16 font-medium',
-        orientation === 'vertical' && 'col-start-2 row-start-1',
+        'font-medium',
+        stepSizes[size].label,
+        orientation === 'vertical' && cn('col-start-2 row-start-1', stepSizes[size].labelVertical),
         className,
       )}
       {...props}
@@ -118,12 +175,13 @@ function StepLabel({ className, ...props }: React.ComponentProps<'p'>) {
 }
 
 function StepDescription({ className, ...props }: React.ComponentProps<'p'>) {
-  const orientation = React.useContext(StepsOrientationContext)
+  const { orientation, size } = React.useContext(StepsContext)
   return (
     <p
       data-slot="step-description"
       className={cn(
-        'text-muted-foreground text-12',
+        'text-muted-foreground',
+        stepSizes[size].description,
         orientation === 'vertical' && 'col-start-2 row-start-2',
         className,
       )}
@@ -155,7 +213,7 @@ type StepProps = React.ComponentProps<'li'> & {
  * 칸을 찾아간다 — Step은 children이 몇 개인지, 무슨 타입인지 몰라도 된다.
  */
 function Step({ className, state = 'pending', children, connectorProps, ...props }: StepProps) {
-  const orientation = React.useContext(StepsOrientationContext)
+  const { orientation, size } = React.useContext(StepsContext)
 
   return (
     <StepStateContext.Provider value={state}>
@@ -176,8 +234,8 @@ function Step({ className, state = 'pending', children, connectorProps, ...props
            */
           'group/step relative isolate',
           orientation === 'horizontal'
-            ? 'flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center'
-            : 'grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-0.5 pb-8 last:pb-0',
+            ? cn('flex min-w-0 flex-1 flex-col items-center text-center', stepSizes[size].horizontal)
+            : cn('grid grid-cols-[auto_1fr] items-start last:pb-0', stepSizes[size].vertical),
           className,
         )}
         {...props}
@@ -189,7 +247,9 @@ function Step({ className, state = 'pending', children, connectorProps, ...props
           {...connectorProps}
           className={cn(
             'bg-border absolute -z-10 group-last/step:hidden',
-            orientation === 'horizontal' ? 'top-4 left-1/2 h-px w-full' : 'top-8 bottom-0 left-4 w-px',
+            orientation === 'horizontal'
+              ? cn('left-1/2 w-full', stepSizes[size].connectorHorizontal)
+              : cn('bottom-0', stepSizes[size].connectorVertical),
             connectorProps?.className,
           )}
         />
@@ -199,4 +259,4 @@ function Step({ className, state = 'pending', children, connectorProps, ...props
 }
 
 export { Steps, Step, StepIndicator, StepLabel, StepDescription }
-export type { StepsOrientation, StepState }
+export type { StepsOrientation, StepsSize, StepState }

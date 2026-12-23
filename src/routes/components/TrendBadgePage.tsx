@@ -13,7 +13,7 @@ function render(options: RenderOptions) {
 
 function renderExample(exampleId: string): ReactNode {
   switch (exampleId) {
-    case 'stat-card-delta':
+    case 'metric-card-delta':
       return (
         <div className="flex flex-col gap-1">
           <span className="text-muted-foreground text-12">이번 달 매출</span>

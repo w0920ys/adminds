@@ -34,6 +34,7 @@ const LANE_MIN = 12
 
 export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
   const [placed, setPlaced] = useState<Placed[]>([])
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [narrow, setNarrow] = useState(false)
@@ -138,6 +139,21 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
     return () => observer.disconnect()
   }, [measure])
 
+  /*
+   * 무대 크기가 그대로여도 부위가 나중에 자리를 잡을 수 있다. 열어 둔
+   * Tooltip 말풍선은 Floating UI가 위치를 비동기로 계산해 style만 바꾸고,
+   * 꼬리는 그 뒤에 붙는다 — ResizeObserver는 이 변화를 모른다. 미리보기
+   * 쪽 DOM이 바뀌면 다시 잰다. 지시선 svg는 미리보기 밖(형제)에 있으므로
+   * 다시 잰 결과가 이 관찰자를 다시 깨우지 않는다.
+   */
+  useEffect(() => {
+    const preview = previewRef.current
+    if (!preview) return
+    const observer = new MutationObserver(() => measure())
+    observer.observe(preview, { subtree: true, childList: true, attributes: true })
+    return () => observer.disconnect()
+  }, [measure])
+
   /** 선택된 부위가 있으면 그것만 그린다. 흐리게 두면 무엇을 가리키는지 흐려진다 */
   const shown = active === null ? placed : placed.filter((item) => item.index === active)
 
@@ -147,7 +163,9 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
         ref={stageRef}
         className="bg-surface-raised relative min-h-56 overflow-hidden rounded-lg border"
       >
-        <div className="grid min-h-56 place-items-center px-6 py-12 sm:px-44">{preview}</div>
+        <div ref={previewRef} className="grid min-h-56 place-items-center px-6 py-12 sm:px-44">
+          {preview}
+        </div>
 
         {shown.length > 0 && !narrow && (
           <>
