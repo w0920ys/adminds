@@ -320,6 +320,7 @@ export function ButtonPage() {
       renderGuidelineExample={renderGuidelineExample}
       renderExample={renderExample}
       renderCode={buttonCode}
+      tabbed
     />
   )
 }

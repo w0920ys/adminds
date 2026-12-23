@@ -12,7 +12,12 @@ type Heading = {
 }
 
 export function TableOfContents() {
-  const { pathname } = useLocation()
+  /*
+   * search도 함께 본다. 탭으로 나뉜 문서는 지금 탭을 ?tab=으로 주소에 남기고,
+   * 보이지 않는 탭의 절은 DOM에 없다. 탭이 바뀌면 주소가 바뀌므로 그때 다시
+   * 모으면 목차에는 지금 보이는 탭의 절만 남는다.
+   */
+  const { pathname, search } = useLocation()
   const [headings, setHeadings] = useState<Heading[]>([])
   const [active, setActive] = useState<string | null>(null)
 
@@ -123,7 +128,7 @@ export function TableOfContents() {
       root?.removeEventListener('scroll', pick)
     })
     return () => cleanups.forEach((cleanup) => cleanup())
-  }, [pathname])
+  }, [pathname, search])
 
   if (headings.length < 2) return null
 

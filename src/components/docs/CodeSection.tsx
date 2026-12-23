@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { docProse } from '@/components/docs/DocPage'
+import { DocSection, docProse } from '@/components/docs/DocPage'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
 import { CodeBlock } from '@/components/ui/code-block'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -8,16 +8,29 @@ import { componentInstallCommand } from '@/data/component-install'
 import type { ComponentCode, ComponentMeta } from '@/data/registry'
 import { cn } from '@/lib/utils'
 
-/** Code 절 안의 작은 절 하나. PropertyBlock의 머리와 같은 모양이라 목차에 h3로 함께 선다 */
+/**
+ * Code 절 안의 작은 절 하나. PropertyBlock의 머리와 같은 모양이라 목차에 h3로 함께 선다.
+ * 문서가 탭으로 나뉘어 Web 탭에 홀로 놓일 때는 감쌀 Code 절이 없으므로 h2 절(DocSection)로 선다.
+ */
 function CodeSubsection({
   title,
   description,
+  level,
   children,
 }: {
   title: string
   description: ReactNode
+  level: 2 | 3
   children: ReactNode
 }) {
+  if (level === 2) {
+    return (
+      <DocSection title={title}>
+        <p className="text-muted-foreground text-16">{description}</p>
+        {children}
+      </DocSection>
+    )
+  }
   return (
     <section className="flex flex-col gap-4">
       <div>
@@ -67,15 +80,29 @@ function PropsTable({ name, code }: { name: string; code: ComponentCode }) {
 /**
  * 컴포넌트를 코드로 가져다 쓰는 데 필요한 네 가지 — 설치, import, 가장 짧은
  * 사용 예, props. meta.code가 있는 문서에만 선다.
+ *
+ * placement가 'section'이면 Design 내용과 한 장에 섞인 Code 절 안에 h3로 서고,
+ * 'tab'이면 Web 탭에 홀로 놓여 h2로 선다. 탭에서는 고른 옵션의 코드를 보는
+ * 놀이터(playground)를 사용 예와 props 사이에 끼운다.
  */
-export function CodeSection({ meta }: { meta: ComponentMeta }) {
+export function CodeSection({
+  meta,
+  placement = 'section',
+  playground,
+}: {
+  meta: ComponentMeta
+  placement?: 'section' | 'tab'
+  playground?: ReactNode
+}) {
   if (!meta.code) return null
   const install = componentInstallCommand(meta.id)
+  const level = placement === 'tab' ? 2 : 3
 
-  return (
-    <div className="flex flex-col gap-10 md:gap-12">
+  const sections = (
+    <>
       {install && (
         <CodeSubsection
+          level={level}
           title="Install"
           description={
             <>
@@ -92,23 +119,46 @@ export function CodeSection({ meta }: { meta: ComponentMeta }) {
         </CodeSubsection>
       )}
 
-      <CodeSubsection title="Import" description="받은 파일은 components/ui 아래에 놓여요.">
+      <CodeSubsection level={level} title="Import" description="받은 파일은 components/ui 아래에 놓여요.">
         <CodeBlock code={meta.code.import} copyLabel="import 줄 복사" />
       </CodeSubsection>
 
       <CodeSubsection
+        level={level}
         title="Basic usage"
-        description="가장 짧은 사용 예예요. 다른 조합은 위 Playground에서 옵션을 고르면 그 코드가 보여요."
+        description={
+          placement === 'tab'
+            ? '가장 짧은 사용 예예요. 다른 조합의 코드는 아래 Playground에서 옵션을 고르면 보여요.'
+            : '가장 짧은 사용 예예요. 다른 조합은 위 Playground에서 옵션을 고르면 그 코드가 보여요.'
+        }
       >
         <CodeBlock code={meta.code.usage} copyLabel="사용 예 복사" />
       </CodeSubsection>
 
+      {playground && (
+        <CodeSubsection
+          level={level}
+          title="Playground"
+          description="옵션을 고르면 그 조합의 코드가 아래에 보여요. Design 탭의 Playground와 같은 조합을 보여요."
+        >
+          {playground}
+        </CodeSubsection>
+      )}
+
       <CodeSubsection
+        level={level}
         title="Props"
-        description="코드에서 넘기는 값이에요. 아래 Properties는 화면에서 보이는 축과 값을 고르는 기준을 다뤄요."
+        description={
+          placement === 'tab'
+            ? '코드에서 넘기는 값이에요. 화면에서 보이는 축과 값을 고르는 기준은 Design 탭의 Properties에 있어요.'
+            : '코드에서 넘기는 값이에요. 아래 Properties는 화면에서 보이는 축과 값을 고르는 기준을 다뤄요.'
+        }
       >
         <PropsTable name={meta.name} code={meta.code} />
       </CodeSubsection>
-    </div>
+    </>
   )
+
+  if (placement === 'tab') return sections
+  return <div className="flex flex-col gap-10 md:gap-12">{sections}</div>
 }

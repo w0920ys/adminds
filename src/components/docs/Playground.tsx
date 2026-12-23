@@ -14,13 +14,27 @@ export function Playground({
   meta,
   render,
   renderCode,
+  options: controlledOptions,
+  onOptionsChange,
 }: {
   meta: ComponentMeta
   render: PropertyRender
   /** 고른 옵션의 JSX. 주면 무대와 옵션 아래에 코드가 보인다 */
   renderCode?: (options: RenderOptions) => string
+  /**
+   * 고른 옵션을 바깥에서 쥘 때 준다. 문서가 탭으로 나뉘면 Design 탭과 Web 탭의
+   * 놀이터가 같은 조합을 보여야 해서, 탭을 오가도 고른 값이 남도록 쓴다.
+   */
+  options?: RenderOptions
+  onOptionsChange?: (next: RenderOptions) => void
 }) {
-  const [options, setOptions] = useState<RenderOptions>(() => initialOptions(meta))
+  const [ownOptions, setOwnOptions] = useState<RenderOptions>(() => initialOptions(meta))
+  const options = controlledOptions ?? ownOptions
+  const setOptions = (update: RenderOptions | ((prev: RenderOptions) => RenderOptions)) => {
+    const next = typeof update === 'function' ? update(options) : update
+    if (controlledOptions === undefined) setOwnOptions(next)
+    onOptionsChange?.(next)
+  }
   const base = initialOptions(meta)
   const isInitial = meta.properties.every((p) => options[p.name] === base[p.name])
 
