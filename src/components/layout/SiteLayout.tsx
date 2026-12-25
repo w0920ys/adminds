@@ -4,6 +4,7 @@ import { DocFooterNav } from '@/components/layout/DocFooterNav'
 import { documentDescription, documentTitle } from '@/components/layout/document-head'
 import type { NavSection } from '@/components/layout/nav-config'
 import { findSection, UPDATE_DOT_SECTION_IDS } from '@/components/layout/nav-config'
+import { SearchProvider } from '@/components/layout/SearchProvider'
 import { SiteActions, SiteBrand } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { sectionShellNav, siteTopNav, type DocBadge } from '@/components/layout/site-nav'
@@ -96,26 +97,28 @@ export function SiteLayout() {
   return (
     <TooltipProvider delayDuration={TOOLTIP_DELAY_MS}>
       <ToastProvider duration={TOAST_DURATION_MS}>
-        <TocProvider>
-          <AppShell
-            layout="header"
-            brand={<SiteBrand />}
-            topNav={topNav}
-            activeTopId={section.id}
-            nav={nav}
-            navLabel={section.label}
-            activeId={pathname}
-            onNavigate={(id, href) => navigate(href ?? id)}
-            actions={<SiteActions />}
-            aside={<TableOfContents />}
-            /* 셸이 svh로 높이를 잡는다. 주소창이 줄어드는 모바일에서도 위 바가 밀리지 않게 dvh로 덮는다 */
-            className="h-dvh"
-          >
-            <Outlet />
-            <DocFooterNav />
-            <SiteFooter />
-          </AppShell>
-        </TocProvider>
+        <SearchProvider>
+          <TocProvider>
+            <AppShell
+              layout="header"
+              brand={<SiteBrand />}
+              topNav={topNav}
+              activeTopId={section.id}
+              nav={nav}
+              navLabel={section.label}
+              activeId={pathname}
+              onNavigate={(id, href) => navigate(href ?? id)}
+              actions={<SiteActions />}
+              aside={<TableOfContents />}
+              /* 셸이 svh로 높이를 잡는다. 주소창이 줄어드는 모바일에서도 위 바가 밀리지 않게 dvh로 덮는다 */
+              className="h-dvh"
+            >
+              <Outlet />
+              <DocFooterNav />
+              <SiteFooter />
+            </AppShell>
+          </TocProvider>
+        </SearchProvider>
         <ToastViewport />
       </ToastProvider>
     </TooltipProvider>

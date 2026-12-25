@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "registry": "npx --yes shadcn@latest build && npm run generate:llms-txt && npm run generate:component-api",
+    "registry": "npx --yes shadcn@latest build && npm run generate:llms-txt && npm run generate:component-api && npm run check:generated",
+    "check:generated": "vitest run src/data/registry-parity.test.ts src/data/llms-txt-parity.test.ts scripts/component-api-parity.test.ts",
     "generate:llms-txt": "node scripts/generate-llms-txt.ts",
     "generate:component-api": "node scripts/generate-component-api.ts"
   },

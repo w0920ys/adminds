@@ -1,7 +1,6 @@
-import * as React from 'react'
 import { Command, Moon, Search, Sun } from 'lucide-react'
 import { Link } from 'react-router'
-import { SearchDialog } from '@/components/layout/SearchDialog'
+import { useSearch } from '@/components/layout/search-context'
 import { currentRelease } from '@/data/releases'
 import { SITE_NAME, SITE_SUBTITLE } from '@/data/site'
 import { useTheme } from '@/lib/theme'
@@ -27,30 +26,17 @@ export function SiteBrand() {
  * 그 힌트 글자는 버튼에 붙이지 않는다.
  *
  * 좁은 화면에서는 control-lg(40px)로 터치 영역을 넉넉히 준다. 데스크톱은
- * 마우스로 정확히 짚을 수 있어 32px로 둔다.
+ * 마우스로 정확히 짚을 수 있어 32px로 둔다. 검색 상자와 ⌘K는 SearchProvider가 맡는다.
  */
 export function SiteActions() {
   const { theme, toggle } = useTheme()
-  const [searchOpen, setSearchOpen] = React.useState(false)
-
-  /* ⌘K로 연다. 사용자가 이미 어딘가에 쓰고 있으면 가로채지 않는다 */
-  React.useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'k' || !(event.metaKey || event.ctrlKey)) return
-      const target = event.target as HTMLElement | null
-      if (target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? '')) return
-      event.preventDefault()
-      setSearchOpen(true)
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [])
+  const { openSearch } = useSearch()
 
   return (
     <>
       <button
         className="hover:bg-accent size-control-lg grid place-items-center rounded-md md:size-8"
-        onClick={() => setSearchOpen(true)}
+        onClick={openSearch}
         aria-label="문서 검색 (⌘K)"
       >
         <Search size={17} aria-hidden />
@@ -62,7 +48,6 @@ export function SiteActions() {
       >
         {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
       </button>
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </>
   )
 }

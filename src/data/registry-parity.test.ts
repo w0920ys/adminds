@@ -351,3 +351,24 @@ describe('registry.json의 registryDependencies', () => {
     expect(uiItems.length).toBe(components.length + SHARED_UI.length)
   })
 })
+
+/*
+ * 거꾸로도 본다. registry.json에서 항목을 빼거나 이름을 바꾸고 다시 구우면 옛 이름의
+ * payload가 public/r에 그대로 남아 계속 배포된다. public/r/registry.json은 shadcn build가
+ * 만드는 목록 파일이라 예외로 두되, 그 목록의 이름도 registry.json과 같아야 한다.
+ */
+describe('public/r의 파일 목록', () => {
+  const builtNames = [...builtPayloads.keys()]
+    .map((key) => key.replace(/^public\/r\//, '').replace(/\.json$/, ''))
+    .filter((name) => name !== 'registry')
+
+  it('registry.json에 없는 payload가 남아 있지 않다', () => {
+    const declared = new Set(registryItems.map((item) => item.name))
+    expect(builtNames.filter((name) => !declared.has(name))).toEqual([])
+  })
+
+  it('구운 목록 파일의 항목 이름이 registry.json과 같다', () => {
+    const index = JSON.parse(builtPayloads.get('public/r/registry.json') ?? '{"items":[]}') as { items: { name: string }[] }
+    expect(index.items.map((item) => item.name)).toEqual(registryItems.map((item) => item.name))
+  })
+})

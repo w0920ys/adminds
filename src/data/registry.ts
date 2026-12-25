@@ -345,15 +345,15 @@ export const components: ComponentMeta[] = [
       },
       {
         id: 'separator-for-borderless',
-        title: '테두리 없는 variant는 구분선을 더해요',
-        body: 'default, secondary, ghost처럼 배경만 있는 버튼은 맞닿아도 경계가 보이지 않아요.',
+        title: 'Separators without borders',
+        body: '테두리 없는 variant는 구분선을 더해요. default, secondary, ghost처럼 배경만 있는 버튼은 맞닿아도 경계가 보이지 않아요.',
         do: ['outline이 아닌 버튼을 묶을 때는 ButtonGroupSeparator를 더해요'],
         dont: ['테두리 없는 버튼을 구분선 없이 붙여 어디까지가 한 버튼인지 안 보이게 두지 않아요'],
       },
       {
         id: 'label-the-group',
-        title: '묶음 전체에 이름을 줘요',
-        body: '버튼 하나하나의 이름 말고, 묶음이 통째로 무엇을 하는지도 전해야 해요.',
+        title: 'Group label',
+        body: '묶음 전체에 이름을 줘요. 버튼 하나하나의 이름 말고, 묶음이 통째로 무엇을 하는지도 전해야 해요.',
         do: ['aria-label이나 aria-labelledby로 묶음 전체를 설명해요'],
         dont: ['이름 없이 버튼만 늘어놓지 않아요'],
       },
@@ -386,7 +386,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '우클릭(또는 롱프레스)하면 그 좌표에 목록이 떠요. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 각 항목은 text-label-2-medium이고 포커스되면 bg-accent, 위험한 항목은 text-destructive예요. Dropdown Menu와 같은 Item 규칙을 그대로 써요. 위험한 항목은 구분선 아래로 모아요.',
+        note: '목록은 bg-popover, 테두리, radius-md, z-popover. 항목은 text-label-2-medium, 포커스 bg-accent, 위험한 항목 text-destructive',
       },
     ],
     properties: [
@@ -410,6 +410,11 @@ export const components: ComponentMeta[] = [
         do: ['우클릭 메뉴가 여는 동작을 다른 명시적 버튼으로도 제공해요'],
         dont: ['우클릭 메뉴에만 있고 다른 곳에서는 닿을 수 없는 동작을 두지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '우클릭(또는 롱프레스)하면 그 좌표에 목록이 떠요. 항목은 Dropdown Menu와 같은 Item 규칙을 그대로 쓰고, 위험한 항목은 구분선 아래로 모아요.',
+      },
     ],
     usage: [
       { id: 'row-actions', title: '표 행 동작', note: '표의 한 행을 우클릭하면 그 행에 대한 동작이 떠요.' },
@@ -432,7 +437,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: "누르면 트리거 아래에 목록이 떠요. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 각 항목은 text-label-2-medium이고 포커스되면 bg-accent, 위험한 항목은 text-destructive예요. 위험한 항목은 구분선(bg-border, 1px) 아래로 모아요. Select와 달리 고른 항목에 Check 표시가 남지 않아요. 여기서는 값을 고르는 것이 아니라 동작을 실행하는 것이고, 실행되면 메뉴가 닫혀요. Radix DropdownMenu는 기본이 modal이라(RemoveScroll, FocusScope, hideOthers) 열린 목록은 구조도 무대에 담지 않아요",
+        note: '목록은 bg-popover, 테두리, radius-md, z-popover. 항목은 text-label-2-medium, 포커스 bg-accent, 위험한 항목 text-destructive, 구분선 bg-border',
       },
     ],
     properties: [
@@ -471,6 +476,11 @@ export const components: ComponentMeta[] = [
         do: ['항목이 셋 이하면 버튼을 나란히 둬요'],
         dont: ['항목이 둘뿐인데 그것을 감추려고 Dropdown Menu로 접지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 트리거 아래에 목록이 떠요. 위험한 항목은 구분선 아래로 모아요. Select와 달리 고른 항목에 Check 표시가 남지 않아요. 값을 고르는 것이 아니라 동작을 실행하는 것이고, 실행되면 메뉴가 닫혀요. Radix DropdownMenu는 기본이 modal이라 열린 목록은 구조도 무대에 담지 않아요.',
+      },
     ],
     usage: [
       { id: 'row-actions', title: '표 행의 더보기', note: '행마다 반복되는 동작을 아이콘 버튼 뒤에 모아요' },
@@ -500,7 +510,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '가로로 늘어선 트리거 각각이 하나의 메뉴를 열어요. 열리면 트리거 아래에 목록이 떠요. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 항목은 Dropdown Menu와 같은 규칙(text-label-2-medium, 포커스 bg-accent, 위험 항목 text-destructive)이에요. 값을 켜고 끄는 항목은 CheckboxItem으로 왼쪽에 체크 표시를 둬요.',
+        note: '목록은 bg-popover, 테두리, radius-md, z-popover. 항목은 Dropdown Menu와 같은 text-label-2-medium, 포커스 bg-accent, 위험한 항목 text-destructive',
       },
     ],
     properties: [
@@ -524,6 +534,11 @@ export const components: ComponentMeta[] = [
         do: ['최상위 메뉴를 서너 개 안으로 둬요'],
         dont: ['최상위 메뉴를 여러 줄로 늘어놓지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '가로로 늘어선 트리거 각각이 하나의 메뉴를 열고, 열리면 트리거 아래에 목록이 떠요. 값을 켜고 끄는 항목은 CheckboxItem으로 왼쪽에 체크 표시를 둬요.',
+      },
     ],
     usage: [
       { id: 'app-shell', title: '앱 셸 메뉴바', note: 'File, Edit, View 세 메뉴로 데스크톱 앱 스타일의 상단 메뉴바를 구성해요.' },
@@ -546,7 +561,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'container',
         label: 'Container',
-        note: '높이는 Button과 같은 control 토큰, 모서리는 radius-md. 눌리면 Radix가 data-state="on"을 붙이고 배경이 accent로 바뀌어요',
+        note: '높이는 Button과 같은 control 토큰, 모서리는 radius-md, 켜지면 bg-accent',
       },
       { part: 'icon', label: 'Icon', note: '16×16, 라벨과 8px 간격', optional: true },
       { part: 'label', label: 'Label', note: 'text-label-1-medium', optional: true },
@@ -633,6 +648,11 @@ export const components: ComponentMeta[] = [
         do: ['반드시 하나가 필요한 묶음은 onValueChange에서 빈 값을 막아요'],
         dont: ['빈 값을 허용해도 되는지 확인하지 않고 group-single을 쓰지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 Radix가 data-state="on"을 붙이고 배경이 accent로 바뀌어요.',
+      },
     ],
     usage: [
       { id: 'view-switcher', title: '목록, 격자 보기 전환', note: 'group-single로 하나만 켜지게 해요. 아이콘만으로도 뜻이 통해 라벨을 생략할 때가 많아요' },
@@ -667,7 +687,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'item',
         label: 'Item',
-        note: 'Toggle과 같은 모양, 높이는 control 토큰, 모서리는 radius-md. variant, size는 묶음에서 물려받고 항목이 직접 주면 그 값이 이겨요. 켜진 항목은 Radix가 data-state="on"을 붙여요',
+        note: 'Toggle과 같은 모양. 높이는 control 토큰, 모서리는 radius-md',
       },
     ],
     properties: [
@@ -706,8 +726,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'shared-size',
-        title: '묶음 안에서 크기를 통일해요',
-        body: '항목마다 크기가 다르면 한 덩어리로 보이지 않아요. ToggleGroup에 준 variant, size를 항목이 그대로 물려받게 두고, 항목마다 따로 주지 않아요.',
+        title: 'Shared size',
+        body: '묶음 안에서 크기를 통일해요. 항목마다 크기가 다르면 한 덩어리로 보이지 않아요. ToggleGroup에 준 variant, size를 항목이 그대로 물려받게 두고, 항목마다 따로 주지 않아요.',
         do: ['variant, size는 ToggleGroup 하나에만 줘요'],
         dont: ['같은 묶음 안의 항목마다 다른 variant, size를 직접 주지 않아요'],
       },
@@ -720,17 +740,22 @@ export const components: ComponentMeta[] = [
       },
       {
         id: 'decide-empty-single',
-        title: 'single이 빌 수 있는지 정해 둬요',
-        body: 'Radix는 켜진 항목을 다시 눌러 끄는 것을 막지 않아요. 목록 보기처럼 반드시 하나가 켜져 있어야 하는 자리에서는 값이 비지 않게 쓰는 쪽에서 붙잡아요.',
+        title: 'Empty single selection',
+        body: 'single이 빌 수 있는지 정해 둬요. Radix는 켜진 항목을 다시 눌러 끄는 것을 막지 않아요. 목록 보기처럼 반드시 하나가 켜져 있어야 하는 자리에서는 값이 비지 않게 쓰는 쪽에서 붙잡아요.',
         do: ['반드시 하나가 필요한 묶음은 onValueChange에서 빈 값을 막아요'],
         dont: ['빈 값을 허용해도 되는지 확인하지 않고 type="single"을 쓰지 않아요'],
       },
       {
         id: 'name-icon-only',
-        title: '아이콘만 있는 항목에 이름을 줘요',
-        body: '아이콘만 두면 스크린 리더가 아무것도 읽지 못해요. aria-label이나 화면에서 감춘 글자로 이름을 함께 둬요.',
+        title: 'Icon-only items',
+        body: '아이콘만 있는 항목에 이름을 줘요. 아이콘만 두면 스크린 리더가 아무것도 읽지 못해요. aria-label이나 화면에서 감춘 글자로 이름을 함께 둬요.',
         do: ['아이콘만 있는 Toggle Group Item에 aria-label을 붙여요'],
         dont: ['이름 없이 아이콘만 남기지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: 'variant와 size는 묶음에서 물려받고, 항목이 직접 주면 그 값이 이겨요. 켜진 항목에는 Radix가 data-state="on"을 붙여요.',
       },
     ],
     usage: [
@@ -775,7 +800,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'grid',
         label: 'Grid',
-        note: '요일 머리글(일~토) + 6주×7일 날짜 격자. role=grid, WAI-ARIA grid 패턴의 roving tabIndex로 화살표, Home, End, PageUp, PageDown이 초점을 옮겨요. 오늘은 테두리, 고른 날은 채운 배경, range 가운데 구간은 옅은 배경, 고를 수 없는 날은 취소선으로 나뉘어요',
+        note: '요일 머리글과 6주×7일 날짜 격자. 오늘은 테두리, 고른 날은 bg-primary, range 가운데는 bg-accent, 고를 수 없는 날은 취소선',
       },
     ],
     properties: [
@@ -831,6 +856,11 @@ export const components: ComponentMeta[] = [
         do: ['시작과 끝 사이 구간을 옅은 배경으로 이어 그려요'],
         dont: ['시작, 끝 두 날만 채우고 사이는 빈 채로 두지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '날짜 격자는 role=grid이고, WAI-ARIA grid 패턴의 roving tabIndex로 화살표, Home, End, PageUp, PageDown이 초점을 옮겨요.',
+      },
     ],
     usage: [
       { id: 'availability-widget', title: '예약 가능일 위젯', note: '팝오버로 접지 않고 항상 펼쳐 둬 바로 고르게 해요' },
@@ -858,7 +888,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'box',
         label: 'Box',
-        note: '4×4(16px), 꺼짐은 border-input, 켜짐은 bg-primary, 모서리는 radius-sm. 켜지거나 중간 상태면 안쪽에 Check 또는 Minus가 그려져요',
+        note: 'size-4, 꺼짐 border-input, 켜짐 bg-primary, 모서리 radius-sm. 안쪽 아이콘은 Check 또는 Minus',
       },
       { part: 'label', label: 'Label', note: 'text-body-2-regular. 상자와 함께 눌리는 자리', optional: true },
       {
@@ -939,6 +969,11 @@ export const components: ComponentMeta[] = [
         title: 'Shared rules',
         body: "Input, Select, Checkbox 셋이 함께 지키는 규칙이에요. 포커스 링은 셋이 같은 모양이에요. 오류는 aria-invalid로 나타내고 색과 문구를 함께 써요. 상태 표현의 자세한 규칙은 Foundations의 State 문서를 따라요.",
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '켜지면 Check가, 중간 상태면 Minus가 상자 안에 그려져요.',
+      },
     ],
     usage: [
       { id: 'row-select', title: '표의 행 선택', note: '라벨 없이 상자만 두고, 스크린리더용 이름은 따로 붙여요' },
@@ -975,12 +1010,12 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '테두리, 높이, 포커스 링은 Select의 트리거와 같은 토큰을 써요. 오른쪽 끝에 16×16 ChevronDown이 열림 여부와 무관하게 항상 보여요. 누르면 트리거 아래에 검색 칸과 걸러진 목록이 떠요. 검색 칸에서 위아래 화살표로 항목을 옮기고 Enter로 고르며 Escape로 닫아요. 목록은 role=listbox, 항목은 role=option이고 지금 짚은 항목은 검색 칸의 aria-activedescendant가 알려요',
+        note: '테두리, 높이, 포커스 링은 Select 트리거와 같은 토큰. 오른쪽 끝에 size-4 ChevronDown',
       },
       {
         part: 'value',
         label: 'Value',
-        note: 'layout이 single이면 고른 항목의 문구가 그대로 보여요. multiple이면 고른 항목마다 Badge가 쌓이고 각 배지 오른쪽에 지우는 버튼이 있어요. 아직 고르지 않았으면 이 자리에 자리표시자가 대신 보여요',
+        note: 'single은 고른 항목의 문구, multiple은 항목마다 지우기 버튼이 붙은 Badge. 비었으면 자리표시자',
       },
     ],
     properties: [
@@ -1045,6 +1080,11 @@ export const components: ComponentMeta[] = [
         do: ['multiple에서 각 배지에 지우는 버튼을 둬요'],
         dont: ['고른 항목을 지울 방법 없이 쌓아 두지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 트리거 아래에 검색 칸과 걸러진 목록이 떠요. 검색 칸에서 위아래 화살표로 항목을 옮기고 Enter로 고르며 Escape로 닫아요. 목록은 role=listbox, 항목은 role=option이고, 지금 짚은 항목은 검색 칸의 aria-activedescendant가 알려요. ChevronDown은 열림 여부와 무관하게 늘 보여요. multiple에서는 고른 항목마다 Badge가 쌓이고, 배지의 지우기 버튼으로 하나씩 뺄 수 있어요.',
+      },
     ],
     usage: [
       { id: 'assignee', title: '담당자 지정', note: '팀원이 많아 스크롤보다 검색이 빠른 자리에 써요' },
@@ -1086,12 +1126,12 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '테두리, 높이, 포커스 링은 Select의 트리거와 같은 토큰을 써요. 오른쪽 끝에 16×16 CalendarDays가 항상 보여요. 누르면 트리거 아래에 달력이 떠요',
+        note: '테두리, 높이, 포커스 링은 Select 트리거와 같은 토큰. 오른쪽 끝에 size-4 CalendarDays',
       },
       {
         part: 'value',
         label: 'Value',
-        note: "layout이 single이면 고른 날짜가 'YYYY-MM-DD'로 보여요. range면 시작과 끝을 '–'로 잇고, 시작만 골랐으면 '종료일을 고르세요'가 이어 붙어요. 아직 고르지 않았으면 이 자리에 자리표시자가 대신 보여요",
+        note: 'single은 \'YYYY-MM-DD\', range는 시작과 끝을 \'–\'로 이은 값. 비었으면 자리표시자',
       },
     ],
     properties: [
@@ -1155,6 +1195,11 @@ export const components: ComponentMeta[] = [
         do: ['시작만 골랐으면 종료일을 고르라고 트리거에 알려요'],
         dont: ['시작만 고른 채로 아무 안내 없이 값 자리를 비워 두지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 트리거 아래에 달력이 떠요. range에서 시작만 골랐으면 값 뒤에 \'종료일을 고르세요\'가 이어 붙어요.',
+      },
     ],
     usage: [
       { id: 'period-filter', title: '기간 필터', note: 'range로 시작일과 종료일을 함께 골라요' },
@@ -1201,7 +1246,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'help',
         label: 'Help',
-        note: 'FieldHelp. text-muted-foreground / text-caption-1-regular. 자기 id를 Field에 등록해 aria-describedby에 실려요',
+        note: 'FieldHelp. text-muted-foreground, text-caption-1-regular',
         optional: true,
       },
       {
@@ -1281,6 +1326,11 @@ export const components: ComponentMeta[] = [
           'FieldControl은 Slot으로 자식에게 id를 내려줘요. 그 자식이 실제로 DOM 노드를 그려야 id가 어딘가에 붙어요. Select처럼 context만 제공하고 자기 노드를 그리지 않는 컴포넌트를 통째로 감싸면 id가 갈 곳이 없어 사라져요. Select 안에서 실제로 렌더링되는 SelectTrigger처럼, 그 컴포넌트가 실제로 그리는 요소를 감싸야 해요.',
         do: ['Select 안에서 실제로 렌더링되는 SelectTrigger를 FieldControl로 감싸요'],
         dont: ['Select처럼 context만 제공하는 컴포넌트를 통째로 FieldControl로 감싸지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: 'FieldHelp는 자기 id를 Field에 등록해 입력의 aria-describedby에 실려요.',
       },
     ],
     usage: [
@@ -1535,13 +1585,13 @@ export const components: ComponentMeta[] = [
       {
         part: 'container',
         label: 'Container',
-        note: 'Input과 같은 테두리, 배경, radius를 가져요. 포커스 고리는 안의 InputGroupInput이 포커스를 받을 때 컨테이너에 떠요(focus-within)',
+        note: 'Input과 같은 테두리, 배경, radius. 포커스 고리는 focus-within으로 컨테이너에 떠요',
       },
       { part: 'input', label: 'Input', note: '테두리 없이 배경이 투명해요. 남는 폭을 모두 차지해요' },
       {
         part: 'addon',
         label: 'Addon',
-        note: '아이콘, InputGroupText, InputGroupButton 중 하나. align으로 입력의 앞(inline-start), 뒤(inline-end)에 놓아요',
+        note: '아이콘, InputGroupText, InputGroupButton 중 하나. align으로 inline-start나 inline-end에 놓여요',
         optional: true,
       },
     ],
@@ -1561,24 +1611,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'addon-after-input-in-dom',
-        title: 'InputGroupAddon은 항상 Input 뒤에 둬요',
-        body: 'align은 보이는 자리만 정할 뿐 DOM 순서와 달라요. 뒤에 두어야 Tab 이동이 입력 칸 다음 addon 순서로 자연스러워요.',
+        title: 'Addon order',
+        body: 'InputGroupAddon은 항상 Input 뒤에 둬요. align은 보이는 자리만 정할 뿐 DOM 순서와 달라요. 뒤에 두어야 Tab 이동이 입력 칸 다음 addon 순서로 자연스러워요.',
         do: ['InputGroupAddon을 InputGroupInput 다음에 적고, 보이는 위치는 align으로 정해요'],
         dont: ['보이는 자리를 맞추겠다고 InputGroupAddon을 Input보다 앞서 적지 않아요'],
       },
       {
         id: 'one-action-per-addon',
-        title: 'addon 하나에는 핵심 동작 하나만 둬요',
-        body: '아이콘이 여러 개면 무엇을 눌러야 하는지 헷갈려요.',
+        title: 'One action per addon',
+        body: 'addon 하나에는 핵심 동작 하나만 둬요. 아이콘이 여러 개면 무엇을 눌러야 하는지 헷갈려요.',
         do: ['검색, 지우기, 복사처럼 뜻이 분명한 동작 하나만 InputGroupButton으로 둬요'],
         dont: ['한 addon 안에 관련 없는 동작을 여러 개 욱여넣지 않아요'],
       },
       {
         id: 'icon-only-addon-needs-label',
-        title: '아이콘만 있는 InputGroupButton에 이름을 줘요',
-        body: '아이콘만 두면 스크린 리더가 아무것도 읽지 못해요.',
+        title: 'Icon-only addon buttons',
+        body: '아이콘만 있는 InputGroupButton에 이름을 줘요. 아이콘만 두면 스크린 리더가 아무것도 읽지 못해요.',
         do: ['아이콘만 있는 InputGroupButton에 aria-label을 붙여요'],
         dont: ['이름 없이 아이콘만 남기지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '포커스 고리는 안의 InputGroupInput이 포커스를 받을 때 컨테이너 전체에 떠요.',
       },
     ],
     usage: [
@@ -1786,7 +1841,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '테두리, 높이, 포커스 링은 Input과 같은 토큰을 써요. 나란히 놓여도 어긋나지 않아요. 오른쪽 끝에 16×16 ChevronDown이 열림 여부와 무관하게 항상 보여요. 열리면 트리거 아래에 목록이 떠요. bg-popover, 모서리는 radius-md, 쌓임 순서는 z-popover. 목록의 각 줄은 text-body-2-regular이고 포커스되면 bg-accent, 고른 항목에는 오른쪽에 16×16 Check 아이콘이 함께 보여요',
+        note: '테두리, 높이, 포커스 링은 Input과 같은 토큰. 오른쪽 끝에 size-4 ChevronDown. 목록은 bg-popover, radius-md, z-popover, 줄은 text-body-2-regular',
       },
       {
         part: 'value',
@@ -1859,6 +1914,11 @@ export const components: ComponentMeta[] = [
         id: 'shared-rules',
         title: 'Shared rules',
         body: "Input, Select, Checkbox 셋이 함께 지키는 규칙이에요. 높이는 같은 size에서 서로 같아요. sm은 표와 필터 바, default는 폼, lg는 단독 입력이에요. 포커스 링은 셋이 같은 모양이에요. 오류는 aria-invalid로 나타내고 색과 문구를 함께 써요. 상태 표현의 자세한 규칙은 Foundations의 State 문서를 따라요.",
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '열리면 트리거 아래에 목록이 떠요. 포커스된 줄은 bg-accent이고, 고른 항목에는 오른쪽에 Check 아이콘이 함께 보여요. Input과 같은 토큰이라 나란히 놓여도 어긋나지 않아요.',
       },
     ],
     usage: [
@@ -1935,29 +1995,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'show-value-as-number',
-        title: '값을 숫자로 함께 보여요',
-        body: '손잡이 위치만으로는 지금 값이 얼마인지 읽히지 않아요.',
+        title: 'Numeric value',
+        body: '값을 숫자로 함께 보여요. 손잡이 위치만으로는 지금 값이 얼마인지 읽히지 않아요.',
         do: ['손잡이 곁에 지금 값을 숫자로 함께 보여요'],
         dont: ['손잡이 위치만 보이고 값을 숫자로 남기지 않아요'],
       },
       {
         id: 'exact-value-needs-input',
-        title: '정확한 값이 필요하면 입력 칸을 곁에 둬요',
-        body: '슬라이더는 어림잡는 도구예요. 37을 정확히 맞춰야 하는 자리에는 맞지 않아요.',
+        title: 'Exact values',
+        body: '정확한 값이 필요하면 입력 칸을 곁에 둬요. 슬라이더는 어림잡는 도구예요. 37을 정확히 맞춰야 하는 자리에는 맞지 않아요.',
         do: ['정확한 값이 중요하면 슬라이더 곁에 숫자 입력 칸을 둬요'],
         dont: ['정확한 값이 필요한 자리에 슬라이더 하나만 두지 않아요'],
       },
       {
         id: 'step-matches-unit',
-        title: '눈금 간격을 값의 단위에 맞춰요',
-        body: '0.01씩 움직이는 슬라이더는 손으로 맞출 수 없어요.',
+        title: 'Step and unit',
+        body: '눈금 간격을 값의 단위에 맞춰요. 0.01씩 움직이는 슬라이더는 손으로 맞출 수 없어요.',
         do: ['값이 실제로 뜻을 갖는 단위로 step을 정해요'],
         dont: ['너무 잘게 나눈 step으로 손으로 맞추기 어렵게 두지 않아요'],
       },
       {
         id: 'five-or-fewer-use-radio',
-        title: '선택지가 다섯 개 이하면 슬라이더를 쓰지 않아요',
-        body: 'Radio가 더 빠르고 정확해요.',
+        title: 'Few options',
+        body: '선택지가 다섯 개 이하면 슬라이더를 쓰지 않아요. Radio가 더 빠르고 정확해요.',
         do: ['선택지가 다섯 개를 넘고 연속된 값일 때 슬라이더를 써요'],
         dont: ['다섯 개 이하의 정해진 선택지를 슬라이더로 고르게 하지 않아요'],
       },
@@ -2251,22 +2311,22 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'must-keep-md-h-svh',
-        title: 'md:h-svh와 min-h-0을 유지해요',
-        body: '루트에 min-h-svh를 쓰면 콘텐츠가 넘칠 때 셸 자체가 늘어나 버려 main이 "넘칠 일 없는 상자"가 되고 main의 overflow-y-auto가 죽어요(사이드바 내비를 눌러도 main.scrollTop이 0에 고정되는 형태로 드러남). md:h-svh로 md 이상에서만 뷰포트 높이로 못 박고 main에 min-h-0을 둬야 실제 경계를 가진 스크롤 컨테이너가 돼요.',
+        title: 'Viewport height',
+        body: 'md:h-svh와 min-h-0을 유지해요. 루트에 min-h-svh를 쓰면 콘텐츠가 넘칠 때 셸 자체가 늘어나 버려 main이 "넘칠 일 없는 상자"가 되고 main의 overflow-y-auto가 죽어요(사이드바 내비를 눌러도 main.scrollTop이 0에 고정되는 형태로 드러남). md:h-svh로 md 이상에서만 뷰포트 높이로 못 박고 main에 min-h-0을 둬야 실제 경계를 가진 스크롤 컨테이너가 돼요.',
         do: ['루트에 md:h-svh, main에 min-h-0을 그대로 유지해요'],
         dont: ['min-h-svh로 되돌리지 않아요. 콘솔 에러 없이 내비게이션만 조용히 고장나요'],
       },
       {
         id: 'mobile-vertical-list-not-pills',
-        title: '모바일에서 가로 스크롤 pill 목록으로 되돌리지 않아요',
-        body: '항목이 5~6개일 땐 가로 스크롤 pill도 괜찮아 보이지만, 실제로 10개가 넘는 nav에서는 한 화면에 2~3개만 보이고 나머지는 옆으로 밀어야 찾을 수 있어 데스크톱 사이드바보다 오히려 불편해져요. 항목 수가 늘어도 무너지지 않는 표준 패턴은 햄버거 버튼으로 여는 세로 목록 Sheet예요.',
+        title: 'Mobile menu',
+        body: '모바일에서 가로 스크롤 pill 목록으로 되돌리지 않아요. 항목이 5~6개일 땐 가로 스크롤 pill도 괜찮아 보이지만, 실제로 10개가 넘는 nav에서는 한 화면에 2~3개만 보이고 나머지는 옆으로 밀어야 찾을 수 있어 데스크톱 사이드바보다 오히려 불편해져요. 항목 수가 늘어도 무너지지 않는 표준 패턴은 햄버거 버튼으로 여는 세로 목록 Sheet예요.',
         do: ['모바일은 햄버거 버튼으로 Sheet를 열어 사이드바와 같은 세로 목록을 보여요'],
         dont: ['nav 항목을 상단에 가로 스크롤 pill로 나열하지 않아요'],
       },
       {
         id: 'layers-without-lines',
-        title: '틀의 층은 면으로 갈라요',
-        body: '두 배치 모두 바탕은 canvas, 사이드바와 위 바는 구획이라 card 면으로 얹어요. 라이트와 다크 모두 위 층일수록 밝아 면의 밝기만으로 갈리므로, 사이드바 오른쪽 선과 위 바 아래 선을 두지 않아요. 본문의 길잡이(목차)는 aside에 두어 같은 바탕 위에 놓아요.',
+        title: 'Layers without lines',
+        body: '틀의 층은 면으로 갈라요. 두 배치 모두 바탕은 canvas, 사이드바와 위 바는 구획이라 card 면으로 얹어요. 라이트와 다크 모두 위 층일수록 밝아 면의 밝기만으로 갈리므로, 사이드바 오른쪽 선과 위 바 아래 선을 두지 않아요. 본문의 길잡이(목차)는 aside에 두어 같은 바탕 위에 놓아요.',
         do: ['틀을 가르는 일은 App Shell의 면에 맡기고, 본문 안 구획은 Card surface로 얹어요'],
         dont: ['사이드바나 위 바에 border를 다시 그어 층을 가르지 않아요'],
       },
@@ -2765,7 +2825,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'active-indicator',
         label: 'Active Indicator',
-        note: '활성 탭의 위치를 가리켜요. line은 탭 아래의 2px 밑줄(bg-primary)로, enclosed는 활성 탭 자체의 배경(bg-background)과 그림자로 나타나요',
+        note: 'line은 탭 아래 2px 밑줄(bg-primary), enclosed는 활성 탭의 bg-background와 그림자',
       },
       { part: 'panel', label: 'Panel', note: "role='tabpanel'. 선택된 탭의 내용을 담아요" },
     ],
@@ -2891,8 +2951,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'decide-single-or-multiple',
-        title: '한 번에 하나만 열지 여럿 열지 미리 정해요',
-        body: '항목끼리 비교해야 하면 여럿, 한 줄기로 읽어야 하면 하나예요. type(single, multiple)은 쉬고 있는 모습에서 완전히 같아 이 문서의 축으로 두지 않아요.',
+        title: 'Single or multiple',
+        body: '한 번에 하나만 열지 여럿 열지 미리 정해요. 항목끼리 비교해야 하면 여럿, 한 줄기로 읽어야 하면 하나예요. type(single, multiple)은 쉬고 있는 모습에서 완전히 같아 이 문서의 축으로 두지 않아요.',
         do: [
           '항목끼리 비교해야 하면 여러 개를 동시에 열 수 있게 정해요',
           '순서대로 하나씩 읽어야 하면 한 번에 하나만 열리게 정해요',
@@ -2901,15 +2961,15 @@ export const components: ComponentMeta[] = [
       },
       {
         id: 'dont-hide-important-content',
-        title: '중요한 내용을 접어 두지 않아요',
-        body: '접힌 것은 없는 것과 같아요. 반드시 봐야 하는 내용은 펼쳐 둬요.',
+        title: 'Important content',
+        body: '중요한 내용을 접어 두지 않아요. 접힌 것은 없는 것과 같아요. 반드시 봐야 하는 내용은 펼쳐 둬요.',
         do: ['반드시 봐야 하는 내용은 Accordion 밖에 두거나 펼친 채로 둬요'],
         dont: ['중요한 안내를 접힌 Item 안에 숨겨 두지 않아요'],
       },
       {
         id: 'dont-hide-page-length',
-        title: '접었다 펴는 것으로 화면 길이를 숨기지 않아요',
-        body: '내용이 너무 많으면 접을 것이 아니라 나눌 곳이에요.',
+        title: 'Page length',
+        body: '접었다 펴는 것으로 화면 길이를 숨기지 않아요. 내용이 너무 많으면 접을 것이 아니라 나눌 곳이에요.',
         do: ['한 항목의 내용은 한눈에 읽을 수 있는 길이로 둬요'],
         dont: ['너무 긴 내용을 접어서 화면 길이만 줄여 보이지 않아요'],
       },
@@ -2970,7 +3030,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'content',
         label: 'Content',
-        note: '이미지가 성공적으로 불러와지면 그 사진(object-cover)이 안을 채워요. 이미지가 없거나 아직 불러오는 동안에는 대체 글자가 대신해요. 이름이 있으면 이니셜(첫 글자), 이름조차 없으면 일반 사람 아이콘. bg-muted, text-muted-foreground, text-caption-1-regular',
+        note: '사진은 object-cover. 대체 글자는 bg-muted, text-muted-foreground, text-caption-1-regular',
       },
     ],
     properties: [
@@ -3018,6 +3078,11 @@ export const components: ComponentMeta[] = [
         body: '여럿을 겹쳐 놓을 때 개수를 함께 보여요. 겹친 뒤로 몇 명이 더 있는지 알 수 없으면 목록의 전체 크기를 가늠할 수 없어요.',
         do: ['겹친 목록 끝에 남은 인원 수(+N)를 보여요'],
         dont: ['겹친 뒤에 몇 명이 더 있는지 알려 주지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '이미지가 불러와지면 사진이 안을 채우고, 이미지가 없거나 불러오는 동안에는 대체 글자가 대신해요. 이름이 있으면 이니셜(첫 글자), 이름조차 없으면 일반 사람 아이콘이에요.',
       },
     ],
     usage: [
@@ -3180,36 +3245,36 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'no-card-in-card',
-        title: '카드를 카드 안에 넣지 않아요',
-        body: '테두리가 겹치면 위계가 아니라 잡음이 돼요. 안쪽 구획은 Separator로 나눠요.',
+        title: 'Nested cards',
+        body: '카드를 카드 안에 넣지 않아요. 테두리가 겹치면 위계가 아니라 잡음이 돼요. 안쪽 구획은 Separator로 나눠요.',
         do: ['안쪽 구획은 Separator로 나눠요'],
         dont: ['카드 안에 또 다른 카드를 넣지 않아요'],
       },
       {
         id: 'no-whole-card-link',
-        title: '카드 전체를 링크로 만들지 않아요',
-        body: '카드 안에 누를 수 있는 것이 둘 이상이면 어디를 눌러야 하는지 흐려져요. 제목만 링크로 둬요.',
+        title: 'Whole-card links',
+        body: '카드 전체를 링크로 만들지 않아요. 카드 안에 누를 수 있는 것이 둘 이상이면 어디를 눌러야 하는지 흐려져요. 제목만 링크로 둬요.',
         do: ['제목만 링크로 둬요'],
         dont: ['카드 전체를 하나의 링크로 감싸지 않아요'],
       },
       {
         id: 'no-padding-with-table',
-        title: '표를 담을 때는 여백을 없애요',
-        body: 'padding을 none으로 두고 표의 여백을 써요.',
+        title: 'Tables in cards',
+        body: '표를 담을 때는 여백을 없애요. padding을 none으로 두고 표의 여백을 써요.',
         do: ["표를 담을 때는 padding을 'none'으로 둬요"],
         dont: ['표와 카드 양쪽에 여백을 겹쳐 두지 않아요'],
       },
       {
         id: 'surface-on-canvas',
-        title: '바탕 위 구획은 surface로 둬요',
-        body: 'App Shell 본문의 바탕은 canvas예요. 그 위에 놓이는 조회 패널, 처리 띠, Metric Card는 테두리 없이 흰 면으로 띄워 갈라요. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 써요.',
+        title: 'Surface on canvas',
+        body: '바탕 위 구획은 surface로 둬요. App Shell 본문의 바탕은 canvas예요. 그 위에 놓이는 조회 패널, 처리 띠, Metric Card는 테두리 없이 흰 면으로 띄워 갈라요. 흰 면 위(확인 창, Sheet, 다른 Card 안)에서는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 써요.',
         do: ['canvas 바탕 위 구획은 variant를 surface로 둬요', '흰 면 위에 놓이는 카드는 outlined로 둬요'],
         dont: ['canvas 바탕 위 구획에 테두리를 다시 두르지 않아요', '흰 면 위에 surface를 두지 않아요'],
       },
       {
         id: 'table-in-surface',
-        title: '표 묶음은 Card surface로 감싸요',
-        body: "표를 바탕 위에 바로 두지 않아요. 표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸 흰 구획 하나로 읽히게 해요. 표 그릇은 가로 스크롤 흐림을 쓰므로 면은 그릇이 아니라 바깥 Card에 칠해요.",
+        title: 'Table groups',
+        body: "표 묶음은 Card surface로 감싸요. 표를 바탕 위에 바로 두지 않아요. 표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸 흰 구획 하나로 읽히게 해요. 표 그릇은 가로 스크롤 흐림을 쓰므로 면은 그릇이 아니라 바깥 Card에 칠해요.",
         do: ["표와 페이지 줄을 variant 'surface', padding 'none'인 Card 하나로 감싸요"],
         dont: ['표를 canvas 바탕 위에 바로 두지 않아요', '표 그릇에 직접 면 색을 칠하지 않아요'],
       },
@@ -3286,22 +3351,22 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'copy-only',
-        title: '복사해 갈 글만 담아요',
-        body: 'Code Block 안의 글은 버튼 한 번에 통째로 복사돼요. 설명이나 주석을 함께 넣으면 붙여 넣은 쪽에서 지워야 해요. 무엇을 하는 코드인지는 상자 앞 문장이나 title로 알려요.',
+        title: 'Copyable text only',
+        body: '복사해 갈 글만 담아요. Code Block 안의 글은 버튼 한 번에 통째로 복사돼요. 설명이나 주석을 함께 넣으면 붙여 넣은 쪽에서 지워야 해요. 무엇을 하는 코드인지는 상자 앞 문장이나 title로 알려요.',
         do: ['설명은 상자 앞 문장에 써요', '파일 이름은 title로 알려요'],
         dont: ['명령 앞에 설명 문장을 함께 넣지 않아요'],
       },
       {
         id: 'one-command',
-        title: '명령은 상자 하나에 하나씩 둬요',
-        body: '명령 여러 개를 한 상자에 넣으면 한 번에 복사되어 앞 명령이 끝나기 전에 다음 명령이 실행돼요. 차례가 있는 명령은 상자를 나누고 Steps로 차례를 매겨요.',
+        title: 'One command per block',
+        body: '명령은 상자 하나에 하나씩 둬요. 명령 여러 개를 한 상자에 넣으면 한 번에 복사되어 앞 명령이 끝나기 전에 다음 명령이 실행돼요. 차례가 있는 명령은 상자를 나누고 Steps로 차례를 매겨요.',
         do: ['차례가 있는 명령은 상자를 나눠요'],
         dont: ['명령 여러 개를 한 상자에 이어 붙이지 않아요'],
       },
       {
         id: 'keep-lines',
-        title: '코드는 줄을 바꾸지 않아요',
-        body: '코드가 화면에서 꺾이면 줄이 어디서 끝나는지 알 수 없어요. 코드와 명령은 기본인 scroll로 두고, wrap은 한 덩어리 값을 다 보여야 할 때만 써요.',
+        title: 'Line breaks',
+        body: '코드는 줄을 바꾸지 않아요. 코드가 화면에서 꺾이면 줄이 어디서 끝나는지 알 수 없어요. 코드와 명령은 기본인 scroll로 두고, wrap은 한 덩어리 값을 다 보여야 할 때만 써요.',
         do: ['코드와 명령은 scroll로 둬요'],
         dont: ['여러 줄 코드에 wrap을 켜지 않아요'],
       },
@@ -3377,29 +3442,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'distinguish-from-accordion',
-        title: 'Accordion과 구별해요',
-        body: '접히는 자리가 하나면 Collapsible, 여럿을 늘어놓고 그중에서 고르면 Accordion이에요.',
+        title: 'Collapsible vs Accordion',
+        body: 'Accordion과 구별해요. 접히는 자리가 하나면 Collapsible, 여럿을 늘어놓고 그중에서 고르면 Accordion이에요.',
         do: ['접히는 자리가 하나뿐이면 Collapsible을 써요', '여럿을 늘어놓고 그중 하나를 고르게 하면 Accordion을 써요'],
         dont: ['접히는 자리 하나에 Accordion을 써서 있지도 않은 제목을 만들지 않아요'],
       },
       {
         id: 'announce-hidden-content',
-        title: '접힌 채로 무엇이 있는지 알려요',
-        body: "'더 보기'만으로는 무엇이 더 있는지 알 수 없어요. '조건 3개 더'처럼 안에 든 것을 말해요.",
+        title: 'Hidden content hint',
+        body: "접힌 채로 무엇이 있는지 알려요. '더 보기'만으로는 무엇이 더 있는지 알 수 없어요. '조건 3개 더'처럼 안에 든 것을 말해요.",
         do: ["Trigger 라벨에 안에 든 것을 구체적으로 적어요 (예: '조건 3개 더')"],
         dont: ["'더 보기'처럼 안에 무엇이 있는지 알 수 없는 라벨만 쓰지 않아요"],
       },
       {
         id: 'dont-hide-important-content',
-        title: '중요한 내용을 접어 두지 않아요',
-        body: '접힌 것은 없는 것과 같아요. 반드시 봐야 하는 내용은 펼쳐 둬요.',
+        title: 'Important content',
+        body: '중요한 내용을 접어 두지 않아요. 접힌 것은 없는 것과 같아요. 반드시 봐야 하는 내용은 펼쳐 둬요.',
         do: ['반드시 봐야 하는 내용은 Collapsible 밖에 두거나 펼친 채로 둬요'],
         dont: ['중요한 안내를 접힌 Content 안에 숨겨 두지 않아요'],
       },
       {
         id: 'dont-make-whole-row-trigger',
-        title: '표 행 전체를 트리거로 만들지 않아요',
-        body: '행 안에 링크나 버튼이 함께 있으면 어디를 눌러야 펴지는지 알 수 없어요. 펴는 자리를 따로 둬요.',
+        title: 'Row triggers',
+        body: '표 행 전체를 트리거로 만들지 않아요. 행 안에 링크나 버튼이 함께 있으면 어디를 눌러야 펴지는지 알 수 없어요. 펴는 자리를 따로 둬요.',
         do: ['표 행에서는 펴는 자리를 따로 둬요'],
         dont: ['행 안에 다른 링크나 버튼이 있는데 행 전체를 트리거로 만들지 않아요'],
       },
@@ -3438,18 +3503,18 @@ export const components: ComponentMeta[] = [
       {
         part: 'select-all-cell',
         label: 'Select-all cell',
-        note: '머리 행 첫 칸의 Checkbox. 이름은 "이 페이지 전부 선택"이에요. 실제로 지금 페이지의 행만 선택하거나 해제하고 다른 페이지에서 고른 것은 건드리지 않아요. 지금 페이지에 행이 없으면 disabled돼요',
+        note: '머리 행 첫 칸의 Checkbox. 이름은 "이 페이지 전부 선택"',
         optional: true,
       },
       {
         part: 'sortable-header',
         label: 'Sortable header',
-        note: 'sortValue를 준 열의 머리. 이름 전체가 button이 되어 누르면 정렬 없음, 오름차순, 내림차순, 정렬 없음 순으로 돌아요. 정렬 기준을 바꾸면 페이지도 1로 돌아가요. button은 흐름 안에 있어 머리 글자가 열 폭을 잡고, 숫자 열의 머리는 오른쪽에 붙어요',
+        note: 'sortValue를 준 열의 머리 전체가 button. 숫자 열의 머리는 오른쪽 정렬',
       },
       {
         part: 'sort-indicator',
         label: 'Sort indicator',
-        note: 'sortable-header 끝의 방향 아이콘(ChevronUp, 12px, aria-hidden). 내림차순이면 180도 돌고, 정렬되지 않은 열에서도 자리는 남아 opacity만 0이 돼요. 누를 때마다 머리 너비가 바뀌어 표가 튀는 것을 막아요',
+        note: '머리 끝의 ChevronUp(12px, aria-hidden). 내림차순이면 180도 회전',
       },
       {
         part: 'row',
@@ -3459,13 +3524,13 @@ export const components: ComponentMeta[] = [
       {
         part: 'select-cell',
         label: 'Select cell',
-        note: '행마다의 첫 칸. 이름은 첫 열의 글자와 숨긴 "행 선택" 문구를 이어 지어요. 첫 열이 아바타나 아이콘처럼 글자를 담지 않는 표에서도 이름 없는 컨트롤이 되지 않아요',
+        note: '행마다의 첫 칸 Checkbox. 이름은 첫 열의 글자와 숨긴 "행 선택" 문구',
         optional: true,
       },
       {
         part: 'footer',
         label: 'Footer',
-        note: 'Pagination을 담는 자리. 전체 건수와 페이지당 건수(천 단위 쉼표, unit으로 단위를 바꿔요)와 처음, 이전, 쪽 번호, 다음, 마지막 버튼을 보여요. 불러오는 중에는 내용을 비우고 버튼 하나 높이(h-control-sm)만큼 자리만 예약해 두고, 불러오지 못했을 때는 두지 않아요',
+        note: 'Pagination을 담는 자리. 건수는 천 단위 쉼표, 불러오는 중에는 h-control-sm만큼 자리만 둬요',
       },
     ],
     properties: [
@@ -3512,52 +3577,57 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'wrap-in-surface-card',
-        title: 'Card surface로 감싸요',
-        body: "목록 화면에서는 Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요. 그 안에서 표는 구획 끝까지 닿고 위 여백이 없어요. toolbar와 페이지 줄만 표 칸과 같은 좌우 여백을 갖고, 페이지 줄 아래에 여백이 남아요.",
+        title: 'Surface card',
+        body: "Card surface로 감싸요. 목록 화면에서는 Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요. 그 안에서 표는 구획 끝까지 닿고 위 여백이 없어요. toolbar와 페이지 줄만 표 칸과 같은 좌우 여백을 갖고, 페이지 줄 아래에 여백이 남아요.",
         do: ["Data Table을 variant 'surface', padding 'none'인 Card 하나로 감싸요"],
         dont: ['Data Table을 canvas 바탕 위에 바로 두지 않아요', '페이지 줄 여백을 화면 코드에서 따로 주지 않아요'],
       },
       {
         id: 'label-names-the-region',
-        title: '표마다 다른 이름을 줘요',
-        body: 'label은 필수 prop이에요. 가로로 구르는 그릇이 role="region"이라 이름이 있어야 하는데, 그 표에 무엇이 들었는지는 부르는 쪽만 알아요. 기본값을 두지 않은 것도 그래서예요. 한 화면의 표 둘이 같은 이름의 랜드마크가 되면 이름을 요구한 목적이 오류 하나 없이 사라져요.',
+        title: 'Table label',
+        body: '표마다 다른 이름을 줘요. label은 필수 prop이에요. 가로로 구르는 그릇이 role="region"이라 이름이 있어야 하는데, 그 표에 무엇이 들었는지는 부르는 쪽만 알아요. 기본값을 두지 않은 것도 그래서예요. 한 화면의 표 둘이 같은 이름의 랜드마크가 되면 이름을 요구한 목적이 오류 하나 없이 사라져요.',
         do: ['"주문 내역"처럼 그 표가 무엇을 담는지, 같은 화면의 다른 표와 갈리는 이름을 줘요'],
         dont: ["'표'나 '목록'처럼 어느 표에나 맞는 이름을 여러 표에 돌려쓰지 않아요"],
       },
       {
         id: 'header-checkbox-means-this-page',
-        title: '머리 체크박스는 이 페이지만 뜻해요',
-        body: '머리의 체크박스는 지금 페이지의 행만 선택하거나 해제해요. pageSelectionState가 지금 페이지의 id만 보기 때문이에요. 다른 페이지에서 고른 것은 건드리지 않아요. 선택한 개수는 selected 전체 집합의 크기이므로 페이지를 넘어가도 남아요.',
+        title: 'Header checkbox',
+        body: '머리 체크박스는 이 페이지만 뜻해요. 머리의 체크박스는 지금 페이지의 행만 선택하거나 해제해요. pageSelectionState가 지금 페이지의 id만 보기 때문이에요. 다른 페이지에서 고른 것은 건드리지 않아요. 선택한 개수는 selected 전체 집합의 크기이므로 페이지를 넘어가도 남아요.',
         do: ['선택 개수는 toolbar나 그 옆에서 전체 기준으로 보여줘요'],
         dont: ["머리 체크박스를 눌러 '전체 선택'이 된다고 문구를 달지 않아요. 이 페이지만이에요"],
       },
       {
         id: 'sort-resets-to-first-page',
-        title: '정렬을 바꾸면 페이지도 1로 돌아가요',
-        body: '3페이지에서 정렬 머리를 누르면 페이지가 1로 돌아가요. 페이지에 머물면 방금 고른 기준의 맨 위가 아니라 이전 목록의 중간이 보여요.',
+        title: 'Sort and page',
+        body: '정렬을 바꾸면 페이지도 1로 돌아가요. 3페이지에서 정렬 머리를 누르면 페이지가 1로 돌아가요. 페이지에 머물면 방금 고른 기준의 맨 위가 아니라 이전 목록의 중간이 보여요.',
         do: ['제어 모드에서는 onSortChange와 함께 오는 onPageChange(1)을 그대로 받아 표시 페이지를 따라가요'],
         dont: ['정렬만 제어하고 페이지는 그대로 두어, 정렬 기준이 바뀌었는데 화면은 이전 페이지에 머물게 두지 않아요'],
       },
       {
         id: 'missing-value-sorts-last',
-        title: '값이 없는 칸은 정렬 방향과 무관하게 끝으로 가요',
-        body: 'sortValue가 null이나 undefined를 돌려준 행은 오름차순이든 내림차순이든 항상 끝에 놓여요. 없는 값은 작은 값이 아니라 값이 아니기 때문이에요.',
+        title: 'Missing values in sort',
+        body: '값이 없는 칸은 정렬 방향과 무관하게 끝으로 가요. sortValue가 null이나 undefined를 돌려준 행은 오름차순이든 내림차순이든 항상 끝에 놓여요. 없는 값은 작은 값이 아니라 값이 아니기 때문이에요.',
         do: ['셀에 보일 값이 없으면, 로 밝혀 정렬에서 끝에 몰리는 이유를 짐작할 수 있게 해요'],
         dont: ['정렬 결과에서 빈 값을 맨 앞으로 보내려고 sortValue를 0이나 빈 문자열로 채우지 않아요'],
       },
       {
         id: 'sticky-select-cell-pins-with-columns',
-        title: '선택 칸은 sticky 열과 함께 고정돼요',
-        body: 'selectable을 켜고 열 하나에 sticky를 주면 선택 칸도 함께 left-0에 고정되고, sticky 열은 그만큼(--spacing-control-lg) 오른쪽으로 밀려요. sticky 열이 하나도 없으면 선택 칸도 고정되지 않아요. 그러면 가로로 구르는 즉시 선택 칸이 화면 왼쪽 밖으로 밀려나 체크박스에 손이 닿지 않고, 왼쪽 끝까지 되굴러야만 다시 닿아요.',
+        title: 'Sticky selection column',
+        body: '선택 칸은 sticky 열과 함께 고정돼요. selectable을 켜고 열 하나에 sticky를 주면 선택 칸도 함께 left-0에 고정되고, sticky 열은 그만큼(--spacing-control-lg) 오른쪽으로 밀려요. sticky 열이 하나도 없으면 선택 칸도 고정되지 않아요. 그러면 가로로 구르는 즉시 선택 칸이 화면 왼쪽 밖으로 밀려나 체크박스에 손이 닿지 않고, 왼쪽 끝까지 되굴러야만 다시 닿아요.',
         do: ['가로로 구르는 넓은 표에 selectable을 켤 때는 첫 열에도 sticky를 줘요. 선택 칸은 DataTable이 함께 고정해요'],
         dont: ['넓은 표에 selectable만 켜고 sticky 열을 하나도 두지 않아요. 선택 칸이 왼쪽 밖으로 밀려나 손이 닿지 않아요'],
       },
       {
         id: 'loading-is-announced',
-        title: '불러오는 중임을 소리로도 알려요',
-        body: 'Skeleton은 스스로 aria-hidden이라 접근성 트리에 아무것도 남기지 않아요. DataTable은 role="status"의 sr-only 문구로 "불러오는 중입니다"를 함께 전해요.',
+        title: 'Loading announcement',
+        body: '불러오는 중임을 소리로도 알려요. Skeleton은 스스로 aria-hidden이라 접근성 트리에 아무것도 남기지 않아요. DataTable은 role="status"의 sr-only 문구로 "불러오는 중입니다"를 함께 전해요.',
         do: ['state를 loading으로 둘 때는 이 문구가 그대로 나가게 두고 따로 감추지 않아요'],
         dont: ['Skeleton만 두고 불러오는 중이라는 사실을 어디에도 소리로 남기지 않은 채 두지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '머리 체크박스는 지금 페이지의 행만 선택하거나 해제하고, 다른 페이지에서 고른 것은 건드리지 않아요. 지금 페이지에 행이 없으면 disabled돼요. 정렬 머리를 누르면 정렬 없음, 오름차순, 내림차순, 정렬 없음 순으로 돌아요. 정렬 기준을 바꾸면 페이지도 1로 돌아가요. button은 흐름 안에 있어 머리 글자가 열 폭을 잡아요. 정렬되지 않은 열에서도 방향 아이콘 자리는 남고 opacity만 0이 돼요. 누를 때마다 머리 너비가 바뀌어 표가 튀는 것을 막아요. 행 체크박스의 이름은 첫 열의 글자에 숨긴 "행 선택" 문구를 이어 지어요. 첫 열이 아바타나 아이콘처럼 글자가 없는 표에서도 이름 없는 컨트롤이 되지 않아요. 바닥 줄은 전체 건수와 페이지당 건수, 처음, 이전, 쪽 번호, 다음, 마지막 버튼을 보여요. unit으로 건수의 단위를 바꿔요. 불러오는 중에는 내용을 비우고 자리만 예약하고, 불러오지 못했을 때는 두지 않아요.',
       },
     ],
     usage: [
@@ -3678,22 +3748,22 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'short-labels',
-        title: '라벨을 짧게 적어요',
-        body: '라벨이 값보다 길면 훑어보는 눈이 값을 찾지 못해요.',
+        title: 'Short labels',
+        body: '라벨을 짧게 적어요. 라벨이 값보다 길면 훑어보는 눈이 값을 찾지 못해요.',
         do: ['라벨을 한두 단어로 짧게 적어요'],
         dont: ['라벨이 값보다 길어지도록 풀어 쓰지 않아요'],
       },
       {
         id: 'no-empty-value',
-        title: '값이 없으면 자리를 비우지 않아요',
-        body: "항목을 지우거나 '—'를 넣어요. 빈칸은 불러오는 중인지 값이 없는 것인지 알려주지 않아요.",
+        title: 'Empty values',
+        body: "값이 없으면 자리를 비우지 않아요. 항목을 지우거나 '—'를 넣어요. 빈칸은 불러오는 중인지 값이 없는 것인지 알려주지 않아요.",
         do: ["값이 없으면 항목을 지우거나 '—'를 넣어요"],
         dont: ['값이 없다고 빈 dd를 그대로 두지 않아요'],
       },
       {
         id: 'meaningful-order',
-        title: '순서에 뜻을 담아요',
-        body: '자주 보는 것을 위에 둬요. 데이터베이스의 열 순서를 그대로 옮기지 않아요.',
+        title: 'Item order',
+        body: '순서에 뜻을 담아요. 자주 보는 것을 위에 둬요. 데이터베이스의 열 순서를 그대로 옮기지 않아요.',
         do: ['자주 확인하는 항목을 위에 둬요'],
         dont: ['데이터베이스의 열 순서를 그대로 옮기지 않아요'],
       },
@@ -3768,29 +3838,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'item-vs-field',
-        title: 'Item과 Field를 구분해요',
-        body: 'Field는 체크박스, 인풋, 라디오, 셀렉트 같은 입력을 보여요. 제목, 설명, 동작만 보이면 Item으로 충분해요.',
+        title: 'Item vs Field',
+        body: 'Item과 Field를 구분해요. Field는 체크박스, 인풋, 라디오, 셀렉트 같은 입력을 보여요. 제목, 설명, 동작만 보이면 Item으로 충분해요.',
         do: ['입력이 필요하면 Field를, 내용만 보이면 Item을 써요'],
         dont: ['입력 컨트롤을 Item 안에 직접 욱여넣지 않아요'],
       },
       {
         id: 'separator-between-items',
-        title: '구분선은 손으로 넣어요',
-        body: 'ItemGroup은 세로로 쌓기만 할 뿐 항목 사이에 선을 스스로 긋지 않아요.',
+        title: 'Separators between items',
+        body: '구분선은 손으로 넣어요. ItemGroup은 세로로 쌓기만 할 뿐 항목 사이에 선을 스스로 긋지 않아요.',
         do: ['항목 사이에 선이 필요하면 ItemSeparator를 직접 넣어요'],
         dont: ['ItemGroup이 알아서 선을 그어 줄 거라 기대하지 않아요'],
       },
       {
         id: 'static-row-cancels-hover',
-        title: '눌러도 반응 없는 행은 hover를 꺼요',
-        body: 'Item은 기본으로 hover 배경이 켜져 있어요. 누를 수 없는 순수 표시용 행에 그대로 두면 누를 수 있다고 착각해요.',
+        title: 'Static rows',
+        body: '눌러도 반응 없는 행은 hover를 꺼요. Item은 기본으로 hover 배경이 켜져 있어요. 누를 수 없는 순수 표시용 행에 그대로 두면 누를 수 있다고 착각해요.',
         do: ["동작이 없는 Item에는 className='hover:bg-transparent'를 줘요"],
         dont: ['눌러도 아무 일도 없는 행에 hover 배경을 그대로 남기지 않아요'],
       },
       {
         id: 'size-matches-density',
-        title: '밀도에 맞는 size를 써요',
-        body: '한 화면에 많은 행을 보여야 하면 여백부터 줄여요.',
+        title: 'Size and density',
+        body: '밀도에 맞는 size를 써요. 한 화면에 많은 행을 보여야 하면 여백부터 줄여요.',
         do: ['표 위 도구줄, 좁은 사이드바는 xs, sm을, 일반 목록은 default를 써요'],
         dont: ['빽빽해야 하는 자리에 default 여백을 그대로 두지 않아요'],
       },
@@ -3854,15 +3924,15 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'value-already-formatted',
-        title: '값은 이미 포맷된 문자열로 받아요',
-        body: '단위(₩, %, 만 단위 축약 등)는 서비스마다 다른 규칙이라 이 컴포넌트가 알지 못해요. 호출하는 쪽이 포맷을 마친 문자열을 value로 넘겨요.',
+        title: 'Formatted values',
+        body: '값은 이미 포맷된 문자열로 받아요. 단위(₩, %, 만 단위 축약 등)는 서비스마다 다른 규칙이라 이 컴포넌트가 알지 못해요. 호출하는 쪽이 포맷을 마친 문자열을 value로 넘겨요.',
         do: ['호출부의 format 유틸로 통화, 퍼센트, 단위를 미리 붙인 문자열을 넘겨요'],
         dont: ['MetricCard 안에 단위나 자릿수 포맷 로직을 새로 넣지 않아요'],
       },
       {
         id: 'tooltip-provider-required',
-        title: 'hint를 쓰려면 TooltipProvider가 필요해요',
-        body: '호출하는 쪽에서 트리를 TooltipProvider로 감싸지 않으면 hint가 있을 때 런타임 에러가 나요. 이 저장소는 AppShell이 최상단에서 이미 감싸므로 별도 조치 없이 안전해요.',
+        title: 'Tooltip provider',
+        body: 'hint를 쓰려면 TooltipProvider가 필요해요. 호출하는 쪽에서 트리를 TooltipProvider로 감싸지 않으면 hint가 있을 때 런타임 에러가 나요. 이 저장소는 AppShell이 최상단에서 이미 감싸므로 별도 조치 없이 안전해요.',
         do: ['앱 최상단(AppShell 등)에서 TooltipProvider로 트리를 감싼 뒤 hint를 써요'],
         dont: ['TooltipProvider 없는 트리에 hint만 급하게 추가하지 않아요'],
       },
@@ -3917,15 +3987,15 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'one-per-page',
-        title: '한 페이지에 하나만 써요',
-        body: '이 컴포넌트의 제목은 h1이에요. 페이지의 진짜 제목을 맡아요. 목록과 상세를 한 화면에 나란히 두는 레이아웃이라도 페이지 제목은 하나여야 하므로, PageHeader도 하나만 둬요.',
+        title: 'One per page',
+        body: '한 페이지에 하나만 써요. 이 컴포넌트의 제목은 h1이에요. 페이지의 진짜 제목을 맡아요. 목록과 상세를 한 화면에 나란히 두는 레이아웃이라도 페이지 제목은 하나여야 하므로, PageHeader도 하나만 둬요.',
         do: ['페이지 최상단에 정확히 하나만 둬요'],
         dont: ['같은 페이지 안에 PageHeader를 두 번 이상 두지 않아요'],
       },
       {
         id: 'actions-agnostic',
-        title: 'actions 슬롯은 안의 내용을 몰라요',
-        body: '기간 선택 Tabs, 필터, 주요 동작 Button 등 어떤 조합이 오는지 이 컴포넌트는 알 필요가 없어요. 배치(오른쪽 정렬, 좁은 화면에서 줄바꿈)만 책임져요.',
+        title: 'Actions slot',
+        body: 'actions 슬롯은 안의 내용을 몰라요. 기간 선택 Tabs, 필터, 주요 동작 Button 등 어떤 조합이 오는지 이 컴포넌트는 알 필요가 없어요. 배치(오른쪽 정렬, 좁은 화면에서 줄바꿈)만 책임져요.',
         do: ['필요한 조합을 actions에 그대로 꽂아요'],
         dont: ['특정 액션 UI를 가정한 로직을 PageHeader 안에 넣지 않아요'],
       },
@@ -3954,7 +4024,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'handle',
         label: 'Handle',
-        note: '패널 사이의 경계선. 가운데 그립 아이콘(선택)으로 드래그 가능함을 알려요. 세로 분할(orientation=vertical)에서는 가로선으로, 가로 분할에서는 세로선으로 90도 돌아요. 포커스되면 ring이 떠요. 키보드(방향키)로도 크기를 조절할 수 있어요.',
+        note: '패널 사이의 경계선과 가운데 그립 아이콘(선택). 포커스되면 ring',
       },
     ],
     properties: [
@@ -3976,6 +4046,11 @@ export const components: ComponentMeta[] = [
         body: '패널을 끝까지 좁히면 안의 내용이 잘리거나 아예 안 보이게 돼요. 각 패널에 최소 크기를 둬 내용이 항상 읽히게 해요.',
         do: ['각 패널에 defaultSize, minSize를 두어 너무 좁아지지 않게 해요'],
         dont: ['최소 크기 없이 패널이 0까지 줄어들게 두지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '그립 아이콘은 끌 수 있다는 것을 알려요. 세로 분할에서는 가로선으로, 가로 분할에서는 세로선으로 90도 돌아요. 키보드 방향키로도 크기를 조절해요.',
       },
     ],
     usage: [
@@ -4000,7 +4075,7 @@ export const components: ComponentMeta[] = [
       { part: 'viewport', label: 'Viewport', note: '실제로 넘치고 굴러가는 자리. 부모가 준 크기 안에서만 동작해요' },
       { part: 'content', label: 'Content', note: 'Viewport 안에 놓이는 내용' },
       { part: 'scrollbar', label: 'Scrollbar', note: '방향마다 하나. hover면 마우스가 올라왔을 때만 보여요' },
-      { part: 'thumb', label: 'Thumb', note: 'Scrollbar 안에서 움직이는 막대. bg-muted-foreground로 칠해요. bg-border는 실측 대비가 1.2:1 안팎이라 트랙 뒤 배경과 사실상 구분되지 않았어요' },
+      { part: 'thumb', label: 'Thumb', note: 'Scrollbar 안에서 움직이는 막대. bg-muted-foreground' },
     ],
     properties: [
       {
@@ -4028,36 +4103,36 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'fixed-size-only',
-        title: '높이나 너비를 정한 자리에만 써요',
-        body: '스크롤 영역은 자기 크기를 스스로 정하지 않아요. 부모가 크기를 주지 않으면 아무것도 굴러가지 않고 내용이 그대로 늘어나요.',
+        title: 'Fixed-size areas',
+        body: '높이나 너비를 정한 자리에만 써요. 스크롤 영역은 자기 크기를 스스로 정하지 않아요. 부모가 크기를 주지 않으면 아무것도 굴러가지 않고 내용이 그대로 늘어나요.',
         do: ['h-40처럼 높이를 정한 상자 안에 놓아요'],
         dont: ['크기를 주지 않은 채로 놓아 내용이 그대로 늘어나게 하지 않아요'],
       },
       {
         id: 'dont-wrap-whole-page',
-        title: '페이지 전체를 감싸지 않아요',
-        body: '브라우저의 스크롤을 대신하면 브라우저가 되돌려 주던 스크롤 위치가 사라져요.',
+        title: 'Whole page',
+        body: '페이지 전체를 감싸지 않아요. 브라우저의 스크롤을 대신하면 브라우저가 되돌려 주던 스크롤 위치가 사라져요.',
         do: ['Sheet의 본문, 카드 안의 목록처럼 크기가 정해진 자리에만 써요'],
         dont: ['main이나 페이지 전체를 ScrollArea로 감싸지 않아요'],
       },
       {
         id: 'show-horizontal-cutoff',
-        title: '가로로 잘린다는 것을 보여요',
-        body: '가로 스크롤은 세로보다 알아채기 어려워요. 오른쪽 끝에 그림자나 흐림을 두어 더 있다는 것을 알려요.',
+        title: 'Horizontal cutoff',
+        body: '가로로 잘린다는 것을 보여요. 가로 스크롤은 세로보다 알아채기 어려워요. 오른쪽 끝에 그림자나 흐림을 두어 더 있다는 것을 알려요.',
         do: ['넓은 표의 오른쪽 끝에 그림자를 두어 더 있다는 것을 알려요'],
         dont: ['가로로 잘린 표를 아무 신호 없이 그대로 두지 않아요'],
       },
       {
         id: 'set-always-visible-when-it-matters',
-        title: '늘 보일 자리를 정해요',
-        body: "hover로 두면 마우스가 없는 화면에서 '더 있다'는 신호가 사라져요. 목록이 굴러간다는 사실 자체가 중요한 자리에는 always를 써요.",
+        title: 'Always-visible scrollbar',
+        body: "늘 보일 자리를 정해요. hover로 두면 마우스가 없는 화면에서 '더 있다'는 신호가 사라져요. 목록이 굴러간다는 사실 자체가 중요한 자리에는 always를 써요.",
         do: ['목록이 굴러간다는 사실 자체가 중요한 자리에는 visibility를 always로 둬요'],
         dont: ["always가 필요한 자리에 기본값인 hover를 그대로 두어 신호를 놓치지 않아요"],
       },
       {
         id: 'choose-over-scrollbar-none',
-        title: '막대만 감출지 새로 그릴지 갈라요',
-        body: 'src/styles/tokens.css의 scrollbar-none은 막대만 감추고 스크롤은 그대로 둬요. ScrollArea는 반대로 막대를 감추는 대신 Radix가 새로 그린 막대로 바꿔요. 그 자리에 스크롤이 있다는 사실 자체를 보여야 하는지가 둘을 갈라요. 본문과 왼쪽 메뉴처럼 화면 높이를 채우는 화면 틀의 스크롤 면은 둘 다 scrollbar-none으로 같은 규칙을 써요. 끝이 화면 아래로 잘려 보여 더 있다는 것이 이미 드러나기 때문이에요. 기본 막대의 색은 tokens.css의 color-scheme이 테마에 맞추므로, 다크에서 색이 안 맞는 일은 없어요.',
+        title: 'Scroll Area vs scrollbar-none',
+        body: '막대만 감출지 새로 그릴지 갈라요. src/styles/tokens.css의 scrollbar-none은 막대만 감추고 스크롤은 그대로 둬요. ScrollArea는 반대로 막대를 감추는 대신 Radix가 새로 그린 막대로 바꿔요. 그 자리에 스크롤이 있다는 사실 자체를 보여야 하는지가 둘을 갈라요. 본문과 왼쪽 메뉴처럼 화면 높이를 채우는 화면 틀의 스크롤 면은 둘 다 scrollbar-none으로 같은 규칙을 써요. 끝이 화면 아래로 잘려 보여 더 있다는 것이 이미 드러나기 때문이에요. 기본 막대의 색은 tokens.css의 color-scheme이 테마에 맞추므로, 다크에서 색이 안 맞는 일은 없어요.',
         do: [
           '본문과 왼쪽 메뉴처럼 화면 틀을 이루는 스크롤 면에는 scrollbar-none을 써요',
           '작은 상자 안에서 더 있다는 것 자체를 알려야 하는 자리에는 ScrollArea를 써요',
@@ -4066,8 +4141,8 @@ export const components: ComponentMeta[] = [
       },
       {
         id: 'keyboard-focus-path',
-        title: '포커스 가능한 요소로 통로를 만들어요',
-        body: 'Radix는 Viewport에 tabIndex를 주지 않아요. 그래도 내용이 실제로 넘치면 브라우저가 스크롤 컨테이너 자체를 포커스 가능한 자리로 다뤄 Tab으로 닿기도 해요(Chrome 127+). 다만 넘치지 않는 상자는 그 대상이 아니고 이 동작을 아직 하지 않는 브라우저도 있어, 이 길에만 기대면 어디서 통할지가 갈려요. 안에 링크, 버튼, 입력처럼 포커스를 받는 요소를 두면 그것이 어디서나 통로가 되어, 거기서부터 방향키로 나머지를 훑을 수 있어요.',
+        title: 'Keyboard path',
+        body: '포커스 가능한 요소로 통로를 만들어요. Radix는 Viewport에 tabIndex를 주지 않아요. 그래도 내용이 실제로 넘치면 브라우저가 스크롤 컨테이너 자체를 포커스 가능한 자리로 다뤄 Tab으로 닿기도 해요(Chrome 127+). 다만 넘치지 않는 상자는 그 대상이 아니고 이 동작을 아직 하지 않는 브라우저도 있어, 이 길에만 기대면 어디서 통할지가 갈려요. 안에 링크, 버튼, 입력처럼 포커스를 받는 요소를 두면 그것이 어디서나 통로가 되어, 거기서부터 방향키로 나머지를 훑을 수 있어요.',
         do: [
           '안에 최소 하나는 포커스 가능한 요소(버튼, 링크, 입력)를 두어 브라우저를 가리지 않는 키보드 통로를 만들어요',
           '포커스 가능한 요소가 전혀 없는 순수 텍스트라면, 이 상자에 키보드로 닿을지가 브라우저와 넘침 여부에 달린다는 것을 알고 써요',
@@ -4110,22 +4185,22 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'meaningful-vs-decorative',
-        title: '뜻이 있는 경계와 장식을 구별해요',
-        body: '메뉴에서 성격이 다른 묶음을 가르는 선은 뜻이 있고, 카드 안 구획을 나누는 선은 장식이에요. 스크린 리더가 읽어야 하는 것은 앞의 것뿐이에요.',
+        title: 'Meaningful vs decorative',
+        body: '뜻이 있는 경계와 장식을 구별해요. 메뉴에서 성격이 다른 묶음을 가르는 선은 뜻이 있고, 카드 안 구획을 나누는 선은 장식이에요. 스크린 리더가 읽어야 하는 것은 앞의 것뿐이에요.',
         do: ['성격이 다른 동작 묶음의 경계에는 decorative를 거짓으로 둬요'],
         dont: ['카드 안 구획처럼 장식으로 쓰는 선에 decorative를 거짓으로 두지 않아요'],
       },
       {
         id: 'no-line-when-spacing-suffices',
-        title: '여백으로 충분하면 선을 긋지 않아요',
-        body: '간격이 이미 묶음을 말하고 있으면 선은 잡음이에요.',
+        title: 'Spacing first',
+        body: '여백으로 충분하면 선을 긋지 않아요. 간격이 이미 묶음을 말하고 있으면 선은 잡음이에요.',
         do: ['넉넉한 간격만으로 구획을 나눌 수 있는지 먼저 살펴요'],
         dont: ['이미 여백이 구획을 나누고 있는데 선을 더하지 않아요'],
       },
       {
         id: 'not-between-every-item',
-        title: '목록의 모든 항목 사이에 긋지 않아요',
-        body: '선이 많아지면 각각의 뜻이 사라져요.',
+        title: 'Not between every item',
+        body: '목록의 모든 항목 사이에 긋지 않아요. 선이 많아지면 각각의 뜻이 사라져요.',
         do: ['성격이 다른 묶음 사이에만 선을 그어요'],
         dont: ['목록의 항목마다 선을 넣지 않아요'],
       },
@@ -4165,7 +4240,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'sort-indicator',
         label: 'Sort indicator',
-        note: '정렬 가능한 열 이름 옆의 방향 아이콘. TableHead의 sortable을 켜면 이름이 단추가 되어 누를 수 있게 되고, aria-sort로 지금 방향을 알려요. 다음 방향을 정해 sortDirection으로 넘기는 것은 호출하는 쪽이에요',
+        note: '정렬 가능한 열 이름 옆의 방향 아이콘. TableHead의 sortable로 켜요',
         optional: true,
       },
     ],
@@ -4210,8 +4285,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'follow-the-surface',
-        title: '표가 놓인 면을 따라가요',
-        body: "머리 행과 고정 머리 칸은 구획 안 묶음 층이라 surface-raised로 칠해요. 고정 칸은 가로로 구를 때 밑을 가려야 해서 표가 놓인 면의 색(--table-surface)으로 칠하고, 알려 준 면이 없으면 background를 써요. variant 'surface'인 Card 안에서는 Card가 card를 알려 주고, 흰 구획이 표의 틀이 되어 표 그릇의 바깥선을 그리지 않아요.",
+        title: 'Surface color',
+        body: "표가 놓인 면을 따라가요. 머리 행과 고정 머리 칸은 구획 안 묶음 층이라 surface-raised로 칠해요. 고정 칸은 가로로 구를 때 밑을 가려야 해서 표가 놓인 면의 색(--table-surface)으로 칠하고, 알려 준 면이 없으면 background를 써요. variant 'surface'인 Card 안에서는 Card가 card를 알려 주고, 흰 구획이 표의 틀이 되어 표 그릇의 바깥선을 그리지 않아요.",
         do: ["표는 variant 'surface', padding 'none'인 Card 안에 둬요"],
         dont: ['Card surface 안의 표에 바깥선을 다시 두르지 않아요', '고정 칸 바탕을 화면마다 따로 칠하지 않아요'],
       },
@@ -4235,6 +4310,11 @@ export const components: ComponentMeta[] = [
         body: '열이 화면보다 넓으면 표 안에서 가로로 스크롤하고 첫 열은 고정해요. 스크롤하는 동안에도 어느 행인지 놓치지 않아야 해요.',
         do: ['첫 열에 sticky를 켜 가로로 스크롤해도 행을 식별할 수 있게 해요'],
         dont: ['첫 열까지 함께 흘러가게 두어 스크롤하면 어느 행인지 알 수 없게 하지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: 'sortable을 켜면 열 이름이 단추가 되어 누를 수 있고, aria-sort로 지금 방향을 알려요. 다음 방향을 정해 sortDirection으로 넘기는 것은 호출하는 쪽이에요.',
       },
     ],
     usage: [
@@ -4297,8 +4377,8 @@ export const components: ComponentMeta[] = [
       },
       {
         id: 'direction-vs-meaning',
-        title: '방향과 좋고 나쁨을 헷갈리지 않아요',
-        body: '증가(위쪽 화살표)가 항상 좋은 신호는 아니에요. 이탈률처럼 감소가 좋은 지표는 higherIsBetter를 false로 두어, 증가해도 destructive 색이 붙게 해요.',
+        title: 'Direction vs meaning',
+        body: '방향과 좋고 나쁨을 헷갈리지 않아요. 증가(위쪽 화살표)가 항상 좋은 신호는 아니에요. 이탈률처럼 감소가 좋은 지표는 higherIsBetter를 false로 두어, 증가해도 destructive 색이 붙게 해요.',
         do: ['호출하는 쪽에서 이 지표의 증가가 좋은지 나쁜지를 판단해 higherIsBetter를 넘겨요'],
         dont: ['모든 지표에 higherIsBetter 기본값(true)을 그대로 쓰지 않아요'],
       },
@@ -4358,8 +4438,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'stacked-needs-multiple-series',
-        title: 'stacked는 계열이 둘 이상일 때만 뜻이 있어요',
-        body: '계열이 하나면 stacked를 켜도 화면이 달라지지 않아요. 여러 항목의 합과 구성비를 함께 보일 때만 켜요.',
+        title: 'Stacked series',
+        body: 'stacked는 계열이 둘 이상일 때만 뜻이 있어요. 계열이 하나면 stacked를 켜도 화면이 달라지지 않아요. 여러 항목의 합과 구성비를 함께 보일 때만 켜요.',
         do: ['계열이 둘 이상일 때 stacked로 합계와 구성비를 함께 보여요'],
         dont: ['계열이 하나뿐인데 stacked를 켜지 않아요'],
       },
@@ -4418,8 +4498,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'bars-for-long-labels',
-        title: '이름이 길면 가로 막대를 써요',
-        body: '세로 막대는 카테고리 이름이 길면 서로 겹치거나 잘려요. 이름이 길거나 항목 수가 적어 순위 비교가 목적이면 orientation을 bars로 바꿔요.',
+        title: 'Long labels',
+        body: '이름이 길면 가로 막대를 써요. 세로 막대는 카테고리 이름이 길면 서로 겹치거나 잘려요. 이름이 길거나 항목 수가 적어 순위 비교가 목적이면 orientation을 bars로 바꿔요.',
         do: ['이름이 긴 카테고리는 가로 막대로 바꿔요'],
         dont: ['긴 이름을 세로 막대에 억지로 구겨 넣지 않아요'],
       },
@@ -4447,8 +4527,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'read-step-over-step',
-        title: '전체 대비가 아니라 직전 단계 대비로 읽어요',
-        body: '초반 단계는 원래 모수가 커서 전체 대비 비율이 낮게 나오는 게 당연해요. 정작 봐야 할 것은 각 전환 지점에서 얼마나 새는가라, 도형 안 라벨은 직전 단계 대비 전환율을 보이고 전체 전환율은 위에 따로 한 줄로 둬요.',
+        title: 'Step-over-step reading',
+        body: '전체 대비가 아니라 직전 단계 대비로 읽어요. 초반 단계는 원래 모수가 커서 전체 대비 비율이 낮게 나오는 게 당연해요. 정작 봐야 할 것은 각 전환 지점에서 얼마나 새는가라, 도형 안 라벨은 직전 단계 대비 전환율을 보이고 전체 전환율은 위에 따로 한 줄로 둬요.',
         do: ['어디서 많이 빠지는지는 직전 단계 대비로 봐요'],
         dont: ['초반 단계의 낮은 전체 대비 비율만 보고 문제라 판단하지 않아요'],
       },
@@ -4496,8 +4576,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'legend-for-multi-series',
-        title: '계열이 둘 이상이면 범례가 자동으로 붙어요',
-        body: '색만으로 계열을 구별하게 두지 않아요. 계열이 하나면 범례를 생략해요. 구별할 게 없기 때문이에요.',
+        title: 'Legend',
+        body: '계열이 둘 이상이면 범례가 자동으로 붙어요. 색만으로 계열을 구별하게 두지 않아요. 계열이 하나면 범례를 생략해요. 구별할 게 없기 때문이에요.',
         do: ['config에 시리즈를 둘 이상 넣으면 범례가 저절로 붙어요'],
         dont: ['계열이 하나뿐인데 범례를 억지로 붙이지 않아요'],
       },
@@ -4546,8 +4626,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'angle-alone-not-enough',
-        title: '조각 각도만으로 비교하게 두지 않아요',
-        body: '사람 눈은 각도 차이를 정확히 못 읽어요. 항상 범례나 툴팁으로 실제 값, 비율을 함께 보여요.',
+        title: 'Angles alone',
+        body: '조각 각도만으로 비교하게 두지 않아요. 사람 눈은 각도 차이를 정확히 못 읽어요. 항상 범례나 툴팁으로 실제 값, 비율을 함께 보여요.',
         do: ['범례나 툴팁으로 값과 비율을 함께 보여요'],
         dont: ['조각만 그려 두고 값을 어디서도 안 보이지 않아요'],
       },
@@ -4595,8 +4675,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'axis-count',
-        title: '축은 3~8개 사이가 읽기 좋아요',
-        body: '축이 너무 적으면 도형의 뜻이 안 살고, 너무 많으면 라벨이 겹쳐요.',
+        title: 'Axis count',
+        body: '축은 3~8개 사이가 읽기 좋아요. 축이 너무 적으면 도형의 뜻이 안 살고, 너무 많으면 라벨이 겹쳐요.',
         do: ['비교할 기준을 3~8개로 추려요'],
         dont: ['축을 열 개 넘게 욱여넣지 않아요'],
       },
@@ -4643,8 +4723,8 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'two-data-shapes',
-        title: '단일 계열과 다계열은 데이터 모양이 달라요',
-        body: '계열, 다계열 둘 다 data의 첫 행 하나만 읽어요(여러 행을 겹쳐 보이는 컴포넌트가 아니에요). 계열이 하나면 그 행의 값 하나를 percentMax(기본 100)를 만점으로 보는 백분율로 다뤄 링 하나를 채워요. 값이 이미 0~100 백분율이 아니면 percentMax를 그 값의 만점으로 넘겨요. 계열이 둘 이상이면 config의 각 시리즈 값을 그 행에서 읽어 겹겹이 쌓인 링이 돼요. 서로 다른 데이터 모양이니 섞어 쓰지 않아요.',
+        title: 'Two data shapes',
+        body: '단일 계열과 다계열은 데이터 모양이 달라요. 계열, 다계열 둘 다 data의 첫 행 하나만 읽어요(여러 행을 겹쳐 보이는 컴포넌트가 아니에요). 계열이 하나면 그 행의 값 하나를 percentMax(기본 100)를 만점으로 보는 백분율로 다뤄 링 하나를 채워요. 값이 이미 0~100 백분율이 아니면 percentMax를 그 값의 만점으로 넘겨요. 계열이 둘 이상이면 config의 각 시리즈 값을 그 행에서 읽어 겹겹이 쌓인 링이 돼요. 서로 다른 데이터 모양이니 섞어 쓰지 않아요.',
         do: [],
         dont: ['단일 계열용 데이터에 시리즈를 여러 개 얹어 다계열처럼 쓰지 않아요'],
       },
@@ -4766,7 +4846,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 가운데 정렬된 컨테이너(bg-background, 테두리, radius-lg, shadow-lg)가 떠요. 컨테이너 안은 제목(text-heading-1-semibold), 본문(text-body-2-regular text-muted-foreground), 오른쪽 정렬된 취소, 실행 버튼 순서로 쌓이고, Dialog와 달리 닫기(X) 아이콘이 없어요. 나가는 길은 취소 버튼 하나예요. 바깥을 눌러도 닫히지 않고 접근성 트리에서 alertdialog로 읽혀요(설치한 패키지의 소스로 확인). 쌓임 순서는 z-overlay. 컨테이너는 화면 전체를 덮어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 봐요',
+        note: '덮개 bg-black/50. 컨테이너 bg-background, 테두리, radius-lg, shadow-lg, z-overlay. 제목 text-heading-1-semibold, 본문 text-body-2-regular',
       },
     ],
     properties: [
@@ -4810,6 +4890,11 @@ export const components: ComponentMeta[] = [
         do: ['되돌릴 수 있는 동작은 바로 실행하고 Toast로 되돌리기를 제공해요'],
         dont: ['되돌릴 수 있는 동작까지 Alert Dialog로 한 번 더 묻지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 화면 전체를 덮는 덮개와 가운데 컨테이너가 떠요. 컨테이너 안은 제목, 본문, 오른쪽 정렬된 취소와 실행 버튼 순서로 쌓이고, Dialog와 달리 닫기(X) 아이콘이 없어요. 나가는 길은 취소 버튼 하나예요. 바깥을 눌러도 닫히지 않고 접근성 트리에서 alertdialog로 읽혀요. 컨테이너가 화면 전체를 덮어 구조도 무대에 담을 수 없으므로, 나머지 부위는 Usage에서 실제로 눌러서 봐요.',
+      },
     ],
     usage: [
       { id: 'delete-confirm', title: '삭제 확인', note: '무엇이 지워지는지 제목에 밝히고 destructive 색을 써요' },
@@ -4842,7 +4927,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 가운데 정렬된 컨테이너(bg-background, 테두리, radius-lg, shadow-lg)가 떠요. 컨테이너 안은 제목(text-heading-1-semibold), 본문(text-body-2-regular text-muted-foreground), 오른쪽 정렬된 동작 버튼 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 항상 있어요. 쌓임 순서는 z-overlay. 컨테이너는 화면 전체를 덮어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 봐요',
+        note: '덮개 bg-black/50. 컨테이너 bg-background, 테두리, radius-lg, shadow-lg, z-overlay. 제목 text-heading-1-semibold, 본문 text-body-2-regular',
       },
     ],
     /*
@@ -4887,6 +4972,11 @@ export const components: ComponentMeta[] = [
         body: '바깥을 눌러 닫는 것은 잃을 것이 없을 때만 허용해요. 입력 중인 폼이 있으면 실수로 닫혀 내용을 잃을 수 있어요.',
         do: ['확인만 하는 Dialog는 바깥 클릭으로 닫히게 둬요'],
         dont: ['입력 중인 폼이 있는 Dialog를 바깥 클릭 한 번으로 닫히게 두지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 화면 전체를 덮는 덮개와 가운데 컨테이너가 떠요. 컨테이너 안은 제목, 본문, 오른쪽 정렬된 동작 버튼 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 늘 있어요. 컨테이너가 화면 전체를 덮어 구조도 무대에 담을 수 없으므로, 나머지 부위는 Usage에서 실제로 눌러서 봐요.',
       },
     ],
     usage: [
@@ -4968,29 +5058,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'distinguish-empty-error',
-        title: '비어 있는 것과 실패한 것을 구별해요',
-        body: '아직 만든 것이 없는 것과 불러오지 못한 것은 사용자가 할 일이 달라요.',
+        title: 'Empty vs error',
+        body: '비어 있는 것과 실패한 것을 구별해요. 아직 만든 것이 없는 것과 불러오지 못한 것은 사용자가 할 일이 달라요.',
         do: ["아직 없으면 'empty', 불러오지 못했으면 'error'를 써요"],
         dont: ['상황에 맞지 않는 variant로 실제로 일어난 일을 감추지 않아요'],
       },
       {
         id: 'action-when-possible',
-        title: '할 수 있는 일이 있으면 동작을 둬요',
-        body: '필터를 지우거나, 새로 만들거나, 다시 시도하는 것이에요. 없다면 두지 않아요.',
+        title: 'Next action',
+        body: '할 수 있는 일이 있으면 동작을 둬요. 필터를 지우거나, 새로 만들거나, 다시 시도하는 것이에요. 없다면 두지 않아요.',
         do: ['사용자가 실제로 할 수 있는 일만 Action으로 둬요'],
         dont: ['할 수 있는 일이 없는데도 누를 것을 남겨 두지 않아요'],
       },
       {
         id: 'first-visit-not-error',
-        title: '첫 방문의 빈 상태는 안내이지 오류가 아니에요',
-        body: '경고 색을 쓰지 않고 무엇을 할 수 있는지 알려요.',
+        title: 'First visit',
+        body: '첫 방문의 빈 상태는 안내이지 오류가 아니에요. 경고 색을 쓰지 않고 무엇을 할 수 있는지 알려요.',
         do: ["첫 방문의 빈 상태는 'empty'의 무채색을 써요"],
         dont: ['아직 아무 일도 일어나지 않은 상태에 경고, 오류 색을 쓰지 않아요'],
       },
       {
         id: 'writing-order',
-        title: '무엇이, 왜, 무엇을 할 수 있는지 순서로 적어요',
-        body: "Foundations의 Writing이 정한 순서예요.",
+        title: 'Writing order',
+        body: "무엇이, 왜, 무엇을 할 수 있는지 순서로 적어요. Foundations의 Writing이 정한 순서예요.",
         do: ['무엇이 없는지를 Title에, 왜와 무엇을 할 수 있는지를 Description에 순서대로 적어요'],
         dont: ['할 일부터 적고 무엇이 없는지를 뒤에 붙이지 않아요'],
       },
@@ -5030,7 +5120,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 곁에 bg-popover, text-popover-foreground, 테두리, radius-md, shadow-md인 내용이 떠요. 쌓임 순서는 z-popover예요. 트리거에서 sideOffset만큼 떨어지고 collisionPadding만큼 뷰포트 가장자리를 남긴 채 반대편으로 뒤집혀요. 안은 제목, 보조 설명을 담는 Header(선택), 실제 상호작용이 있는 Body, 적용, 초기화 같은 동작을 담는 Footer(선택) 순서로 쌓일 수 있어요. Radix가 이 표면을 document.body로 포털하므로 구조도 무대 안에 담을 수 없어요. Dialog, Tooltip, Dropdown Menu와 같은 이유로 Trigger 하나만 부위로 남겨요. 열린 표면의 구조는 Usage와 Cases에서 실제로 눌러서 봐요. modal이 아니라 바깥을 눌러도 GNB를 포함해 그대로 눌려요',
+        note: '내용은 bg-popover, text-popover-foreground, 테두리, radius-md, shadow-md, z-popover',
       },
     ],
     /*
@@ -5078,6 +5168,11 @@ export const components: ComponentMeta[] = [
           '제목이 없으면 안에 무엇이 들었는지 밝히는 aria-label을 달아요',
         ],
         dont: ['PopoverContent를 이름 없이 두지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 트리거 곁에 내용이 떠요. 트리거에서 sideOffset만큼 떨어지고, collisionPadding만큼 화면 가장자리를 남긴 채 반대편으로 뒤집혀요. 안은 Header(선택), Body, Footer(선택) 순서로 쌓여요. Radix가 이 표면을 document.body로 포털해 구조도 무대에 담을 수 없어서, Trigger 하나만 부위로 남기고 열린 표면은 Usage와 Cases에서 실제로 눌러서 봐요. modal이 아니라 열려 있어도 바깥의 위 바와 버튼이 그대로 눌려요.',
       },
     ],
     usage: [
@@ -5154,29 +5249,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'give-value-when-known',
-        title: '끝을 알 수 있으면 값을 줘요',
-        body: '남은 양을 아는데도 indeterminate로 두면 기다리는 사람이 얼마나 남았는지 짐작할 수 없어요.',
+        title: 'Known progress',
+        body: '끝을 알 수 있으면 값을 줘요. 남은 양을 아는데도 indeterminate로 두면 기다리는 사람이 얼마나 남았는지 짐작할 수 없어요.',
         do: ['남은 양을 알면 value를 주어 determinate로 보여요'],
         dont: ['끝을 알 수 있는데도 indeterminate로 남겨 두지 않아요'],
       },
       {
         id: 'show-number-with-bar',
-        title: '숫자를 함께 보여요',
-        body: '막대 길이만으로는 87%인지 92%인지 읽히지 않아요.',
+        title: 'Number with bar',
+        body: '숫자를 함께 보여요. 막대 길이만으로는 87%인지 92%인지 읽히지 않아요.',
         do: ['막대 옆이나 위에 Value로 숫자를 함께 보여요'],
         dont: ['막대 길이만으로 정확한 값을 짐작하게 두지 않아요'],
       },
       {
         id: 'dont-signal-failure-by-color-alone',
-        title: '색만으로 실패를 알리지 않아요',
-        body: '빨간 막대 옆에 무엇이 실패했는지 문구를 달아요.',
+        title: 'Failure beyond color',
+        body: '색만으로 실패를 알리지 않아요. 빨간 막대 옆에 무엇이 실패했는지 문구를 달아요.',
         do: ['destructive 막대 옆에 무엇이 실패했는지 문구를 함께 둬요'],
         dont: ['색만 바꾸고 실패 사유를 문구로 남기지 않아요'],
       },
       {
         id: 'no-regression',
-        title: '되돌아가지 않아요',
-        body: '값이 줄어들면 진행이 아니라 오작동으로 읽혀요. 다시 시작한다면 0부터 새로 그려요.',
+        title: 'No going back',
+        body: '되돌아가지 않아요. 값이 줄어들면 진행이 아니라 오작동으로 읽혀요. 다시 시작한다면 0부터 새로 그려요.',
         do: ['값은 앞으로만 나아가게 해요', '다시 시작할 때는 0부터 새 Progress로 그려요'],
         dont: ['값을 줄여 뒤로 가는 모습을 보이지 않아요'],
       },
@@ -5232,7 +5327,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 side가 정한 가장자리에 붙는 컨테이너(bg-background, 테두리, shadow-lg)가 떠요. 컨테이너는 좌우에서 열리면 세로 전체를, 위아래에서 열리면 가로 전체를 채우고 반대쪽 치수만 size가 정한 max-w 또는 max-h로 제한해요. 안은 제목(text-heading-1-semibold), 본문(text-body-2-regular text-muted-foreground)이 있는 Header, 스크롤되는 Body, 오른쪽 정렬된 동작 버튼이 있는 Footer 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 항상 있어요. 쌓임 순서는 z-overlay. 컨테이너는 화면 가장자리에 붙어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 봐요',
+        note: '덮개 bg-black/50. 컨테이너 bg-background, 테두리, shadow-lg, z-overlay. 제목 text-heading-1-semibold, 본문 text-body-2-regular',
       },
     ],
     /*
@@ -5280,6 +5375,11 @@ export const components: ComponentMeta[] = [
         do: ['제목과 동작 버튼을 고정하고 본문만 세로로 스크롤되게 해요'],
         dont: ['본문이 길어질 때 컨테이너 전체가 늘어나 제목이나 버튼이 화면 밖으로 밀려나게 두지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '누르면 화면을 덮는 덮개와 side가 정한 가장자리에 붙는 컨테이너가 떠요. 좌우에서 열리면 세로 전체를, 위아래에서 열리면 가로 전체를 채우고, 반대쪽 치수만 size가 정한 max-w나 max-h로 막아요. 안은 Header, 스크롤되는 Body, 오른쪽 정렬된 동작 버튼이 있는 Footer 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 늘 있어요. 컨테이너가 화면 가장자리에 붙어 구조도 무대에 담을 수 없으므로, 나머지 부위는 Usage에서 실제로 눌러서 봐요.',
+      },
     ],
     usage: [
       { id: 'filter-panel', title: '필터 패널', note: '목록을 곁에 둔 채 여러 조건을 고르고 바로 적용해요' },
@@ -5318,29 +5418,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'match-real-content',
-        title: '실제 내용의 모양을 닮게 만들어요',
-        body: '뼈대가 실제와 다르면 내용이 도착하는 순간 화면이 튀어요. 줄 수와 폭을 맞춰요.',
+        title: 'Content shape',
+        body: '실제 내용의 모양을 닮게 만들어요. 뼈대가 실제와 다르면 내용이 도착하는 순간 화면이 튀어요. 줄 수와 폭을 맞춰요.',
         do: ['실제 내용의 줄 수와 폭에 맞춰 뼈대를 그려요'],
         dont: ['실제 내용과 다른 모양의 뼈대를 두어 내용이 도착할 때 화면을 튀게 하지 않아요'],
       },
       {
         id: 'not-for-brief-loads',
-        title: '짧게 끝나는 것에는 쓰지 않아요',
-        body: '곧 사라질 뼈대는 깜빡임으로만 보여요.',
+        title: 'Brief loads',
+        body: '짧게 끝나는 것에는 쓰지 않아요. 곧 사라질 뼈대는 깜빡임으로만 보여요.',
         do: ['오래 걸리는 로딩에만 뼈대를 써요'],
         dont: ['금방 끝나는 로딩에 뼈대를 두어 깜빡임만 남기지 않아요'],
       },
       {
         id: 'no-mixing-with-spinner',
-        title: '뼈대와 스피너를 한 화면에 섞지 않아요',
-        body: '무엇을 기다리는지 두 가지로 말하면 둘 다 흐려져요.',
+        title: 'Skeleton with Spinner',
+        body: '뼈대와 스피너를 한 화면에 섞지 않아요. 무엇을 기다리는지 두 가지로 말하면 둘 다 흐려져요.',
         do: ['한 화면에는 뼈대나 스피너 중 하나만 써요'],
         dont: ['뼈대와 스피너를 한 화면에 함께 쓰지 않아요'],
       },
       {
         id: 'announce-via-text',
-        title: '스크린 리더에는 문구로 알려요',
-        body: '뼈대 자체는 aria-hidden이고, 상태는 문구가 전해요.',
+        title: 'Screen reader text',
+        body: '스크린 리더에는 문구로 알려요. 뼈대 자체는 aria-hidden이고, 상태는 문구가 전해요.',
         do: ["role='status'를 가진 문구로 불러오는 중임을 알려요"],
         dont: ['불러오는 중이라는 사실을 문구 없이 뼈대만으로 전하려 하지 않아요'],
       },
@@ -5398,29 +5498,29 @@ export const components: ComponentMeta[] = [
     guidelines: [
       {
         id: 'pair-with-text',
-        title: '문구 없이 혼자 두지 않아요',
-        body: '스피너만으로는 무엇을 기다리는지 알 수 없어요.',
+        title: 'Paired text',
+        body: '문구 없이 혼자 두지 않아요. 스피너만으로는 무엇을 기다리는지 알 수 없어요.',
         do: ['옆이나 안에 상태를 설명하는 문구를 둬요'],
         dont: ['스피너 하나만 화면에 덩그러니 두지 않아요'],
       },
       {
         id: 'progress-or-skeleton-for-long-waits',
-        title: '오래 걸리거나 진행률을 아는 경우는 다른 컴포넌트를 써요',
-        body: '스피너는 "일하는 중"만 말할 뿐 "얼마나 남았는지"는 말하지 못해요.',
+        title: 'Long waits',
+        body: '오래 걸리거나 진행률을 아는 경우는 다른 컴포넌트를 써요. 스피너는 "일하는 중"만 말할 뿐 "얼마나 남았는지"는 말하지 못해요.',
         do: ['퍼센트를 알면 Progress를, 도착할 내용의 모양을 알면 Skeleton을 써요'],
         dont: ['오래 걸리는 로딩에 스피너만 남겨 두지 않아요'],
       },
       {
         id: 'size-matches-context',
-        title: '놓이는 자리에 맞는 크기를 써요',
-        body: '문맥보다 크거나 작으면 눈에 먼저 걸려요.',
+        title: 'Size and context',
+        body: '놓이는 자리에 맞는 크기를 써요. 문맥보다 크거나 작으면 눈에 먼저 걸려요.',
         do: ['인라인은 sm, 버튼, 단독은 default, 전체 화면은 lg를 써요'],
         dont: ['자리와 안 맞는 크기를 그대로 쓰지 않아요'],
       },
       {
         id: 'inherit-color',
-        title: '색은 스스로 정하지 않아요',
-        body: 'currentColor라 부모의 글자색을 그대로 물려받아요.',
+        title: 'Inherited color',
+        body: '색은 스스로 정하지 않아요. currentColor라 부모의 글자색을 그대로 물려받아요.',
         do: ['부모의 글자색을 그대로 물려받게 둬요'],
         dont: ['문맥과 안 맞는 고정 색을 직접 입히지 않아요'],
       },
@@ -5454,7 +5554,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'container',
         label: 'Container',
-        note: 'bg-popover, 테두리, radius-md, 쌓임 순서는 z-toast(50). variant마다 테두리, 배경 색조가 다르고 아이콘은 없어요. Toast는 항상 앱 전체에 하나뿐인 뷰포트로 Portal되어 화면 오른쪽 아래에 떠요. 이 문서의 예시는 격자마다 제자리에 보여야 하므로 문서 전용 뷰포트에 열림 상태를 고정해 두었어요. 실제 Toast는 이렇게 붙박이로 있지 않고 5초 안에 사라져요. Usage의 저장 완료만 진짜로 나타났다 사라지는 예시예요',
+        note: 'bg-popover, 테두리, radius-md, z-toast. variant마다 테두리와 배경 색조가 다르고 아이콘은 없어요',
       },
       { part: 'message', label: 'Message', note: 'text-body-2-regular. 한두 줄 안에서 끝나는 짧은 문장' },
       {
@@ -5510,6 +5610,11 @@ export const components: ComponentMeta[] = [
         do: ['삭제 직후처럼 되돌릴 수 있는 동작에만 Action을 둬요'],
         dont: ['Toast 안에 여러 동작을 나란히 두지 않아요'],
       },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: 'Toast는 앱 전체에 하나뿐인 뷰포트로 포털되어 화면 오른쪽 아래에 뜨고, 5초 안에 사라져요. 이 문서의 예시는 격자마다 제자리에 보여야 해서 문서 전용 뷰포트에 열림 상태를 고정해 두었어요. Usage의 저장 완료만 진짜로 나타났다 사라지는 예시예요.',
+      },
     ],
     usage: [
       { id: 'save-complete', title: '저장 완료', note: '성공하면 잠깐 나타났다 사라져요. 버튼을 눌러 실제로 확인해요' },
@@ -5538,17 +5643,17 @@ export const components: ComponentMeta[] = [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '말풍선을 여는 요소예요. 호버, 포커스는 물론 클릭해도 뜨고, 바깥을 클릭해야 닫혀요',
+        note: '말풍선을 여는 요소',
       },
       {
         part: 'content',
         label: 'Content',
-        note: '말풍선 몸통이에요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-body-3-regular, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
+        note: 'bg-foreground, 글자 text-background와 text-body-3-regular, 모서리 radius-md, z-popover. 테두리와 그림자는 없어요',
       },
       {
         part: 'tail',
         label: 'Tail',
-        note: '트리거 가운데를 가리키는 꼬리예요. 몸통과 같은 색으로 이음새 없이 붙고, showTail로 숨길 수 있어요',
+        note: '몸통과 같은 bg-foreground. showTail로 켜고 꺼요',
         optional: true,
       },
     ],
@@ -5590,6 +5695,11 @@ export const components: ComponentMeta[] = [
         body: 'Tooltip 글은 한 줄을 넘기지 않아요. 길어지면 본문이나 Dialog로 옮겨요.',
         do: ['한 줄로 끝나는 짧은 문구만 담아요'],
         dont: ['여러 문장을 Tooltip 안에 욱여넣지 않아요'],
+      },
+      {
+        id: 'behavior',
+        title: 'Behavior',
+        body: '꼬리는 트리거 가운데를 가리키고 몸통에 이음새 없이 붙어요. 말풍선 몸통의 자리는 placement로 정해요(Placement 절). 표 머리처럼 넘침이 잘리는 컨테이너 안에서도 잘리지 않게 Portal로 그려져요. 바탕은 라이트에서 검정, 다크에서 흰색이에요. 호버와 포커스는 물론 클릭해도 말풍선이 뜨고, 바깥을 클릭해야 닫혀요.',
       },
     ],
     usage: [

@@ -146,7 +146,7 @@ export function ColorPage() {
         ),
       )}
 
-      <DocSection title="도식">
+      <DocSection title="Diagram">
         <p className="text-muted-foreground text-body-2-regular">
           문서와 블로그의 개념 도식에 쓰는 색이에요. 상자는 선 없이 면으로만 구분하고, 면과
           글자색을 아래 세 짝에서 함께 가져와요. 파랑과 빨강의 글자는 같은 색상의 Palette

@@ -25,6 +25,8 @@
     "scripts/generate-llms-txt.ts",
     "scripts/llms-txt.ts",
     "scripts/generate-component-api.ts",
+    "scripts/component-api.ts",
+    "scripts/component-api-parity.test.ts",
     "scripts/prop-descriptions.ts",
     "api",
     "middleware.ts"

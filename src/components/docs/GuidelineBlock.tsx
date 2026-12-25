@@ -68,6 +68,8 @@ export function GuidelineBlock({
   guideline: Guideline
   renderExample?: (guidelineId: string, kind: 'do' | 'dont') => ReactNode
 }) {
+  const doExample = renderExample?.(guideline.id, 'do')
+  const dontExample = renderExample?.(guideline.id, 'dont')
   return (
     <section className="flex flex-col gap-4 md:gap-5">
       <div>
@@ -80,18 +82,16 @@ export function GuidelineBlock({
         </p>
       </div>
 
-      <div className="grid items-stretch gap-3 md:grid-cols-2 md:gap-4">
-        <Side
-          kind="do"
-          example={renderExample?.(guideline.id, 'do')}
-          rules={guideline.do ?? []}
-        />
-        <Side
-          kind="dont"
-          example={renderExample?.(guideline.id, 'dont')}
-          rules={guideline.dont ?? []}
-        />
-      </div>
+      {/*
+        * DO와 DON'T가 둘 다 비면 칸을 그리지 않는다. Behavior처럼 부위 설명에서 옮겨 온
+        * 동작 설명은 규칙이 아니라 사실이라 본문만 있다. 빈 DO, DON'T 카드는 내용이 빠진 것처럼 보인다.
+        */}
+      {(doExample || dontExample || (guideline.do ?? []).length > 0 || (guideline.dont ?? []).length > 0) && (
+        <div className="grid items-stretch gap-3 md:grid-cols-2 md:gap-4">
+          <Side kind="do" example={doExample} rules={guideline.do ?? []} />
+          <Side kind="dont" example={dontExample} rules={guideline.dont ?? []} />
+        </div>
+      )}
     </section>
   )
 }

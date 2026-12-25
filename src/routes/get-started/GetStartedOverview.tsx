@@ -1,14 +1,26 @@
 import { Link } from 'react-router'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { flattenDocs, sections } from '@/components/layout/nav-config'
-import { patternStats } from '@/data/patterns'
-import { componentStats } from '@/data/registry'
+import { componentStats, components as allComponents, type ComponentStatus } from '@/data/registry'
+import { patternStats, patterns as allPatterns } from '@/data/patterns'
 import { sectionRole } from '@/routes/get-started/section-roles'
 import { SITE_NAME, SITE_SUBTITLE } from '@/data/site'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { CodeBlock } from '@/components/ui/code-block'
 import { bundleInstallCommand } from '@/data/component-install'
+
+/*
+ * 상태 값의 뜻과 바뀌는 조건. 값 이름은 registry.ts의 ComponentStatus와 같고, 패턴도
+ * 같은 눈금을 쓴다. 개수는 표를 그릴 때 registry와 patterns에서 센다.
+ */
+const STATUS_ROWS: { value: ComponentStatus; meaning: string; next: string }[] = [
+  { value: 'draft', meaning: '구현이나 문서를 다듬는 중이에요. 이름과 속성이 바뀔 수 있어요.', next: '구현과 문서의 절이 다 채워지면 review로 올려요.' },
+  { value: 'review', meaning: '구현과 문서는 갖췄고 확인을 기다려요. 써도 되지만 속성이 바뀔 수 있어요.', next: '속성과 지침을 더 바꿀 일이 없다고 확인되면 stable로 올려요.' },
+  { value: 'stable', meaning: '이름과 속성을 지키는 단계예요. 소비 프로젝트에서 그대로 써요.', next: '바꿀 일이 생기면 Updates에 적고, 대신 쓸 것이 생기면 deprecated로 내려요.' },
+  { value: 'deprecated', meaning: '새 화면에서는 쓰지 않아요. 대신 쓸 것을 문서에 적어요.', next: '쓰는 곳이 없어지면 레지스트리에서 빼요.' },
+]
 
 export function GetStartedOverview() {
   const components = componentStats()
@@ -116,6 +128,45 @@ export function GetStartedOverview() {
             </Card>
           </li>
         </ul>
+        <p className="text-muted-foreground text-body-2-regular">
+          문서마다 제목 아래에 상태 값과 검증 여부가 함께 붙어요. 상태 값은 그 컴포넌트를 얼마나
+          믿고 써도 되는지를, 검증은 문서의 예시를 실제 화면에서 눈으로 확인했는지를 말해요. 둘은
+          따로 움직여요.
+        </p>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="상태 값의 뜻과 바뀌는 조건">
+            <TableHeader>
+              <TableRow>
+                <TableHead>값</TableHead>
+                <TableHead>뜻</TableHead>
+                <TableHead>바뀌는 조건</TableHead>
+                <TableHead numeric>컴포넌트</TableHead>
+                <TableHead numeric>패턴</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {STATUS_ROWS.map((row) => (
+                <TableRow key={row.value}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold">
+                    <code className="text-body-3-regular font-mono">{row.value}</code>
+                  </TableHead>
+                  <TableCell className="min-w-48 whitespace-normal">{row.meaning}</TableCell>
+                  <TableCell className="text-muted-foreground min-w-48 whitespace-normal">{row.next}</TableCell>
+                  <TableCell numeric>{allComponents.filter((c) => c.status === row.value).length}</TableCell>
+                  <TableCell numeric>{allPatterns.filter((p) => p.status === row.value).length}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
+        <p className="text-muted-foreground text-body-2-regular">
+          검증 완료는 문서의 Anatomy, Properties, 예시를 브라우저에서 라이트와 다크로 열어 화면과
+          글이 맞는지 눈으로 확인했다는 뜻이에요. 검증 필요는 아직 그 확인을 하지 않았다는 뜻이라,
+          stable이어도 문서의 예시가 실제 화면과 조금 다를 수 있어요. 확인을 마치면 검증 완료로
+          바꾸고, 컴포넌트나 문서가 크게 바뀌면 다시 검증 필요로 돌려요. 지금 컴포넌트{' '}
+          {components.total}개 중 {components.verified}개, 패턴 {patterns.total}개 중{' '}
+          {patterns.verified}개가 검증 완료예요.
+        </p>
       </DocSection>
     </DocPage>
   )
