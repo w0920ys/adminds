@@ -1,6 +1,6 @@
 // createBrowserRouter는 여기서 호출하지 않는다. 라우트 목록만 두어 테스트가 DOM 없이 import할 수 있게 한다.
 import type { RouteObject } from 'react-router'
-import { AppShell } from '@/components/layout/AppShell'
+import { SiteLayout } from '@/components/layout/SiteLayout'
 import { Placeholder } from '@/routes/Placeholder'
 import { UpdatesPage } from '@/routes/UpdatesPage'
 import { AccordionPage } from '@/routes/components/AccordionPage'
@@ -90,7 +90,7 @@ import { PatternsOverview } from '@/routes/patterns/PatternsOverview'
 export const routes: RouteObject[] = [
   {
     path: '/',
-    element: <AppShell />,
+    element: <SiteLayout />,
     children: [
       { index: true, element: <GetStartedOverview /> },
       { path: 'get-started/install', element: <InstallPage /> },

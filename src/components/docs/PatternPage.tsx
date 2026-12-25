@@ -35,7 +35,7 @@ function StructureList({ steps }: { steps: PatternStructureStep[] }) {
                   <Link
                     key={id}
                     to={`/components/${id}`}
-                    className="hover:bg-accent text-muted-foreground rounded border px-1.5 py-0.5 text-caption-1-regular"
+                    className="hover:bg-muted text-muted-foreground rounded border px-1.5 py-0.5 text-caption-1-regular"
                   >
                     {/* id가 registry에 실재하는지는 patterns.test.ts가 지킨다 */}
                     {getComponent(id)?.name ?? id}

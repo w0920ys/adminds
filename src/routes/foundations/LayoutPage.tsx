@@ -17,9 +17,9 @@ const BREAKPOINTS = [
 ]
 
 /*
- * 이 문서 사이트 자신도 App Shell 소비자다 — layout/AppShell.tsx가 쓰는
- * LNB(Lnb.tsx, md:w-60=240px)도 ui/app-shell.tsx의 LNB(md:w-56=224px)와
- * 같은 이유로 md부터 콘텐츠 실폭을 줄인다. 그래서 GRID_RECIPES는 이
+ * 이 문서 사이트 자신도 App Shell 소비자다. layout/SiteLayout.tsx가
+ * ui/app-shell.tsx의 header 배치를 그대로 쓰므로, 왼쪽 메뉴(md:w-56=224px)가
+ * 소비 프로젝트와 같은 이유로 md부터 콘텐츠 실폭을 줄인다. 그래서 GRID_RECIPES는 이
  * 사이트 자신의 카드 목록(DoDont·ExampleList·ComponentsIndex 등)과
  * 설치형 App Shell을 쓰는 소비 프로젝트(momeokji-admin) 양쪽에 같은
  * 이름으로 적용된다 — 하나의 규칙이지 두 개가 아니다. spans의 합은
@@ -165,7 +165,8 @@ export function LayoutPage() {
       <DocSection title="Content width">
         <p className="text-muted-foreground text-body-2-regular">
           페이지 콘텐츠 영역의 폭과 본문 줄 길이는 서로 다른 값을 써요. 화면 전체를 쓰는
-          콘텐츠 영역은 <code className="text-body-3-regular font-mono">AppShell</code>이 정해요.
+          콘텐츠 영역은 <code className="text-body-3-regular font-mono">App Shell</code>의 header 배치가 본문 칸
+          안에 세우는 페이지 줄이 정해요.
         </p>
         <div className="rounded-lg border p-4">
           <code className="text-body-3-regular font-mono">
@@ -173,7 +174,7 @@ export function LayoutPage() {
           </code>
         </div>
         <p className="text-muted-foreground text-body-2-regular">
-          본문+TOC 두 컬럼을 합쳐 <code className="text-body-3-regular font-mono">max-w-6xl</code>(1152px)이에요.
+          본문과 aside(목차) 두 칸을 합쳐 <code className="text-body-3-regular font-mono">max-w-6xl</code>(1152px)이에요.
           같은 자리에서 안쪽 여백도 화면 폭에 따라{' '}
           <code className="text-body-3-regular font-mono">px-5 py-8</code>에서 <code className="text-body-3-regular font-mono">sm:px-8 py-10</code>,{' '}
           <code className="text-body-3-regular font-mono">md:px-10 py-12</code> 순으로 늘어나요.
@@ -193,8 +194,8 @@ export function LayoutPage() {
           <code className="text-body-3-regular font-mono">ui/app-shell.tsx</code>)을 쓰는 소비 프로젝트의 어드민
           화면뿐 아니라, 이 문서 사이트 자신(<code className="text-body-3-regular font-mono">DoDont</code>,{' '}
           <code className="text-body-3-regular font-mono">ExampleList</code>, <code className="text-body-3-regular font-mono">ComponentsIndex</code>{' '}
-          등)도 같은 recipe로 지어요. 이 사이트도 <code className="text-body-3-regular font-mono">layout/AppShell.tsx</code>의
-          LNB가 md부터 콘텐츠 실폭을 줄이는 같은 구조이기 때문이에요. 다른 건 카드의 무게뿐이에요. 무거운 카드(차트, 표)는 recipe가 <code className="text-body-3-regular font-mono">lg</code>에서 트리거되고,
+          등)도 같은 recipe로 지어요. 이 사이트의 틀도 <code className="text-body-3-regular font-mono">App Shell</code>의 header 배치라, 왼쪽
+          메뉴가 md부터 콘텐츠 실폭을 줄이는 같은 구조이기 때문이에요. 다른 건 카드의 무게뿐이에요. 무거운 카드(차트, 표)는 recipe가 <code className="text-body-3-regular font-mono">lg</code>에서 트리거되고,
           가벼운 카드(숫자, 짧은 목록)는 <code className="text-body-3-regular font-mono">sm</code>에서 이미 트리거돼요.
         </p>
 
@@ -223,9 +224,8 @@ export function LayoutPage() {
         <p className="text-muted-foreground text-body-2-regular">
           모바일은 1칸, <code className="text-body-3-regular font-mono">sm</code>(640px)은 2칸, <code className="text-body-3-regular font-mono">lg</code>
           (1024px)은 진짜 12칸이에요. <code className="text-body-3-regular font-mono">md</code>(768px)에 별도 단계를 두지
-          않는 이유는 LNB(설치형 <code className="text-body-3-regular font-mono">App Shell</code>이든 이 문서 사이트 자신의{' '}
-          <code className="text-body-3-regular font-mono">layout/AppShell.tsx</code>든)가 md부터 폭을 항상 고정으로 가져가기
-          때문이에요. 뷰포트가 넓어져도 콘텐츠 실폭은 그만큼 못 늘어나요:
+          않는 이유는 <code className="text-body-3-regular font-mono">App Shell</code>의 왼쪽 메뉴가 sidebar 배치든 header 배치든 md부터
+          폭을 항상 고정(224px)으로 가져가기 때문이에요. 뷰포트가 넓어져도 콘텐츠 실폭은 그만큼 못 늘어나요:
         </p>
         <BreakpointStrip />
 

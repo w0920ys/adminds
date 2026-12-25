@@ -40,7 +40,7 @@ export function CopyValue({ value, className }: { value: string; className?: str
       onClick={copy}
       aria-label={label}
       className={cn(
-        'group hover:bg-accent flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left',
+        'group hover:bg-muted flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left',
         className,
       )}
     >

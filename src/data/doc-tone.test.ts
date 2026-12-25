@@ -12,7 +12,7 @@ import releases from './releases.ts?raw'
 
 /*
  * 문서 사이트의 글은 해요체로 쓰고, 가운뎃점, 줄표, 화살표, 원문자를 쓰지 않는다
- * (Writing 문서의 '이 문서 사이트의 말투'와 Notation). 문서 데이터 파일의 한글
+ * (Writing 문서의 Site voice와 Notation). 문서 데이터 파일의 한글
  * 문자열과 llms.txt를 읽어 어긋난 문장을 찾는다.
  *
  * 문자열 안에서 따옴표나 백틱으로 감싼 부분은 제품 문구, 코드, 값 표기라 건너뛴다.

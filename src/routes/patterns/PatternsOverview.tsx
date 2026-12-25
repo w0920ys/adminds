@@ -34,7 +34,7 @@ export function PatternsOverview() {
             <li key={pattern.id} className="h-full">
               <Link
                 to={`/patterns/${pattern.id}`}
-                className="hover:bg-accent/50 flex h-full flex-col rounded-lg border p-4"
+                className="bg-card hover:bg-accent/50 flex h-full flex-col rounded-lg p-4"
               >
                 <strong className="text-body-2-semibold">{pattern.name}</strong>
                 <p className="text-muted-foreground mt-1 line-clamp-2 text-caption-1-regular">{pattern.purpose}</p>

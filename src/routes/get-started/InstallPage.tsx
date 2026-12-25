@@ -115,7 +115,7 @@ export function InstallPage() {
         {componentsByCategory().map(({ category, items }) => (
           <div key={category} className="flex flex-col gap-2">
             <h3 className="text-body-3-semibold">{categoryLabel[category]}</h3>
-            <ul className="divide-y rounded-lg border">
+            <ul className="bg-card divide-y rounded-lg">
               {items.map((meta) => (
                 <li key={meta.id}>
                   <Link to={`/components/${meta.id}`} className="hover:bg-accent/50 flex flex-col gap-0.5 p-3">

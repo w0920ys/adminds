@@ -2210,9 +2210,22 @@ export const components: ComponentMeta[] = [
     status: 'stable',
     addedIn: 'v0.21.0',
     changedIn: 'v0.32.0',
-    purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이에요. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀌어요. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 써요.',
+    purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이에요. md 이상은 고정 사이드바, 그 아래는 상단 바와 햄버거 버튼으로 여는 Sheet 메뉴로 바뀌어요. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 써요. 위 바에 큰 갈래를 두고 오른쪽에 목차 자리를 두는 header 배치도 있어요.',
     anatomy: [],
     properties: [
+      {
+        name: 'layout',
+        title: 'Layout',
+        description: '로고와 메뉴를 어디에 세울지 정해요. 갈래가 하나면 sidebar, 갈래가 여럿이고 갈래마다 메뉴가 길면 header를 써요.',
+        display: 'row',
+        options: [
+          { value: 'sidebar', note: '기본. 로고, 메뉴, 전역 동작이 왼쪽 사이드바 한 줄기에 서요' },
+          {
+            value: 'header',
+            note: '위 바에 로고, 큰 갈래(topNav), 전역 동작을 두고, 왼쪽에는 지금 갈래의 메뉴만, 본문 오른쪽에는 aside(목차 자리)를 둬요. 좁은 화면에서도 위 바는 그대로 서고 본문만 굴러요',
+          },
+        ],
+      },
       {
         name: 'nav',
         title: 'Nav',
@@ -2250,9 +2263,21 @@ export const components: ComponentMeta[] = [
         do: ['모바일은 햄버거 버튼으로 Sheet를 열어 사이드바와 같은 세로 목록을 보여요'],
         dont: ['nav 항목을 상단에 가로 스크롤 pill로 나열하지 않아요'],
       },
+      {
+        id: 'layers-without-lines',
+        title: '틀의 층은 면으로 갈라요',
+        body: '두 배치 모두 바탕은 canvas, 사이드바와 위 바는 구획이라 card 면으로 얹어요. 라이트와 다크 모두 위 층일수록 밝아 면의 밝기만으로 갈리므로, 사이드바 오른쪽 선과 위 바 아래 선을 두지 않아요. 본문의 길잡이(목차)는 aside에 두어 같은 바탕 위에 놓아요.',
+        do: ['틀을 가르는 일은 App Shell의 면에 맡기고, 본문 안 구획은 Card surface로 얹어요'],
+        dont: ['사이드바나 위 바에 border를 다시 그어 층을 가르지 않아요'],
+      },
     ],
     usage: [
       { id: 'admin-dashboard-shell', title: '어드민 대시보드 전체 레이아웃', note: '사이드바 내비 + 우측 컨텐츠로 어드민 화면 전체를 감싸요' },
+      {
+        id: 'docs-site-shell',
+        title: '갈래가 여럿인 화면',
+        note: "layout=\"header\"로 위 바에 큰 갈래를 두고, 왼쪽에는 지금 갈래의 메뉴를 둬요. 지금 보는 이 문서 사이트의 틀이 이 배치예요. 본문 오른쪽 목차는 aside로 넣고 xl 이상에서만 보여요",
+      },
     ],
     cases: [
       { id: 'no-nav', title: 'nav가 없는 경우', note: '사이드바의 nav 영역을 생략하고 actions를 하단에 고정해요' },
@@ -2261,6 +2286,16 @@ export const components: ComponentMeta[] = [
         id: 'grouped-nav',
         title: '메뉴 묶음',
         note: "nav에 { id, label, items }인 묶음을 넣어요. 지금 화면(activeId)이 든 묶음은 펼친 채 시작하고, 나머지는 제목을 눌러 펼쳐요. 펼친 묶음을 부모가 쥐려면 openGroups와 onOpenGroupsChange를 줘요",
+      },
+      {
+        id: 'mobile-drawer-sections',
+        title: '좁은 화면의 메뉴 서랍(header 배치)',
+        note: '위 바의 햄버거 버튼으로 화면 폭을 다 채우는 서랍을 열어요. 지금 갈래의 메뉴가 먼저 보이고, 뒤로 가면 큰 갈래 목록이 나와요. 다른 갈래를 눌러도 이동하지 않고 그 갈래의 메뉴를 먼저 펼쳐요. 서랍을 열면 지금 항목이 보이게 목록을 굴려요',
+      },
+      {
+        id: 'links-and-badges',
+        title: '링크 항목과 표시',
+        note: '항목에 href를 주면 링크가 되어 새 탭으로 열기가 살아 있어요. 그냥 누르면 onNavigate로 라우터가 옮겨요. badge로 이름 끝에 새 소식 점 같은 짧은 표시를 붙이고, children으로 접지 않는 하위 항목을 한 칸 들여 둬요',
       },
       {
         id: 'long-labels',

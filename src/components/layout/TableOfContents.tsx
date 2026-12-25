@@ -167,13 +167,13 @@ function TocLink({ heading, active, onNavigate }: { heading: Heading; active: bo
   )
 }
 
-/** 넓은 화면(xl 이상)에서 본문 오른쪽에 붙는 목차 */
+/** 넓은 화면(xl 이상)에서 본문 오른쪽에 붙는 목차. App Shell의 aside 칸에 놓이고, 보이는 폭은 그 칸이 정한다 */
 export function TableOfContents() {
   const { headings, active } = useContext(TocContext)
   if (headings.length < 2) return null
 
   return (
-    <nav aria-label="이 문서의 목차" className="sticky top-8 hidden h-fit w-56 shrink-0 self-start xl:block">
+    <nav aria-label="이 문서의 목차" className="sticky top-8 h-fit">
       {/*
         * 목차 항목은 메뉴 항목과 같은 Label 2 Medium(text-14)이고, 목록 이름은
         * 메뉴 묶음 이름과 같은 Caption 1 Regular다. 본문과 같은 크기면 오른쪽

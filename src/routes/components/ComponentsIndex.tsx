@@ -34,7 +34,7 @@ export function ComponentsIndex() {
               <li key={meta.id} className="h-full">
                 <Link
                   to={`/components/${meta.id}`}
-                  className="hover:bg-accent/50 flex h-full flex-col rounded-lg border p-4"
+                  className="bg-card hover:bg-accent/50 flex h-full flex-col rounded-lg p-4"
                 >
                   <strong className="text-body-2-semibold">{meta.name}</strong>
                   <p className="text-muted-foreground mt-1 line-clamp-2 text-caption-1-regular">{meta.purpose}</p>

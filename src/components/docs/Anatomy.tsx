@@ -261,7 +261,7 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
                 aria-pressed={isActive}
                 className={cn(
                   'flex w-full items-start gap-2 rounded-md p-3 text-left',
-                  isActive ? 'bg-accent' : 'hover:bg-accent/50',
+                  isActive ? 'bg-card' : 'hover:bg-card/60',
                 )}
               >
                 <span

@@ -1,13 +1,19 @@
-import { useEffect, useState } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { useEffect, useMemo } from 'react'
+import { Outlet, useLocation, useNavigate } from 'react-router'
 import { DocFooterNav } from '@/components/layout/DocFooterNav'
 import { documentDescription, documentTitle } from '@/components/layout/document-head'
-import { Gnb } from '@/components/layout/Gnb'
-import { Lnb } from '@/components/layout/Lnb'
+import type { NavSection } from '@/components/layout/nav-config'
+import { findSection, UPDATE_DOT_SECTION_IDS } from '@/components/layout/nav-config'
+import { SiteActions, SiteBrand } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
+import { sectionShellNav, siteTopNav, type DocBadge } from '@/components/layout/site-nav'
 import { TableOfContents, TocProvider } from '@/components/layout/TableOfContents'
+import { UpdateDot } from '@/components/layout/UpdateDot'
+import { AppShell } from '@/components/ui/app-shell'
 import { ToastProvider, ToastViewport } from '@/components/ui/toast'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { currentRelease } from '@/data/releases'
+import { isUpdatedInRelease } from '@/lib/freshness'
 import { scrollRoot } from '@/lib/scroll'
 
 /*
@@ -26,9 +32,26 @@ const TOOLTIP_DELAY_MS = 300
  */
 const TOAST_DURATION_MS = 5000
 
-export function AppShell() {
-  const [lnbOpen, setLnbOpen] = useState(false)
+/*
+ * 이번 릴리스에서 바뀐 문서에 붙이는 점. 세 섹션(foundations, components, patterns)에서만
+ * 보인다. 나머지 섹션은 점을 붙이지 않는다.
+ */
+function updateDotFor(section: NavSection): DocBadge | undefined {
+  if (!UPDATE_DOT_SECTION_IDS.has(section.id)) return undefined
+  return (doc) => (isUpdatedInRelease(doc.updatedAt, currentRelease.publishedAt) ? <UpdateDot /> : null)
+}
+
+/*
+ * 이 문서 사이트의 틀. adminds App Shell의 header 배치를 그대로 쓴다. 위 바에
+ * 로고, 섹션, 검색과 테마 전환을 두고, 왼쪽에는 지금 섹션의 문서 목록을, 오른쪽
+ * aside에는 목차를 둔다. 좁은 화면의 메뉴 서랍과 섹션 미리보기도 App Shell이 맡는다.
+ */
+export function SiteLayout() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const section = findSection(pathname)
+  const topNav = useMemo(() => siteTopNav(updateDotFor), [])
+  const nav = useMemo(() => sectionShellNav(section, updateDotFor(section)), [section])
 
   /*
    * 이 화면은 셸이 화면 높이에 고정되고 main만 스크롤한다. 문서는 스크롤 면이 아니다.
@@ -73,34 +96,27 @@ export function AppShell() {
   return (
     <TooltipProvider delayDuration={TOOLTIP_DELAY_MS}>
       <ToastProvider duration={TOAST_DURATION_MS}>
-        <div className="bg-background text-foreground flex h-dvh flex-col">
-          <Gnb onMenuClick={() => setLnbOpen(true)} />
-          <div className="flex min-h-0 flex-1">
-            <Lnb open={lnbOpen} onClose={() => setLnbOpen(false)} />
-            {/*
-              * relative가 필요하다. sr-only는 position:absolute인데, 조상 중에
-              * 위치를 잡은 것이 없으면 담는 상자가 문서 전체가 되어 main의
-              * overflow에 잘리지 않는다. 그러면 화면 밖 문서 좌표에 놓인 채로
-              * 문서에 스크롤 여지를 만든다 — Button 문서에서 재보니 html의
-              * scrollHeight가 812이 아니라 7085였고, html·body에 overflow:hidden을
-              * 걸어 뒀는데도 window.scrollTo(0, 600)이 실제로 먹었다.
-              * main이 담는 상자가 되면 그 여지가 사라진다(재보니 812로 돌아온다).
-              */}
-            <main className="scrollbar-none relative min-w-0 flex-1 overflow-y-auto px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12">
-              <TocProvider>
-                <div className="mx-auto flex max-w-6xl gap-10">
-                  <div className="min-w-0 flex-1">
-                    <Outlet />
-                    <DocFooterNav />
-                    <SiteFooter />
-                  </div>
-                  <TableOfContents />
-                </div>
-              </TocProvider>
-            </main>
-          </div>
-          <ToastViewport />
-        </div>
+        <TocProvider>
+          <AppShell
+            layout="header"
+            brand={<SiteBrand />}
+            topNav={topNav}
+            activeTopId={section.id}
+            nav={nav}
+            navLabel={section.label}
+            activeId={pathname}
+            onNavigate={(id, href) => navigate(href ?? id)}
+            actions={<SiteActions />}
+            aside={<TableOfContents />}
+            /* 셸이 svh로 높이를 잡는다. 주소창이 줄어드는 모바일에서도 위 바가 밀리지 않게 dvh로 덮는다 */
+            className="h-dvh"
+          >
+            <Outlet />
+            <DocFooterNav />
+            <SiteFooter />
+          </AppShell>
+        </TocProvider>
+        <ToastViewport />
       </ToastProvider>
     </TooltipProvider>
   )

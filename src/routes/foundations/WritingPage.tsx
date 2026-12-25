@@ -167,7 +167,7 @@ export function WritingPage() {
         </ul>
       </DocSection>
 
-      <DocSection title="이 문서 사이트의 말투">
+      <DocSection title="Site voice">
         <p className="text-muted-foreground text-body-2-regular">
           이 문서 사이트가 읽는 사람에게 하는 말은 해요체로 써요. 제품 화면에 들어갈 문구는 아래
           Notation의 문체(합니다체)를 따르므로, 두 말투가 한 문서 안에 함께 있어도 섞인 것이 아니에요.
