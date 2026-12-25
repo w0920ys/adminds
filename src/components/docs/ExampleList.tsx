@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import type { Example } from '@/data/registry'
+import { cn } from '@/lib/utils'
 
 export function ExampleList({
   examples,
@@ -21,7 +22,7 @@ export function ExampleList({
       {examples.map((example) => {
         const node = renderExample?.(example.id)
         return (
-          <li key={example.id} className="flex min-w-0 flex-col gap-3">
+          <li key={example.id} className={cn('flex min-w-0 flex-col gap-3', example.wide && 'sm:col-span-2')}>
             <div>
               <strong className="text-body-2-semibold">{example.title}</strong>
               {/* 예시의 설명은 한 문장짜리 읽는 글이라 캡션(text-12)이 아니라 본문 크기로 둔다 */}

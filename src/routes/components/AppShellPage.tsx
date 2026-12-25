@@ -152,11 +152,31 @@ const TOP_NAV: AppShellTopNavItem[] = [
   },
 ]
 
+/* aside 칸에 두는 목차 자리. 데모 본문에는 제목 요소가 없어 목록을 직접 적는다 */
+function DemoAside() {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-muted-foreground text-caption-1-regular">Contents</p>
+      {['요약', '주문 목록', '처리 기록'].map((item, i) => (
+        <p
+          key={item}
+          className={cn(
+            'border-l py-1 pl-3 text-label-2-medium',
+            i === 0 ? 'border-foreground text-foreground' : 'text-muted-foreground',
+          )}
+        >
+          {item}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 /*
  * header 배치 데모. 실제 화면에서는 className을 비워 화면 높이(h-svh)를 채운다.
  * 여기서는 h-[420px]로 덮어 문서 안 한 상자에 가둔다.
  */
-function HeaderLayoutDemo() {
+function HeaderLayoutDemo({ withAside = false }: { withAside?: boolean }) {
   const [activeTopId, setActiveTopId] = useState('operations')
   const [activeId, setActiveId] = useState('expert-settlement')
   const top = TOP_NAV.find((item) => item.id === activeTopId) ?? TOP_NAV[0]
@@ -187,6 +207,7 @@ function HeaderLayoutDemo() {
           로그아웃
         </Button>
       }
+      aside={withAside ? <DemoAside /> : undefined}
       className="h-[420px] w-full overflow-hidden rounded-lg border"
     >
       <DemoContent label={activeLabel} compact />
@@ -320,9 +341,9 @@ function renderExample(exampleId: string): ReactNode {
     case 'grouped-nav':
       return <AppShellDemo nav={GROUPED_NAV} initialActiveId="expert-settlement" briefContent />
 
-    /* 반 폭 칸에서는 왼쪽 메뉴만으로 본문이 사라진다. 배치는 Properties의 Layout과 이 사이트의 틀이 보인다 */
+    /* 반 폭 칸에서는 왼쪽 메뉴만으로 본문이 사라져서 이 예시는 두 칸을 다 쓴다(wide) */
     case 'docs-site-shell':
-      return null
+      return <HeaderLayoutDemo withAside />
 
     case 'links-and-badges':
       return <AppShellDemo nav={LINK_NAV} initialActiveId="refunds" briefContent />

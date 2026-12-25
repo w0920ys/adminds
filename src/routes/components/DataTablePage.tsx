@@ -484,12 +484,6 @@ function LoadErrorExample() {
 
 function renderExample(exampleId: string): ReactNode {
   switch (exampleId) {
-    /*
-     * user-list·order-history에는 예시를 두지 않는다. 사람과 주문은 이
-     * 저장소가 가진 자료가 아니라 손으로 지어내야 하는 자료이고, 손으로 적은
-     * 행은 낡는다. 두 항목이 말하는 모양(Avatar·Badge·numeric 정렬)은 Table
-     * 문서가 같은 이름의 예시로 이미 보이고 있다.
-     */
     case 'log':
       return (
         <DataTable

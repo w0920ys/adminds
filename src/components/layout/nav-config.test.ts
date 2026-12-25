@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DocLink } from '@/components/layout/nav-config'
+import { patterns } from '@/data/patterns'
+import { components } from '@/data/registry'
 import {
   docOrder,
   findAdjacent,
@@ -7,8 +9,10 @@ import {
   findSection,
   flattenDocs,
   isGroup,
+  sectionCounts,
   sections,
   topLevelDocs,
+  totalDocCount,
 } from '@/components/layout/nav-config'
 
 describe('sections', () => {
@@ -263,5 +267,26 @@ describe('Patterns 목록', () => {
     for (const doc of topLevelDocs(section.items)) {
       expect(doc.summary, doc.to).toBeTruthy()
     }
+  })
+})
+
+/*
+ * 첫 화면의 Status 카드, 섹션 카드, 설치 안내 문장은 같은 대상을 센다. 카드는 nav-config의
+ * sectionCounts에서, 문장과 검증 수는 registry와 patterns에서 센다. 두 원천이 갈라지면
+ * 첫 화면에 서로 다른 숫자가 나란히 서므로 여기서 묶어 둔다.
+ */
+describe('sectionCounts', () => {
+  const sectionOf = (id: string) => sections.find((section) => section.id === id)!
+
+  it('Components 섹션의 Overview를 뺀 문서 수가 레지스트리의 컴포넌트 수와 같다', () => {
+    expect(sectionCounts(sectionOf('components')).subjects).toBe(components.length)
+  })
+
+  it('Patterns 섹션의 Overview를 뺀 문서 수가 패턴 수와 같다', () => {
+    expect(sectionCounts(sectionOf('patterns')).subjects).toBe(patterns.length)
+  })
+
+  it('문서 총수는 섹션별 문서 수의 합이고 docOrder의 길이와 같다', () => {
+    expect(totalDocCount()).toBe(docOrder.length)
   })
 })

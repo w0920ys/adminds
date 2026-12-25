@@ -76,6 +76,8 @@ export type Example = {
   id: string
   title: string
   note: string
+  /** 켜면 Usage, Cases 격자의 두 칸을 다 쓴다. 화면 틀처럼 반 폭에서는 내용이 사라지는 예시에만 쓴다 */
+  wide?: boolean
 }
 
 /** 코드에서 쓰는 prop 하나. Properties의 디자인 축과 달리 실제 타입과 기본값을 적는다 */
@@ -138,9 +140,9 @@ export const components: ComponentMeta[] = [
     purpose: '사용자가 즉시 실행할 수 있는 동작을 나타내요. 페이지 이동은 링크를 써요.',
     anatomy: [
       { part: 'container', label: 'Container', note: '높이는 size 토큰, 모서리는 radius-md' },
-      { part: 'prefix-icon', label: 'Prefix Icon', note: '16×16, 라벨과 8px 간격', optional: true },
+      { part: 'prefix-icon', label: 'Prefix Icon', note: '아이콘 size-4, 라벨과 gap-2(sm은 gap-1.5)', optional: true },
       { part: 'label', label: 'Label', note: 'text-label-1-medium' },
-      { part: 'suffix-icon', label: 'Suffix Icon', note: '16×16, 라벨과 8px 간격', optional: true },
+      { part: 'suffix-icon', label: 'Suffix Icon', note: '아이콘 size-4, 라벨과 gap-2(sm은 gap-1.5)', optional: true },
     ],
     properties: [
       {
@@ -563,7 +565,7 @@ export const components: ComponentMeta[] = [
         label: 'Container',
         note: '높이는 Button과 같은 control 토큰, 모서리는 radius-md, 켜지면 bg-accent',
       },
-      { part: 'icon', label: 'Icon', note: '16×16, 라벨과 8px 간격', optional: true },
+      { part: 'icon', label: 'Icon', note: '아이콘 size-4, 라벨과 gap-2', optional: true },
       { part: 'label', label: 'Label', note: 'text-label-1-medium', optional: true },
       {
         part: 'group-container',
@@ -2330,12 +2332,18 @@ export const components: ComponentMeta[] = [
         do: ['틀을 가르는 일은 App Shell의 면에 맡기고, 본문 안 구획은 Card surface로 얹어요'],
         dont: ['사이드바나 위 바에 border를 다시 그어 층을 가르지 않아요'],
       },
+      {
+        id: 'mobile-drawer',
+        title: 'Header drawer',
+        body: 'header 배치에서는 위 바의 햄버거 버튼으로 화면 폭을 다 채우는 서랍을 열어요. 지금 갈래의 메뉴가 먼저 보이고, 뒤로 가면 큰 갈래 목록이 나와요. 다른 갈래를 눌러도 이동하지 않고 그 갈래의 메뉴를 먼저 펼쳐요. 서랍을 열면 지금 항목이 보이게 목록을 굴려요. 서랍은 화면 폭으로 바뀌는 배치라 문서 안 상자에서는 보일 수 없고, 이 문서 사이트를 좁은 화면에서 열면 그대로 볼 수 있어요.',
+      },
     ],
     usage: [
       { id: 'admin-dashboard-shell', title: '어드민 대시보드 전체 레이아웃', note: '사이드바 내비 + 우측 컨텐츠로 어드민 화면 전체를 감싸요' },
       {
         id: 'docs-site-shell',
         title: '갈래가 여럿인 화면',
+        wide: true,
         note: "layout=\"header\"로 위 바에 큰 갈래를 두고, 왼쪽에는 지금 갈래의 메뉴를 둬요. 지금 보는 이 문서 사이트의 틀이 이 배치예요. 본문 오른쪽 목차는 aside로 넣고 xl 이상에서만 보여요",
       },
     ],
@@ -2346,11 +2354,6 @@ export const components: ComponentMeta[] = [
         id: 'grouped-nav',
         title: '메뉴 묶음',
         note: "nav에 { id, label, items }인 묶음을 넣어요. 지금 화면(activeId)이 든 묶음은 펼친 채 시작하고, 나머지는 제목을 눌러 펼쳐요. 펼친 묶음을 부모가 쥐려면 openGroups와 onOpenGroupsChange를 줘요",
-      },
-      {
-        id: 'mobile-drawer-sections',
-        title: '좁은 화면의 메뉴 서랍(header 배치)',
-        note: '위 바의 햄버거 버튼으로 화면 폭을 다 채우는 서랍을 열어요. 지금 갈래의 메뉴가 먼저 보이고, 뒤로 가면 큰 갈래 목록이 나와요. 다른 갈래를 눌러도 이동하지 않고 그 갈래의 메뉴를 먼저 펼쳐요. 서랍을 열면 지금 항목이 보이게 목록을 굴려요',
       },
       {
         id: 'links-and-badges',
@@ -3629,14 +3632,15 @@ export const components: ComponentMeta[] = [
         title: 'Behavior',
         body: '머리 체크박스는 지금 페이지의 행만 선택하거나 해제하고, 다른 페이지에서 고른 것은 건드리지 않아요. 지금 페이지에 행이 없으면 disabled돼요. 정렬 머리를 누르면 정렬 없음, 오름차순, 내림차순, 정렬 없음 순으로 돌아요. 정렬 기준을 바꾸면 페이지도 1로 돌아가요. button은 흐름 안에 있어 머리 글자가 열 폭을 잡아요. 정렬되지 않은 열에서도 방향 아이콘 자리는 남고 opacity만 0이 돼요. 누를 때마다 머리 너비가 바뀌어 표가 튀는 것을 막아요. 행 체크박스의 이름은 첫 열의 글자에 숨긴 "행 선택" 문구를 이어 지어요. 첫 열이 아바타나 아이콘처럼 글자가 없는 표에서도 이름 없는 컨트롤이 되지 않아요. 바닥 줄은 전체 건수와 페이지당 건수, 처음, 이전, 쪽 번호, 다음, 마지막 버튼을 보여요. unit으로 건수의 단위를 바꿔요. 불러오는 중에는 내용을 비우고 자리만 예약하고, 불러오지 못했을 때는 두지 않아요.',
       },
+      {
+        id: 'column-patterns',
+        title: 'Column patterns',
+        body: '사람을 늘어놓는 표는 이름 옆에 Avatar, 상태 칸에 Badge를 써요. 이름 열에 sortValue를 주면 가나다순으로 정렬할 수 있어요. 금액을 담는 표는 금액 열을 numeric으로 오른쪽 정렬하고, 상태는 Badge로 보여요. 두 모양의 예시는 Table 문서의 사용자 목록과 주문 내역에 있어요.',
+        do: ['금액, 건수처럼 자릿수를 견주는 열은 numeric으로 오른쪽 정렬해요', '상태는 Badge로 글자와 색을 함께 보여요'],
+        dont: ['금액 열을 왼쪽 정렬해 자릿수가 흩어지게 두지 않아요', '상태를 글자 색만으로 가르지 않아요'],
+      },
     ],
     usage: [
-      {
-        id: 'user-list',
-        title: '사용자 목록',
-        note: '이름 옆에 Avatar, 상태 칸에 Badge를 써요. 이름 열에 sortValue를 주면 가나다순으로 정렬할 수 있어요',
-      },
-      { id: 'order-history', title: '주문 내역', note: '금액 열은 numeric으로 오른쪽 정렬하고, 상태는 Badge로 보여요' },
       { id: 'log', title: '로그', note: '시간순으로 쌓이는 단순한 표. perPage를 크게 두어 스크롤보다 페이지 이동을 줄여요' },
       {
         id: 'bulk-selection',
@@ -3999,6 +4003,11 @@ export const components: ComponentMeta[] = [
         do: ['필요한 조합을 actions에 그대로 꽂아요'],
         dont: ['특정 액션 UI를 가정한 로직을 PageHeader 안에 넣지 않아요'],
       },
+      {
+        id: 'narrow-screens',
+        title: 'Narrow screens',
+        body: 'sm 미만에서는 제목과 actions가 세로로 쌓여요. 화면 폭에 따라 바뀌는 배치라 문서 안 상자에서는 보일 수 없고, 브라우저 폭을 좁히면 볼 수 있어요.',
+      },
     ],
     usage: [
       { id: 'list-page-title', title: '목록 페이지 제목', note: '제목과 함께 기간 선택 Tabs를 오른쪽에 둬요' },
@@ -4006,7 +4015,6 @@ export const components: ComponentMeta[] = [
     ],
     cases: [
       { id: 'no-description', title: '설명이 없는 경우', note: '설명 없이 제목만 보여요' },
-      { id: 'narrow-screen', title: '좁은 화면', note: 'sm 미만에서는 제목과 actions가 세로로 쌓여요' },
     ],
     verified: true,
   },
@@ -4052,13 +4060,17 @@ export const components: ComponentMeta[] = [
         title: 'Behavior',
         body: '그립 아이콘은 끌 수 있다는 것을 알려요. 세로 분할에서는 가로선으로, 가로 분할에서는 세로선으로 90도 돌아요. 키보드 방향키로도 크기를 조절해요.',
       },
+      {
+        id: 'narrow-screens',
+        title: 'Narrow screens',
+        body: 'Resizable 자체는 반응형을 강제하지 않아요. 좁은 화면에서 끌어서 나누는 대신 위아래로 쌓을지는 호출하는 쪽이 정해요.',
+      },
     ],
     usage: [
       { id: 'master-detail', title: '마스터-디테일', note: '왼쪽은 목록, 오른쪽은 선택한 항목의 상세, 전형적인 좌우 분할이에요.' },
       { id: 'vertical-split', title: '세로 분할', note: '위는 미리보기, 아래는 로그처럼 위아래로 나뉜 배치.' },
     ],
     cases: [
-      { id: 'narrow-screen', title: '좁은 화면', note: 'Resizable 자체는 반응형을 강제하지 않아요. 좁은 화면에서 드래그로 나누는 대신 위아래로 쌓을지는 호출부가 결정해요.' },
     ],
   },
   {

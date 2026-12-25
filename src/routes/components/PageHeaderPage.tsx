@@ -42,15 +42,6 @@ function renderExample(exampleId: string): ReactNode {
     case 'no-description':
       return <PageHeader title="설정" />
 
-    /*
-     * flex-col sm:flex-row는 뷰포트 폭 기준 미디어쿼리다 — App Shell의
-     * md:h-svh와 같은 이유로 Bounds처럼 부모 폭만 좁히는 방식으로는
-     * 실제 데스크톱 브라우저에서 세로 쌓임을 재현할 수 없다. 라이브
-     * 데모 대신 note 설명글로 남기고(narrow-screen), 실제 동작은 브라우저
-     * 폭을 좁혀 별도로 확인했다.
-     */
-    case 'narrow-screen':
-      return null
 
     default:
       return null

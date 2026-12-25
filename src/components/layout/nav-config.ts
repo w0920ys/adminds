@@ -224,6 +224,22 @@ export function topLevelDocs(items: NavItem[]): DocLink[] {
 }
 
 /**
+ * 첫 화면이 보이는 숫자. Status 카드와 섹션 카드가 이 함수 하나에서 센다. 따로 세면
+ * 한쪽은 Overview를 넣고 한쪽은 빼서 컴포넌트 61과 문서 62처럼 어긋났다.
+ * - docs: 섹션의 모든 문서 수(Overview 포함). 문서 총수는 이 값의 합이다.
+ * - subjects: 섹션의 Overview를 뺀 문서 수. Components는 컴포넌트 수, Patterns는 패턴 수다.
+ */
+export function sectionCounts(section: NavSection): { docs: number; subjects: number } {
+  const docs = flattenDocs(section.items)
+  return { docs: docs.length, subjects: docs.filter((doc) => doc.to !== section.to).length }
+}
+
+/** 모든 섹션의 문서 수 합. 첫 화면 Status의 '문서' 숫자다 */
+export function totalDocCount(): number {
+  return sections.reduce((total, section) => total + sectionCounts(section).docs, 0)
+}
+
+/**
  * LNB 순서를 평탄화한 전체 문서 목록.
  * 경로로 문서를 찾거나(findDoc) 라우트와 대조하는 데 쓴다.
  * 이전·다음 이동은 여기서 나오지 않는다 — findAdjacent가 섹션 안에서만 계산한다.

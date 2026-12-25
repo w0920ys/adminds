@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
-import { flattenDocs, sections } from '@/components/layout/nav-config'
+import { sectionCounts, sections, totalDocCount, type NavSection } from '@/components/layout/nav-config'
 import { componentStats, components as allComponents, type ComponentStatus } from '@/data/registry'
 import { patternStats, patterns as allPatterns } from '@/data/patterns'
 import { sectionRole } from '@/routes/get-started/section-roles'
@@ -21,6 +21,22 @@ const STATUS_ROWS: { value: ComponentStatus; meaning: string; next: string }[] =
   { value: 'stable', meaning: '이름과 속성을 지키는 단계예요. 소비 프로젝트에서 그대로 써요.', next: '바꿀 일이 생기면 Updates에 적고, 대신 쓸 것이 생기면 deprecated로 내려요.' },
   { value: 'deprecated', meaning: '새 화면에서는 쓰지 않아요. 대신 쓸 것을 문서에 적어요.', next: '쓰는 곳이 없어지면 레지스트리에서 빼요.' },
 ]
+
+/*
+ * 섹션 카드의 숫자. Components와 Patterns는 Status 카드와 같은 대상(컴포넌트, 패턴)으로
+ * 세고, 나머지 섹션은 Overview를 포함한 문서 수로 센다. 모두 sectionCounts 하나에서 나온다.
+ */
+function subjectCount(sectionId: string): number {
+  const section = sections.find((item) => item.id === sectionId)
+  return section ? sectionCounts(section).subjects : 0
+}
+
+function cardCount(section: NavSection): string {
+  const { docs, subjects } = sectionCounts(section)
+  if (section.id === 'components') return `컴포넌트 ${subjects}개`
+  if (section.id === 'patterns') return `패턴 ${subjects}개`
+  return `문서 ${docs}개`
+}
 
 export function GetStartedOverview() {
   const components = componentStats()
@@ -78,7 +94,7 @@ export function GetStartedOverview() {
                 <strong className="text-body-2-semibold">{section.label}</strong>
                 <p className="text-muted-foreground mt-1 text-caption-1-regular">{sectionRole[section.id]}</p>
                 <span className="text-muted-foreground mt-2 block text-caption-1-regular">
-                  문서 {flattenDocs(section.items).length}개
+                  {cardCount(section)}
                 </span>
               </Link>
             </li>
@@ -105,7 +121,7 @@ export function GetStartedOverview() {
         <ul className="grid gap-4 sm:grid-cols-3">
           <li className="flex">
             <Card variant="surface" className="w-full gap-0 p-4">
-              <strong className="text-display-1-semibold">{components.total}</strong>
+              <strong className="text-display-1-semibold">{subjectCount('components')}</strong>
               <p className="text-muted-foreground mt-1 text-caption-1-regular">
                 컴포넌트, 그중 {components.verified}개를 눈으로 확인했어요
               </p>
@@ -113,7 +129,7 @@ export function GetStartedOverview() {
           </li>
           <li className="flex">
             <Card variant="surface" className="w-full gap-0 p-4">
-              <strong className="text-display-1-semibold">{patterns.total}</strong>
+              <strong className="text-display-1-semibold">{subjectCount('patterns')}</strong>
               <p className="text-muted-foreground mt-1 text-caption-1-regular">
                 패턴, 그중 {patterns.verified}개를 눈으로 확인했어요
               </p>
@@ -122,7 +138,7 @@ export function GetStartedOverview() {
           <li className="flex">
             <Card variant="surface" className="w-full gap-0 p-4">
               <strong className="text-display-1-semibold">
-                {sections.reduce((n, s) => n + flattenDocs(s.items).length, 0)}
+                {totalDocCount()}
               </strong>
               <p className="text-muted-foreground mt-1 text-caption-1-regular">문서</p>
             </Card>
