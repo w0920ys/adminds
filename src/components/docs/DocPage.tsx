@@ -19,12 +19,15 @@ export function DocPage({
   title,
   description,
   meta,
+  lead,
   children,
 }: {
   title: string
   description?: string
   /** 제목 아래에 붙는 짧은 표시. 상태 배지처럼 이 문서 자체를 설명하는 것을 둔다 */
   meta?: ReactNode
+  /** 머리 맨 아래에 붙는 시작 안내. 첫 화면의 설치 한 줄과 진입 버튼처럼, 절보다 먼저 손이 가야 하는 것만 둔다 */
+  lead?: ReactNode
   children: ReactNode
 }) {
   /*
@@ -53,6 +56,7 @@ export function DocPage({
               <time dateTime={updatedAt}>{updatedAt}</time>에 마지막 변경
             </p>
           ))}
+        {lead}
         <InlineTableOfContents />
       </header>
       {children}

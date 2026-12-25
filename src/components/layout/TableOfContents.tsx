@@ -4,6 +4,7 @@ import { assignHeadingIds } from '@/lib/heading-id'
 import { readHash, scrollRoot, scrollToHeading } from '@/lib/scroll'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 type Heading = {
   id: string
@@ -202,19 +203,21 @@ export function InlineTableOfContents() {
   if (headings.length < 2) return null
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg border px-4 xl:hidden">
-      <CollapsibleTrigger className="text-label-2-medium">Contents</CollapsibleTrigger>
-      <CollapsibleContent>
-        <nav aria-label="이 문서의 목차">
-          <ul className="flex flex-col gap-1 pb-2">
-            {headings.map((heading) => (
-              <li key={heading.id}>
-                <TocLink heading={heading} active={active === heading.id} onNavigate={() => setOpen(false)} />
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </CollapsibleContent>
-    </Collapsible>
+    <Card variant="surface" className="gap-0 px-4 py-0 xl:hidden">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger className="text-label-2-medium">Contents</CollapsibleTrigger>
+        <CollapsibleContent>
+          <nav aria-label="이 문서의 목차">
+            <ul className="flex flex-col gap-1 pb-2">
+              {headings.map((heading) => (
+                <li key={heading.id}>
+                  <TocLink heading={heading} active={active === heading.id} onNavigate={() => setOpen(false)} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </CollapsibleContent>
+      </Collapsible>
+    </Card>
   )
 }

@@ -5,6 +5,7 @@ import { DoDont } from '@/components/docs/DoDont'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { CodeBlock } from '@/components/ui/code-block'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Card } from '@/components/ui/card'
 
 /** 크기 비교는 같은 글자로 해야 눈이 속지 않는다 */
 const SPECIMEN = '사용자 관리'
@@ -270,7 +271,7 @@ export function TypographyPage() {
           통과하는 자리는 어디에도 없어, 실제로 쓰는 최소 크기는 
           <code className="text-body-3-regular font-mono">text-12</code>부터예요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -309,7 +310,7 @@ export function TypographyPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           본문(16px) 대비 제목류 크기 비율은 소제목 1.125배부터 강조 숫자, 텍스트 대 3배까지
           걸쳐 있어요. 다이얼로그 제목(20px)부터 목록, 카드 화면 제목(24px)까지는 1.25~1.5배
@@ -336,7 +337,7 @@ export function TypographyPage() {
           네 단계만 써요. 더 얇거나 더 두꺼운 단계는 본문 크기에서 차이가 거의 보이지 않으면서
           고를 것만 늘려요. 값은 실측한 <code className="text-body-3-regular font-mono">font-weight</code>이고, 순서도 그 값이 정해요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -363,7 +364,7 @@ export function TypographyPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Text Style">
@@ -468,28 +469,30 @@ export function TypographyPage() {
           새 텍스트에 무엇을 쓸지는 아래 순서로 정해요. 위에서부터 내려오다가 답이 나오면 거기서
           멈춰요.
         </p>
-        <ol className="flex list-decimal flex-col gap-2 rounded-lg border p-4 pl-8 text-body-2-regular">
-          <li>
-            이 텍스트가 화면에서 몇 번째 층인지 먼저 정해요. 한 화면에 페이지 제목 하나, 섹션
-            제목 하나, 나머지는 전부 본문이에요.
-          </li>
-          <li>
-            층이 정해지면 크기는 위 표에서 그대로 가져와요. 본문은 <code className="text-body-3-regular font-mono">text-16</code>, 설명과
-            캡션은 <code className="text-body-3-regular font-mono">text-12</code>가 기본이라 대부분은 이 둘에서 끝나요.
-          </li>
-          <li>
-            같은 층 안에서 더 눈에 띄어야 하면 크기가 아니라 굵기를 한 단계 올려요. {' '}
-            <code className="text-body-3-regular font-mono">font-normal</code>에서 <code className="text-body-3-regular font-mono">font-medium</code>으로.
-          </li>
-          <li>
-            굵기로도 부족하면 색을 바꿔요. 중요한 것을 키우기보다 덜 중요한 것을{' '}
-            <code className="text-body-3-regular font-mono">text-muted-foreground</code>로 내리는 편이 밀도를 지켜요.
-          </li>
-          <li>
-            셋을 다 써도 안 되면 위계가 아니라 배치 문제예요. 크기를 더 키우지 말고 순서나 그룹을
-            다시 봐요.
-          </li>
-        </ol>
+        <Card variant="surface" className="p-4">
+          <ol className="flex list-decimal flex-col gap-2 pl-4 text-body-2-regular">
+            <li>
+              이 텍스트가 화면에서 몇 번째 층인지 먼저 정해요. 한 화면에 페이지 제목 하나, 섹션
+              제목 하나, 나머지는 전부 본문이에요.
+            </li>
+            <li>
+              층이 정해지면 크기는 위 표에서 그대로 가져와요. 본문은 <code className="text-body-3-regular font-mono">text-16</code>, 설명과
+              캡션은 <code className="text-body-3-regular font-mono">text-12</code>가 기본이라 대부분은 이 둘에서 끝나요.
+            </li>
+            <li>
+              같은 층 안에서 더 눈에 띄어야 하면 크기가 아니라 굵기를 한 단계 올려요. {' '}
+              <code className="text-body-3-regular font-mono">font-normal</code>에서 <code className="text-body-3-regular font-mono">font-medium</code>으로.
+            </li>
+            <li>
+              굵기로도 부족하면 색을 바꿔요. 중요한 것을 키우기보다 덜 중요한 것을{' '}
+              <code className="text-body-3-regular font-mono">text-muted-foreground</code>로 내리는 편이 밀도를 지켜요.
+            </li>
+            <li>
+              셋을 다 써도 안 되면 위계가 아니라 배치 문제예요. 크기를 더 키우지 말고 순서나 그룹을
+              다시 봐요.
+            </li>
+          </ol>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           한 화면에 쓰는 크기 단계는 4개 이하로 둬요. 어드민 화면 하나는 보통 페이지 제목, 섹션
           제목, 본문, 보조 넷이면 충분하고, 다섯 번째 단계가 필요하다고 느끼면 그 화면이 한 페이지에

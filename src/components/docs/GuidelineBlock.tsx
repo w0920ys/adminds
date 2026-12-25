@@ -5,6 +5,7 @@ import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
 import type { Guideline } from '@/data/registry'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 function Side({
   kind,
@@ -28,7 +29,7 @@ function Side({
      * ExampleList.tsx·PropertyBlock.tsx가 같은 이유로 이미 쓰는 처방과
      * 같다.
      */
-    <div className="flex h-full min-w-0 flex-col gap-4 rounded-lg border p-4 md:p-5">
+    <Card variant="surface" className="h-full gap-4 p-4 md:p-5">
       {/*
        * DO 글자는 success-on-tint를 쓴다 — 원래 success 색은 흰 바탕
        * 위에서도 3.67:1로 4.5:1에 못 미친다. destructive는 4.76:1로
@@ -56,7 +57,7 @@ function Side({
           ))}
         </ul>
       )}
-    </div>
+    </Card>
   )
 }
 

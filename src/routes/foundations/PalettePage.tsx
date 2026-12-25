@@ -7,6 +7,7 @@ import { DoDont } from '@/components/docs/DoDont'
 import { toHex } from '@/lib/color'
 import { parseRoleColorNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
@@ -263,7 +264,7 @@ export function PalettePage() {
           시맨틱 토큰이 맡아요. 아래 hex는 팔레트 클래스로 칠한 칸을 실측해 변환한 값이라
           Tailwind가 실제로 내보내는 색과 어긋나지 않아요.
         </p>
-        <div ref={gridRef} className="overflow-x-auto rounded-lg border">
+        <Card ref={gridRef} variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -310,7 +311,7 @@ export function PalettePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Semantic mapping">
@@ -338,7 +339,7 @@ export function PalettePage() {
           같은 이유로 차이가 0이 아닌 대응은 그 색이 팔레트의 어느 근처에서 왔는지 알려줄 뿐,
           그 원시 값으로 바꿔도 된다는 뜻은 아니에요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -382,7 +383,7 @@ export function PalettePage() {
               })}
             </tbody>
           </table>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           이 표는 대응을 정하는 문서가 아니라 지금 상태를 비추는 거울이에요. 어떤 토큰의 차이가
           갑자기 커졌다면 팔레트 밖의 색이 들어온 것이므로, 그 색을 남길지 팔레트 단계로 되돌릴지

@@ -8,6 +8,7 @@ import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { toHex } from '@/lib/color'
 import { parseRoleColorNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
@@ -161,7 +162,7 @@ function useHexMap(rows: TokenRow[]): Record<string, string> {
 
 function TokenChip({ row, hex, partner }: { row: TokenRow; hex: string; partner?: string }) {
   return (
-    <div className="flex items-start gap-2 rounded-md border p-2">
+    <Card variant="surface" className="flex-row items-start gap-2 rounded-md p-2">
       <span
         className="mt-0.5 size-6 shrink-0 rounded border"
         style={{ background: `var(${row.cssVar})` }}
@@ -174,7 +175,7 @@ function TokenChip({ row, hex, partner }: { row: TokenRow; hex: string; partner?
           <p className="text-muted-foreground truncate px-1.5 text-caption-1-regular">짝 {partner}</p>
         )}
       </div>
-    </div>
+    </Card>
   )
 }
 
@@ -241,13 +242,15 @@ export function ColorRolePage() {
           정해져요. 순서가 중요해요. 삭제 버튼의 글자색은 Status이기 전에 Foreground이고,
           그래서 새 이름을 만들지 않고 이미 있는 짝을 써요.
         </p>
-        <ol className="flex list-decimal flex-col gap-1 rounded-lg border p-4 pl-8">
-          {DECISION.map((line) => (
-            <li key={line} className="text-body-2-regular">
-              {line}
-            </li>
-          ))}
-        </ol>
+        <Card variant="surface" className="p-4">
+          <ol className="flex list-decimal flex-col gap-1 pl-4">
+            {DECISION.map((line) => (
+              <li key={line} className="text-body-2-regular">
+                {line}
+              </li>
+            ))}
+          </ol>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           이 절차는 제품 UI에 쓰는 색만 갈라요. 마지막 갈래인 Doc only는 절차에 걸리지 않는
           예외이고, 이 문서 사이트에서 주석을 그릴 때만 써요. 목록에 함께 두는 이유는 그
@@ -257,7 +260,7 @@ export function ColorRolePage() {
           {BRANCHES.map((branch) => {
             const members = rows.filter((row) => classify(row.name) === branch.id)
             return (
-              <div key={branch.id} className="rounded-lg border p-4">
+              <Card key={branch.id} variant="surface" className="gap-0 p-4">
                 <p className="text-body-2-semibold">{branch.title}</p>
                 <p className="text-muted-foreground mt-1.5 text-body-2-regular">{branch.lead}</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -270,7 +273,7 @@ export function ColorRolePage() {
                     />
                   ))}
                 </div>
-              </div>
+              </Card>
             )
           })}
         </div>
@@ -291,7 +294,7 @@ export function ColorRolePage() {
           구획은 선 없이 면의 밝기로만 갈려요(라이트 1.09:1, 다크 1.10:1). 테두리와 그림자는
           떠 있는 것에만 둬요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -314,7 +317,7 @@ export function ColorRolePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           <code className="text-body-3-regular font-mono">card</code>와 <code className="text-body-3-regular font-mono">surface</code>는 같은 높이예요. <code className="text-body-3-regular font-mono">card</code>는 짝이
           되는 전경을 따로 가진 이름이라 구획에는 <code className="text-body-3-regular font-mono">card</code>를 써요.{' '}
@@ -354,7 +357,7 @@ export function ColorRolePage() {
           배경 토큰을 쓰면 글자색은 그 배경의 짝을 써요. 짝은 이름으로 찾아요. 배경 이름 뒤에 <code className="text-body-3-regular font-mono">-foreground</code>를 붙인 토큰이 있으면 그것이 짝이에요.
           아래 목록은 지금 정의된 토큰 이름에서 그렇게 찾아낸 것이에요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -391,7 +394,7 @@ export function ColorRolePage() {
               })}
             </tbody>
           </table>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           짝을 어기면 대비가 무너져요. 아래 두 예시의 배경은 같고 글자색만 달라요.
         </p>
@@ -431,7 +434,7 @@ export function ColorRolePage() {
             .map((row) => {
               const meaning = STATUS_MEANING[row.name]
               return (
-                <div key={row.cssVar} className="rounded-lg border p-4">
+                <Card key={row.cssVar} variant="surface" className="gap-0 p-4">
                   <div className="flex items-center gap-2">
                     <span
                       className="size-5 shrink-0 rounded border"
@@ -447,7 +450,7 @@ export function ColorRolePage() {
                       <p className="text-muted-foreground mt-1.5 text-caption-1-regular">{meaning.not}</p>
                     </>
                   )}
-                </div>
+                </Card>
               )
             })}
         </div>

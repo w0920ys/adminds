@@ -4,6 +4,7 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 const STATES = [
   {
@@ -98,14 +99,14 @@ export function StatePage() {
       </DocSection>
 
       <DocSection title="States">
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {STATES.map((state) => (
             <div key={state.name} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 p-4">
               <code className="w-20 shrink-0 text-body-3-regular font-mono">{state.name}</code>
               <span className="text-muted-foreground text-body-2-regular">{state.line}</span>
             </div>
           ))}
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Comparison">
@@ -117,13 +118,13 @@ export function StatePage() {
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {DEMOS.map((demo) => (
-            <div key={demo.name} className="rounded-lg border p-4">
+            <Card key={demo.name} variant="surface" className="gap-0 p-4">
               <p className="text-muted-foreground mb-3 text-caption-1-semibold">
                 {demo.name.toUpperCase()}
               </p>
               <div className={cn('flex min-h-10 items-center', demo.force)}>{demo.node}</div>
               <p className="text-muted-foreground mt-3 text-caption-1-regular">{demo.note}</p>
-            </div>
+            </Card>
           ))}
         </div>
         <p className="text-muted-foreground text-body-2-regular">
@@ -144,7 +145,7 @@ export function StatePage() {
           error는 버튼이 아니라 입력과 요청에 붙어요. 버튼을 빨갛게 만드는 대신 실패한 필드와 실패한
           요청에 표시해요.
         </p>
-        <div className="rounded-lg border p-4">
+        <Card variant="surface" className="gap-0 p-4">
           <div className="flex max-w-sm flex-col gap-1.5">
             <label htmlFor="state-error-demo" className="text-label-1-medium">
               이메일
@@ -165,16 +166,16 @@ export function StatePage() {
               이메일 형식이 아니에요. example@company.com 형태로 입력하세요.
             </p>
           </div>
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Rules">
         <div className="flex flex-col gap-3">
           {RULES.map((rule) => (
-            <div key={rule.title} className="rounded-lg border p-4">
+            <Card key={rule.title} variant="surface" className="gap-0 p-4">
               <p className="text-body-2-semibold">{rule.title}</p>
               <p className="text-muted-foreground mt-1.5 text-body-2-regular">{rule.body}</p>
-            </div>
+            </Card>
           ))}
         </div>
       </DocSection>

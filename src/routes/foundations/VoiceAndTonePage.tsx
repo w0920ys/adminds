@@ -1,6 +1,7 @@
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { CopyPairs, type CopyExample } from '@/components/docs/CopyPair'
+import { Card } from '@/components/ui/card'
 
 const PRINCIPLES = [
   {
@@ -81,19 +82,19 @@ export function VoiceAndTonePage() {
       <DocSection title="Principles">
         <div className="grid gap-4 sm:grid-cols-3">
           {PRINCIPLES.map((principle, index) => (
-            <div key={principle.title} className="flex flex-col gap-2 rounded-lg border p-4">
+            <Card key={principle.title} variant="surface" className="gap-2 p-4">
               <span className="bg-primary text-primary-foreground grid size-5 place-items-center rounded-full text-caption-1-semibold">
                 {index + 1}
               </span>
               <p className="text-body-2-semibold">{principle.title}</p>
               <p className="text-muted-foreground text-caption-1-regular">{principle.body}</p>
-            </div>
+            </Card>
           ))}
         </div>
       </DocSection>
 
       <DocSection title="Tone by situation">
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {TONES.map((row) => (
             <div key={row.situation} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 p-4">
               <span className="w-20 shrink-0 text-label-2-medium">{row.situation}</span>
@@ -101,7 +102,7 @@ export function VoiceAndTonePage() {
               <span className="text-body-3-regular">{row.must}</span>
             </div>
           ))}
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           톤이 바뀌어도 문체는 바뀌지 않아요. 경고라고 문장을 길게 늘이거나 오류라고 사과를 덧붙이지
           않아요. 표기 규칙은 Writing에 정리해 두었어요.

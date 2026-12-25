@@ -4,6 +4,7 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { TokenTable } from '@/components/docs/TokenTable'
 import { parseRoleColorNames, parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
+import { Card } from '@/components/ui/card'
 
 /**
  * 접두사별 토큰 묶음. 이름은 tokens.css에서 파싱하고 값은 실측하므로
@@ -136,7 +137,7 @@ export function DesignTokenPage() {
       </DocSection>
 
       <DocSection title="Layers">
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {LAYERS.map((layer) => (
             <div key={layer.step} className="flex flex-wrap gap-x-4 gap-y-1 p-4 md:flex-nowrap">
               <span className="text-muted-foreground w-6 shrink-0 text-body-2-regular">{layer.step}</span>
@@ -147,7 +148,7 @@ export function DesignTokenPage() {
               </span>
             </div>
           ))}
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           컴포넌트가 1층 값이나 임의 수치를 직접 적으면 그 자리만 시스템에서 떨어져 나와요. 다크
           테마에서 그 색만 바뀌지 않고, 밀도를 조정할 때 그 높이만 남고, 무엇을 고쳐야 하는지
@@ -169,7 +170,7 @@ export function DesignTokenPage() {
           이름은 접두사와 역할로 이루어져요. 접두사가 그 값이 어떤 종류인지를, 뒤에 붙는 낱말이
           어디에 쓰이는지를 말해요. 값을 가리키는 낱말은 이름에 넣지 않아요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -192,7 +193,7 @@ export function DesignTokenPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           짝 규칙이 하나 있어요. 배경으로 쓰는 색 토큰에는 같은 이름에{' '}
           <code className="text-body-3-regular font-mono">-foreground</code>를 붙인 짝이 있고, 그 배경을 쓰면 글자색은 반드시

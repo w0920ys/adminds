@@ -4,6 +4,7 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { TokenTable } from '@/components/docs/TokenTable'
 import { parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
+import { Card } from '@/components/ui/card'
 
 const SPACING_NAMES = parseTokenNames(tokensCss, '--spacing-')
 const RADIUS_NAMES = parseTokenNames(tokensCss, '--radius-')
@@ -33,7 +34,7 @@ export function SpacingPage() {
       </DocSection>
 
       <DocSection title="Scale">
-        <div className="flex flex-col gap-2 rounded-lg border p-4">
+        <Card variant="surface" className="gap-2 p-4">
           {STEPS.map((step) => (
             <div key={step} className="flex items-center gap-3">
               <code className="text-muted-foreground w-12 shrink-0 text-body-3-regular font-mono">{step}</code>
@@ -41,7 +42,7 @@ export function SpacingPage() {
               <span className="text-muted-foreground text-caption-1-regular">{step * 4}px</span>
             </div>
           ))}
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Density">

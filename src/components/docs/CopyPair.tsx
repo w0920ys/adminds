@@ -1,4 +1,5 @@
 import { Check, X } from 'lucide-react'
+import { Card } from '@/components/ui/card'
 
 export type CopyExample = {
   /** 이 문장이 놓이는 자리 */
@@ -19,7 +20,7 @@ export function CopyPairs({ items }: { items: CopyExample[] }) {
   return (
     <div className="flex flex-col gap-3 md:gap-4">
       {items.map((item) => (
-        <div key={item.situation} className="overflow-hidden rounded-lg border">
+        <Card key={item.situation} variant="surface" className="gap-0 overflow-hidden py-0">
           <p className="text-muted-foreground bg-surface-raised border-b px-4 py-2 text-caption-1-semibold">
             {item.situation}
           </p>
@@ -40,7 +41,7 @@ export function CopyPairs({ items }: { items: CopyExample[] }) {
           </div>
           {/* 왜 그렇게 정했는지는 이 블록에서 가장 설명다운 문장이라 본문 크기로 둔다 */}
           <p className="text-muted-foreground bg-muted/40 border-t px-4 py-3 text-body-2-regular">{item.why}</p>
-        </div>
+        </Card>
       ))}
     </div>
   )

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 /**
  * Tailwind v4 기본값 그대로다 — 이 저장소는 breakpoint를 커스텀하지
@@ -140,7 +141,7 @@ export function LayoutPage() {
           <code className="text-body-3-regular font-mono">xl</code>과 <code className="text-body-3-regular font-mono">2xl</code>은
           아직 쓰지 않아요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -159,7 +160,7 @@ export function LayoutPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Content width">
@@ -168,11 +169,11 @@ export function LayoutPage() {
           콘텐츠 영역은 <code className="text-body-3-regular font-mono">App Shell</code>의 header 배치가 본문 칸
           안에 세우는 페이지 줄이 정해요.
         </p>
-        <div className="rounded-lg border p-4">
+        <Card variant="surface" className="gap-0 p-4">
           <code className="text-body-3-regular font-mono">
             {'<div className="mx-auto flex max-w-6xl gap-10">'}
           </code>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           본문과 aside(목차) 두 칸을 합쳐 <code className="text-body-3-regular font-mono">max-w-6xl</code>(1152px)이에요.
           같은 자리에서 안쪽 여백도 화면 폭에 따라{' '}
@@ -206,9 +207,9 @@ export function LayoutPage() {
           리듬(절 사이 <code className="text-body-3-regular font-mono">gap-16</code>/<code className="text-body-3-regular font-mono">md:gap-20</code>)을
           그대로 써요. 서로 다른 콘텐츠(줄글 문서 vs 데이터 대시보드)라 의도적으로 달라요.
         </p>
-        <div className="rounded-lg border p-4">
+        <Card variant="surface" className="gap-0 p-4">
           <code className="text-body-3-regular font-mono">{'<div className="flex flex-col gap-10 px-6 py-8">'}</code>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           <code className="text-body-3-regular font-mono">px-6</code>(24px)은 <code className="text-body-3-regular font-mono">PageHeader</code>가
           이미 쓰는 값이고, <code className="text-body-3-regular font-mono">gap-10</code>(40px)은 섹션(카드 묶음) 사이 세로
@@ -216,11 +217,11 @@ export function LayoutPage() {
         </p>
 
         <p className="text-muted-foreground mt-4 text-body-2-semibold">그리드 행</p>
-        <div className="rounded-lg border p-4">
+        <Card variant="surface" className="gap-0 p-4">
           <code className="text-body-3-regular font-mono">
             {'<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">'}
           </code>
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           모바일은 1칸, <code className="text-body-3-regular font-mono">sm</code>(640px)은 2칸, <code className="text-body-3-regular font-mono">lg</code>
           (1024px)은 진짜 12칸이에요. <code className="text-body-3-regular font-mono">md</code>(768px)에 별도 단계를 두지
@@ -234,7 +235,7 @@ export function LayoutPage() {
           이미 포함한 완성형 클래스이고, 간격은 여섯 개 모두 <code className="text-body-3-regular font-mono">gap-4</code>
           (16px) 하나로 고정이에요. recipe는 폭(span)만 정해요.
         </p>
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {GRID_RECIPES.map((recipe) => (
             <div key={recipe.name} className="flex flex-col gap-2 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -246,7 +247,7 @@ export function LayoutPage() {
               <span className="text-muted-foreground text-body-3-regular">{recipe.usage}</span>
             </div>
           ))}
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           이 규칙에 안 맞는 특이 케이스(라벨+값처럼 폭이 고정된 두 칸, <code className="text-body-3-regular font-mono">Steps</code>,{' '}
           <code className="text-body-3-regular font-mono">Field</code>가 쓰는 <code className="text-body-3-regular font-mono">grid-cols-[auto_1fr]</code>)는

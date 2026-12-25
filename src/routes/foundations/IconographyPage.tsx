@@ -13,6 +13,7 @@ import {
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 
 const SIZES = [
   { size: 12, where: '배지 안', note: 'text-12 옆에 놓을 때만' },
@@ -58,7 +59,7 @@ export function IconographyPage() {
         <p className="text-muted-foreground text-body-2-regular">
           크기는 아이콘이 아니라 옆에 붙는 글자가 정해요. 아래 다섯 단계 밖의 값은 쓰지 않아요.
         </p>
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {SIZES.map((item) => (
             <div key={item.size} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
               <code className="text-muted-foreground w-8 shrink-0 text-body-3-regular font-mono">{item.size}</code>
@@ -71,7 +72,7 @@ export function IconographyPage() {
               <span className="text-muted-foreground ml-auto text-caption-1-regular">{item.note}</span>
             </div>
           ))}
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Stroke">
@@ -81,7 +82,7 @@ export function IconographyPage() {
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           {STROKES.map((item) => (
-            <div key={item.width} className="flex flex-col gap-3 rounded-lg border p-4">
+            <Card key={item.width} variant="surface" className="gap-3 p-4">
               <div className="bg-surface-raised grid min-h-20 place-items-center rounded-md">
                 <Settings2 size={24} strokeWidth={item.width} aria-hidden />
               </div>
@@ -91,7 +92,7 @@ export function IconographyPage() {
                 </p>
                 <p className="text-muted-foreground mt-1 text-caption-1-regular">{item.note}</p>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       </DocSection>
@@ -101,7 +102,7 @@ export function IconographyPage() {
           아래 매핑은 고정이에요. 새 화면에서 뜻이 겹치면 새 아이콘을 고르지 말고 이 표에서 찾아요. 표에
           없는 뜻이 생기면 아이콘부터 고르지 말고 이 표에 한 줄을 먼저 추가해요.
         </p>
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {MAPPING.map((row) => {
             const Icon = row.icon
             return (
@@ -113,7 +114,7 @@ export function IconographyPage() {
               </div>
             )
           })}
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
           반대 방향도 고정해요. X는 닫기이지 삭제가 아니고, Check는 성공이지 '선택할 수 있음'이 아니에요.
           한 아이콘에 뜻을 둘 이상 얹는 순간 둘 다 흐려져요.
@@ -127,7 +128,7 @@ export function IconographyPage() {
           <code className="text-body-3-regular font-mono">aria-hidden</code>.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-3 rounded-lg border p-4">
+          <Card variant="surface" className="gap-3 p-4">
             <div className="bg-surface-raised grid min-h-20 place-items-center rounded-md">
               <Button size="icon" variant="outline" aria-label="사용자 추가">
                 <Plus />
@@ -140,8 +141,8 @@ export function IconographyPage() {
                 버튼인지 알 수 없어요. 문구는 툴팁에 쓰는 말과 같게 맞춰요.
               </p>
             </div>
-          </div>
-          <div className="flex flex-col gap-3 rounded-lg border p-4">
+          </Card>
+          <Card variant="surface" className="gap-3 p-4">
             <div className="bg-surface-raised grid min-h-20 place-items-center rounded-md">
               <Button>
                 <Plus aria-hidden />
@@ -155,7 +156,7 @@ export function IconographyPage() {
                 아이콘은 예외 없이 숨겨요.
               </p>
             </div>
-          </div>
+          </Card>
         </div>
       </DocSection>
 

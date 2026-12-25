@@ -5,6 +5,10 @@ import { patternStats } from '@/data/patterns'
 import { componentStats } from '@/data/registry'
 import { sectionRole } from '@/routes/get-started/section-roles'
 import { SITE_NAME, SITE_SUBTITLE } from '@/data/site'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { CodeBlock } from '@/components/ui/code-block'
+import { bundleInstallCommand } from '@/data/component-install'
 
 export function GetStartedOverview() {
   const components = componentStats()
@@ -14,6 +18,30 @@ export function GetStartedOverview() {
     <DocPage
       title={SITE_NAME}
       description={`${SITE_SUBTITLE}이에요. 어드민 화면을 만드는 컴포넌트와 규칙이자, 그것이 제대로 서 있는지 눈으로 확인하는 작업대예요.`}
+      lead={
+        /*
+         * 처음 온 사람이 가장 먼저 찾는 것은 받는 명령과 둘러볼 곳이다. 절을 읽기 전에
+         * 손이 닿게 머리 바로 아래에 둔다. 숫자는 registry.ts에서 센다.
+         */
+        <div className="flex max-w-2xl flex-col gap-3 pt-2">
+          <CodeBlock code={bundleInstallCommand('adminds')} copyLabel="설치 명령 복사" />
+          <p className="text-muted-foreground text-caption-1-regular">
+            토큰과 컴포넌트 {components.total}개를 한 줄로 받아요. 요건과 하나씩 받는 법은{' '}
+            <Link to="/get-started/install" className="underline underline-offset-2">
+              Install
+            </Link>
+            에 있어요.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link to="/components">Components 보기</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/foundations">Foundations 보기</Link>
+            </Button>
+          </div>
+        </div>
+      }
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-body-2-regular">
@@ -63,23 +91,29 @@ export function GetStartedOverview() {
 
       <DocSection title="Status">
         <ul className="grid gap-4 sm:grid-cols-3">
-          <li className="rounded-lg border p-4">
-            <strong className="text-display-1-semibold">{components.total}</strong>
-            <p className="text-muted-foreground mt-1 text-caption-1-regular">
-              컴포넌트, 그중 {components.verified}개를 눈으로 확인했어요
-            </p>
+          <li className="flex">
+            <Card variant="surface" className="w-full gap-0 p-4">
+              <strong className="text-display-1-semibold">{components.total}</strong>
+              <p className="text-muted-foreground mt-1 text-caption-1-regular">
+                컴포넌트, 그중 {components.verified}개를 눈으로 확인했어요
+              </p>
+            </Card>
           </li>
-          <li className="rounded-lg border p-4">
-            <strong className="text-display-1-semibold">{patterns.total}</strong>
-            <p className="text-muted-foreground mt-1 text-caption-1-regular">
-              패턴, 그중 {patterns.verified}개를 눈으로 확인했어요
-            </p>
+          <li className="flex">
+            <Card variant="surface" className="w-full gap-0 p-4">
+              <strong className="text-display-1-semibold">{patterns.total}</strong>
+              <p className="text-muted-foreground mt-1 text-caption-1-regular">
+                패턴, 그중 {patterns.verified}개를 눈으로 확인했어요
+              </p>
+            </Card>
           </li>
-          <li className="rounded-lg border p-4">
-            <strong className="text-display-1-semibold">
-              {sections.reduce((n, s) => n + flattenDocs(s.items).length, 0)}
-            </strong>
-            <p className="text-muted-foreground mt-1 text-caption-1-regular">문서</p>
+          <li className="flex">
+            <Card variant="surface" className="w-full gap-0 p-4">
+              <strong className="text-display-1-semibold">
+                {sections.reduce((n, s) => n + flattenDocs(s.items).length, 0)}
+              </strong>
+              <p className="text-muted-foreground mt-1 text-caption-1-regular">문서</p>
+            </Card>
           </li>
         </ul>
       </DocSection>

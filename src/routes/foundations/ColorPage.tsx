@@ -10,6 +10,7 @@ import { BRANCHES, classify } from '@/routes/foundations/ColorRolePage'
 import { toHex } from '@/lib/color'
 import { parseRoleColorNames, parseTokenValue, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
@@ -171,7 +172,7 @@ export function ColorPage() {
             </div>
           ))}
         </div>
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left text-body-3-regular">
             <thead>
               <tr className="text-muted-foreground text-caption-1-regular">
@@ -209,7 +210,7 @@ export function ColorPage() {
               })}
             </tbody>
           </table>
-        </div>
+        </Card>
         <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-5 text-body-2-regular">
           <li>한 장에 색상 계열은 기본 1, 최대 2이에요.</li>
           <li>강조는 한 장에 하나예요. 면과 글자색을 같이 바꾸고, 글자는 면 위에서 7:1 이상이에요.</li>

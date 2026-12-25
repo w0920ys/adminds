@@ -1,6 +1,7 @@
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { CopyPairs, type CopyExample } from '@/components/docs/CopyPair'
+import { Card } from '@/components/ui/card'
 
 const BUTTON_EXAMPLES: CopyExample[] = [
   {
@@ -199,7 +200,7 @@ export function WritingPage() {
           아래는 이 시스템에서 하나로 정한 표기예요. 취향 문제로 보이더라도 화면마다 다르게 쓰면 같은
           데이터가 다른 것처럼 보여요.
         </p>
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           <div className="text-muted-foreground bg-surface-raised flex gap-4 px-4 py-2 text-caption-1-semibold">
             <span className="w-20 shrink-0">항목</span>
             <span className="flex-1">이 시스템의 표기</span>
@@ -214,7 +215,7 @@ export function WritingPage() {
               </span>
             </div>
           ))}
-        </div>
+        </Card>
       </DocSection>
 
       <DocSection title="Guidelines">

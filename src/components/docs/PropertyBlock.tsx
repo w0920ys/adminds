@@ -5,6 +5,7 @@ import { forcedStateClass } from '@/components/docs/state-preview'
 import type { ComponentMeta, ComponentProperty } from '@/data/registry'
 import { getProperty } from '@/data/registry'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
 
 export type RenderOptions = Record<string, string>
 
@@ -62,7 +63,7 @@ export function PropertyBlock({
       </div>
 
       {property.display === 'matrix' && cross ? (
-        <div className="overflow-x-auto rounded-lg border">
+        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
           <table className="w-full text-left">
             <thead>
               <tr className="text-muted-foreground text-caption-1-semibold">
@@ -106,13 +107,14 @@ export function PropertyBlock({
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       ) : (
-        <div
+        <Card
+          variant="surface"
           className={cn(
-            'gap-x-4 gap-y-5 rounded-lg border p-4 md:p-5',
+            'gap-x-4 gap-y-5 p-4 md:p-5',
             property.display === 'row'
-              ? cn('flex flex-wrap gap-x-6', 'items-start')
+              ? cn('flex-row flex-wrap gap-x-6', 'items-start')
               : /*
                  * 칸 수를 옵션 개수에 맞춘다 — 옵션이 2개인데 lg:grid-cols-3을
                  * 고정으로 주면 3번째 칸이 항상 비어 그만큼 나머지 두 칸이
@@ -153,7 +155,7 @@ export function PropertyBlock({
               )}
             </div>
           ))}
-        </div>
+        </Card>
       )}
     </section>
   )

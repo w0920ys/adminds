@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { findDoc } from '@/components/layout/nav-config'
 import { principles, type Principle } from '@/routes/get-started/principles'
+import { Card } from '@/components/ui/card'
 
 const productPrinciples = principles.filter((p) => p.scope === 'product')
 const workbenchPrinciple = principles.find((p) => p.scope === 'workbench')
@@ -9,14 +10,16 @@ const workbenchPrinciple = principles.find((p) => p.scope === 'workbench')
 function PrincipleCard({ principle }: { principle: Principle }) {
   const doc = findDoc(principle.source)
   return (
-    <li className="flex flex-col gap-2 rounded-lg border p-4">
-      <strong className="text-heading-2-semibold">{principle.title}</strong>
-      <p className="text-muted-foreground text-body-2-regular">{principle.body}</p>
-      {doc && (
-        <Link to={doc.to} className="text-primary text-caption-1-regular underline-offset-4 hover:underline">
-          {doc.label}에서 자세히
-        </Link>
-      )}
+    <li className="flex">
+      <Card variant="surface" className="w-full gap-2 p-4">
+        <strong className="text-heading-2-semibold">{principle.title}</strong>
+        <p className="text-muted-foreground text-body-2-regular">{principle.body}</p>
+        {doc && (
+          <Link to={doc.to} className="text-primary text-caption-1-regular underline-offset-4 hover:underline">
+            {doc.label}에서 자세히
+          </Link>
+        )}
+      </Card>
     </li>
   )
 }

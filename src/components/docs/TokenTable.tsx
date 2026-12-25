@@ -1,9 +1,10 @@
 import { CopyValue } from '@/components/docs/CopyValue'
 import type { TokenRow } from '@/lib/tokens'
+import { Card } from '@/components/ui/card'
 
 export function TokenTable({ rows }: { rows: TokenRow[] }) {
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
       <table className="w-full text-left text-body-3-regular">
         <thead>
           <tr className="text-muted-foreground text-caption-1-regular">
@@ -31,6 +32,6 @@ export function TokenTable({ rows }: { rows: TokenRow[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </Card>
   )
 }
