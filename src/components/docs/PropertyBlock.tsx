@@ -6,6 +6,7 @@ import type { ComponentMeta, ComponentProperty } from '@/data/registry'
 import { getProperty } from '@/data/registry'
 import { cn } from '@/lib/utils'
 import { Card } from '@/components/ui/card'
+import { LinkedText } from '@/components/docs/LinkedText'
 
 export type RenderOptions = Record<string, string>
 
@@ -58,7 +59,7 @@ export function PropertyBlock({
           <HeadingAnchor />
         </div>
         <p className={cn('text-muted-foreground mt-2', 'text-body-2-regular', docProse)}>
-          {property.description}
+          <LinkedText text={property.description} />
         </p>
       </div>
 
@@ -87,7 +88,7 @@ export function PropertyBlock({
                     {option.value}
                     {option.note && (
                       <span className={cn('text-muted-foreground block', noteClass)}>
-                        {option.note}
+                        <LinkedText text={option.note} />
                       </span>
                     )}
                   </th>
@@ -150,7 +151,7 @@ export function PropertyBlock({
               </div>
               {option.note && (
                 <p className={cn('text-muted-foreground max-w-56', noteClass)}>
-                  {option.note}
+                  <LinkedText text={option.note} />
                 </p>
               )}
             </div>

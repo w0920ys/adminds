@@ -6,6 +6,7 @@ import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
 import type { Guideline } from '@/data/registry'
 import { cn } from '@/lib/utils'
 import { Card } from '@/components/ui/card'
+import { LinkedText } from '@/components/docs/LinkedText'
 
 function Side({
   kind,
@@ -52,7 +53,7 @@ function Side({
         <ul className="flex flex-col gap-3">
           {rules.map((line) => (
             <li key={line} className="text-body-2-regular">
-              {line}
+              <LinkedText text={line} />
             </li>
           ))}
         </ul>
@@ -78,7 +79,7 @@ export function GuidelineBlock({
           <HeadingAnchor />
         </div>
         <p className={cn('text-muted-foreground mt-2', 'text-body-2-regular', docProse)}>
-          {guideline.body}
+          <LinkedText text={guideline.body} />
         </p>
       </div>
 

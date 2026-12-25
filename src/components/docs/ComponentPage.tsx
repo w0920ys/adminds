@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { Anatomy } from '@/components/docs/Anatomy'
 import { CodeSection } from '@/components/docs/CodeSection'
+import { AccessibilityList, RelatedList, WhenToUse } from '@/components/docs/ComponentGuide'
+import { DocSelfContext } from '@/components/docs/doc-self'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DocStatus } from '@/components/docs/DocStatus'
 import { ExampleList } from '@/components/docs/ExampleList'
@@ -73,8 +75,17 @@ export function ComponentPage({
    */
   const [playgroundOptions, setPlaygroundOptions] = useState<RenderOptions>()
 
+  /*
+   * Design 탭의 절 순서. 고르는 기준(When to use)이 맨 앞, 생김새(Anatomy, Playground,
+   * Properties), 규칙(Guidelines), 실제 화면(Usage, Cases), 문서 고유 절, 그리고
+   * 접근성(Accessibility)과 다음에 볼 곳(Related)이 맨 뒤에 온다. 패턴 문서도 같은 순서 규칙을 쓴다.
+   */
   const designSections = (
     <>
+      <DocSection title="When to use">
+        <WhenToUse use={meta.whenToUse} avoid={meta.whenNotToUse} />
+      </DocSection>
+
       {meta.anatomy.length > 0 && (
         <DocSection title="Anatomy">
           <Anatomy meta={meta} preview={preview} />
@@ -127,6 +138,16 @@ export function ComponentPage({
           {section.node}
         </DocSection>
       ))}
+
+      <DocSection title="Accessibility">
+        <AccessibilityList items={meta.accessibility} />
+      </DocSection>
+
+      {meta.related.length > 0 && (
+        <DocSection title="Related">
+          <RelatedList items={meta.related} />
+        </DocSection>
+      )}
     </>
   )
 
@@ -144,59 +165,61 @@ export function ComponentPage({
   const codeFor = renderCode ?? ((options: RenderOptions) => playgroundCode(meta, options) ?? '')
 
   return (
-    <Tabs value={tab} onValueChange={changeTab}>
-      <DocPage
-        title={meta.name}
-        description={meta.purpose}
-        meta={
-          <>
-            <DocStatus
-              status={meta.status}
-              addedIn={meta.addedIn}
-              changedIn={meta.changedIn}
-              verified={meta.verified}
-            />
-            <TabsList aria-label={`${meta.name} 문서 보기`} className="mt-4 w-full">
-              <TabsTrigger value="design">Design</TabsTrigger>
-              <TabsTrigger value={WEB_TAB}>Web</TabsTrigger>
-            </TabsList>
-          </>
-        }
-      >
-        {/*
-         * forceMount로 두 탭 내용의 틀을 늘 붙여 두고, 안의 절은 지금 탭일 때만
-         * 그린다. Radix 기본처럼 틀째 붙였다 떼면 새 탭 내용이 한 번 더 그린
-         * 뒤에야 나타나, 주소를 보고 절을 모으는 목차가 앞 탭의 절을 모았다.
-         * 보이지 않는 틀은 data-[state=inactive]:hidden으로 가린다.
-         */}
-        <TabsContent
-          forceMount
-          value="design"
-          className="flex flex-col gap-16 pt-0 data-[state=inactive]:hidden md:gap-20"
+    <DocSelfContext.Provider value={meta.id}>
+      <Tabs value={tab} onValueChange={changeTab}>
+        <DocPage
+          title={meta.name}
+          description={meta.purpose}
+          meta={
+            <>
+              <DocStatus
+                status={meta.status}
+                addedIn={meta.addedIn}
+                changedIn={meta.changedIn}
+                verified={meta.verified}
+              />
+              <TabsList aria-label={`${meta.name} 문서 보기`} className="mt-4 w-full">
+                <TabsTrigger value="design">Design</TabsTrigger>
+                <TabsTrigger value={WEB_TAB}>Web</TabsTrigger>
+              </TabsList>
+            </>
+          }
         >
-          {tab === 'design' && designSections}
-        </TabsContent>
-        <TabsContent
-          forceMount
-          value={WEB_TAB}
-          className="flex flex-col gap-16 pt-0 data-[state=inactive]:hidden md:gap-20"
-        >
-          {tab === WEB_TAB && (
-            <CodeSection
-              meta={meta}
-              playground={
-                <Playground
-                  meta={meta}
-                  render={render}
-                  renderCode={codeFor}
-                  options={playgroundOptions}
-                  onOptionsChange={setPlaygroundOptions}
-                />
-              }
-            />
-          )}
-        </TabsContent>
-      </DocPage>
-    </Tabs>
+          {/*
+           * forceMount로 두 탭 내용의 틀을 늘 붙여 두고, 안의 절은 지금 탭일 때만
+           * 그린다. Radix 기본처럼 틀째 붙였다 떼면 새 탭 내용이 한 번 더 그린
+           * 뒤에야 나타나, 주소를 보고 절을 모으는 목차가 앞 탭의 절을 모았다.
+           * 보이지 않는 틀은 data-[state=inactive]:hidden으로 가린다.
+           */}
+          <TabsContent
+            forceMount
+            value="design"
+            className="flex flex-col gap-16 pt-0 data-[state=inactive]:hidden md:gap-20"
+          >
+            {tab === 'design' && designSections}
+          </TabsContent>
+          <TabsContent
+            forceMount
+            value={WEB_TAB}
+            className="flex flex-col gap-16 pt-0 data-[state=inactive]:hidden md:gap-20"
+          >
+            {tab === WEB_TAB && (
+              <CodeSection
+                meta={meta}
+                playground={
+                  <Playground
+                    meta={meta}
+                    render={render}
+                    renderCode={codeFor}
+                    options={playgroundOptions}
+                    onOptionsChange={setPlaygroundOptions}
+                  />
+                }
+              />
+            )}
+          </TabsContent>
+        </DocPage>
+      </Tabs>
+    </DocSelfContext.Provider>
   )
 }

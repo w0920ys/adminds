@@ -261,7 +261,7 @@ export function LayoutPage() {
         <p className="text-muted-foreground text-body-2-regular">
           <code className="text-body-3-regular font-mono">App Shell</code> 화면은 바탕 위에 구획을 얹는 구조예요. 본문
           뒤는 <code className="text-body-3-regular font-mono">canvas</code> 바탕이고, Page Header와 탭 줄은 그 바탕 위에
-          그대로 놓여요. 사이드바와 본문의 구획(조회 패널, 처리 띠, Metric Card, 표 묶음)은{' '}
+          그대로 놓여요. 사이드바와 본문의 구획(필터 줄, 처리 띠, Metric Card, 표 묶음)은{' '}
           <code className="text-body-3-regular font-mono">card</code> 면으로 떠서 선 없이 갈려요. 본문의 구획은 Card를
           variant <code className="text-body-3-regular font-mono">surface</code>로 두고, 표는 페이지 줄과 함께 Card
           surface 하나로 감싸요.
