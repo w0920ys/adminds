@@ -170,7 +170,7 @@ export function AppShell({
         className={cn('bg-canvas text-foreground flex flex-col md:h-svh md:flex-row', className)}
       >
         <aside data-slot="app-shell-sidebar" className="bg-card hidden min-w-0 shrink-0 flex-col md:flex md:w-56">
-          <div className="flex h-14 items-center gap-2 px-4 font-semibold">{brand}</div>
+          <div className="text-body-2-semibold flex h-14 items-center gap-2 px-4">{brand}</div>
           {nav.length > 0 && (
             /*
              * overflow-x-hidden: 세로로만 구른다. overflow-y-auto만 두면 가로도
@@ -190,7 +190,7 @@ export function AppShell({
         </aside>
 
         <header className="bg-card md:hidden">
-          <div className="flex h-14 items-center gap-2 px-4 font-semibold">
+          <div className="text-body-2-semibold flex h-14 items-center gap-2 px-4">
             {nav.length > 0 && (
               <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
                 <SheetTrigger asChild>
@@ -200,7 +200,7 @@ export function AppShell({
                 </SheetTrigger>
                 <SheetContent side="left" size="sm" className="gap-2">
                   <SheetHeader className="p-0">
-                    <SheetTitle className="text-16">메뉴</SheetTitle>
+                    <SheetTitle className="text-body-2-semibold">메뉴</SheetTitle>
                   </SheetHeader>
                   <nav className="-mx-2 flex flex-col gap-0.5" aria-label="대시보드 섹션">
                     <NavList
@@ -289,7 +289,7 @@ function NavGroup({
             aria-controls={open ? listId : undefined}
             onClick={onToggle}
             className={cn(
-              'text-foreground hover:bg-accent flex w-full min-w-0 items-center gap-2 rounded-md px-3 py-2 text-left text-14 font-semibold transition-colors',
+              'text-foreground hover:bg-accent flex w-full min-w-0 items-center gap-2 rounded-md px-3 py-2 text-left text-label-2-medium transition-colors',
               'focus-visible:border-ring focus-visible:ring-ring/50 outline-none focus-visible:ring-2',
             )}
           >
@@ -371,7 +371,7 @@ function NavButton({
           onClick={onClick}
           aria-current={active ? 'page' : undefined}
           className={cn(
-            'flex w-full min-w-0 items-center gap-2 rounded-md px-3 py-2 text-left text-14 font-medium transition-colors',
+            'flex w-full min-w-0 items-center gap-2 rounded-md px-3 py-2 text-left text-label-2-medium transition-colors',
             active
               ? 'bg-accent text-accent-foreground'
               : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',

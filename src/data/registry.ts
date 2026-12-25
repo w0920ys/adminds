@@ -134,12 +134,12 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.2.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '사용자가 즉시 실행할 수 있는 동작을 나타낸다. 페이지 이동은 링크를 쓴다.',
     anatomy: [
       { part: 'container', label: 'Container', note: '높이는 size 토큰, 모서리는 radius-md' },
       { part: 'prefix-icon', label: 'Prefix Icon', note: '16×16, 라벨과 8px 간격', optional: true },
-      { part: 'label', label: 'Label', note: 'text-16 / font-medium' },
+      { part: 'label', label: 'Label', note: 'text-label-1-medium' },
       { part: 'suffix-icon', label: 'Suffix Icon', note: '16×16, 라벨과 8px 간격', optional: true },
     ],
     properties: [
@@ -307,7 +307,7 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.25.0',
-    changedIn: 'v0.25.0',
+    changedIn: 'v0.32.0',
     purpose:
       '관련 있는 버튼 여럿을 하나의 덩어리로 묶는다. 상태를 켜고 끄면 Toggle Group을, 눌러서 그 자리에서 실행하고 끝나면 Button Group을 쓴다.',
     anatomy: [
@@ -379,14 +379,14 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.16.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '우클릭한 자리에서 그 대상에 대한 동작을 고르게 한다. 항상 눌러야 여는 Dropdown Menu와 달리, 마우스 오른쪽 버튼(또는 롱프레스)이 여는 자리를 정한다.',
     verified: true,
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '우클릭(또는 롱프레스)하면 그 좌표에 목록이 뜬다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 각 항목은 text-16이고 포커스되면 bg-accent, 위험한 항목은 text-destructive다. Dropdown Menu와 같은 Item 규칙을 그대로 쓴다 — 위험한 항목은 구분선 아래로 모은다.',
+        note: '우클릭(또는 롱프레스)하면 그 좌표에 목록이 뜬다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 각 항목은 text-label-2-medium이고 포커스되면 bg-accent, 위험한 항목은 text-destructive다. Dropdown Menu와 같은 Item 규칙을 그대로 쓴다 — 위험한 항목은 구분선 아래로 모은다.',
       },
     ],
     properties: [
@@ -426,13 +426,13 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '한 자리에서 여러 동작을 고르게 한다. 값을 고르는 자리에는 Select를 쓴다.',
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: "누르면 트리거 아래에 목록이 뜬다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 각 항목은 text-16이고 포커스되면 bg-accent, 위험한 항목은 text-destructive다. 위험한 항목은 구분선(bg-border, 1px) 아래로 모은다. Select와 달리 고른 항목에 Check 표시가 남지 않는다 — 여기서는 값을 고르는 것이 아니라 동작을 실행하는 것이고, 실행되면 메뉴가 닫힌다. Radix DropdownMenu는 기본이 modal이라(RemoveScroll·FocusScope·hideOthers) 열린 목록은 구조도 무대에 담지 않는다",
+        note: "누르면 트리거 아래에 목록이 뜬다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 각 항목은 text-label-2-medium이고 포커스되면 bg-accent, 위험한 항목은 text-destructive다. 위험한 항목은 구분선(bg-border, 1px) 아래로 모은다. Select와 달리 고른 항목에 Check 표시가 남지 않는다 — 여기서는 값을 고르는 것이 아니라 동작을 실행하는 것이고, 실행되면 메뉴가 닫힌다. Radix DropdownMenu는 기본이 modal이라(RemoveScroll·FocusScope·hideOthers) 열린 목록은 구조도 무대에 담지 않는다",
       },
     ],
     properties: [
@@ -493,14 +493,14 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.16.0',
-    changedIn: 'v0.16.0',
+    changedIn: 'v0.32.0',
     purpose: '가로로 늘어선 메뉴 묶음을 제공한다. 데스크톱 앱의 File/Edit/View 같은 자리다.',
     verified: true,
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '가로로 늘어선 트리거 각각이 하나의 메뉴를 연다. 열리면 트리거 아래에 목록이 뜬다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 항목은 Dropdown Menu와 같은 규칙(text-16, 포커스 bg-accent, 위험 항목 text-destructive)이다. 값을 켜고 끄는 항목은 CheckboxItem으로 왼쪽에 체크 표시를 둔다.',
+        note: '가로로 늘어선 트리거 각각이 하나의 메뉴를 연다. 열리면 트리거 아래에 목록이 뜬다. bg-popover, 테두리, radius-md, 쌓임 순서는 z-popover. 항목은 Dropdown Menu와 같은 규칙(text-label-2-medium, 포커스 bg-accent, 위험 항목 text-destructive)이다. 값을 켜고 끄는 항목은 CheckboxItem으로 왼쪽에 체크 표시를 둔다.',
       },
     ],
     properties: [
@@ -539,7 +539,7 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '지금 보고 있는 것에 서식이나 필터를 켠다. 설정을 켜고 그 자리에서 저장하는 Switch와 다르다.',
     anatomy: [
@@ -549,7 +549,7 @@ export const components: ComponentMeta[] = [
         note: '높이는 Button과 같은 control 토큰, 모서리는 radius-md. 눌리면 Radix가 data-state="on"을 붙이고 배경이 accent로 바뀐다',
       },
       { part: 'icon', label: 'Icon', note: '16×16, 라벨과 8px 간격', optional: true },
-      { part: 'label', label: 'Label', note: 'text-16 / font-medium', optional: true },
+      { part: 'label', label: 'Label', note: 'text-label-1-medium', optional: true },
       {
         part: 'group-container',
         label: 'Group Container',
@@ -655,7 +655,7 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.24.0',
-    changedIn: 'v0.24.0',
+    changedIn: 'v0.32.0',
     purpose:
       'Toggle 여러 개를 하나의 단위로 묶는다. type이 single이면 그 안에서 하나만, multiple이면 여럿이 함께 켜진다. 낱개로 켜고 끄면 충분한 자리는 Toggle을 직접 쓴다.',
     anatomy: [
@@ -754,7 +754,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.23.0',
-    changedIn: 'v0.23.0',
+    changedIn: 'v0.32.0',
     purpose:
       '날짜 하나 또는 기간을 고르는 달력 그 자체다. Date Picker가 이 위에 트리거·팝오버를 얹는다 — 팝오버로 접어 두지 않고 달력을 화면에 계속 펼쳐 둬야 할 때(예약 가능일 확인, 필터 사이드바)는 이 컴포넌트를 직접 쓴다.',
     /*
@@ -852,7 +852,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.7.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '여러 값 중 하나 이상을 켜고 끄도록 한다. 하나만 고를 수 있으면 Radio를 쓴다.',
     anatomy: [
       {
@@ -860,11 +860,11 @@ export const components: ComponentMeta[] = [
         label: 'Box',
         note: '4×4(16px), 꺼짐은 border-input, 켜짐은 bg-primary, 모서리는 radius-sm. 켜지거나 중간 상태면 안쪽에 Check 또는 Minus가 그려진다',
       },
-      { part: 'label', label: 'Label', note: 'text-16. 상자와 함께 눌리는 자리', optional: true },
+      { part: 'label', label: 'Label', note: 'text-body-2-regular. 상자와 함께 눌리는 자리', optional: true },
       {
         part: 'description',
         label: 'Description',
-        note: '라벨 아래의 보조 설명. text-muted-foreground / text-12',
+        note: '라벨 아래의 보조 설명. text-muted-foreground / text-caption-1-regular',
         optional: true,
       },
     ],
@@ -961,7 +961,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.32.0',
     purpose: '많은 항목 중에서 검색해 하나 이상을 고르게 한다. Popover 위에 세우고 트리거는 Select와 같은 모양이다. 항목이 열 개 이하면 Select로 충분하다.',
     /*
      * Search·List·Item·Empty message는 열린 표면 안에서만 존재하고
@@ -1072,7 +1072,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose:
       '달력에서 날짜 하나 또는 기간을 고르게 한다. Popover 위에 Calendar를 놓고, 트리거는 Select와 같은 모양이다.',
     /*
@@ -1177,7 +1177,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '라벨·도움말·오류를 입력 하나에 묶습니다. id를 잇는 일이 이 컴포넌트의 존재 이유입니다 — Field가 useId로 만든 id를 컨텍스트에 담아 FieldLabel의 htmlFor와 FieldControl의 aria-describedby·aria-invalid로 손 대지 않고 이어 줍니다.',
     anatomy: [
@@ -1186,7 +1186,7 @@ export const components: ComponentMeta[] = [
         label: 'Container',
         note: 'layout이 stacked면 세로로 쌓고, horizontal이면 grid-cols-[auto_1fr]로 라벨과 값 칸을 나눈다',
       },
-      { part: 'label', label: 'Label', note: 'FieldLabel. htmlFor로 Control과 이어진다. text-16 font-medium' },
+      { part: 'label', label: 'Label', note: 'FieldLabel. htmlFor로 Control과 이어진다. text-label-1-medium' },
       {
         part: 'requirement-mark',
         label: 'Requirement Mark',
@@ -1201,13 +1201,13 @@ export const components: ComponentMeta[] = [
       {
         part: 'help',
         label: 'Help',
-        note: 'FieldHelp. text-muted-foreground / text-12. 자기 id를 Field에 등록해 aria-describedby에 실린다',
+        note: 'FieldHelp. text-muted-foreground / text-caption-1-regular. 자기 id를 Field에 등록해 aria-describedby에 실린다',
         optional: true,
       },
       {
         part: 'error',
         label: 'Error',
-        note: 'FieldError. text-destructive / text-12. 도움말이 있어도 지우지 않고 함께 등록된다',
+        note: 'FieldError. text-destructive / text-caption-1-regular. 도움말이 있어도 지우지 않고 함께 등록된다',
         optional: true,
       },
     ],
@@ -1312,7 +1312,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '파일을 고르거나 끌어다 놓아 올릴 준비를 하게 합니다. 네이티브 input을 감추고 그 위에 dropzone이나 버튼을 그립니다. 이 컴포넌트는 파일을 실제로 올리지 않습니다 — 올리는 일은 이 화면을 쓰는 서비스의 몫이고, 여기서는 그 화면만 정합니다.',
     anatomy: [
@@ -1420,14 +1420,14 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.7.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '사용자가 한 줄짜리 값을 직접 입력하도록 한다. 여러 값 중 고르게 할 때는 Select를, 여러 줄이 필요하면 Textarea를 쓴다.',
     anatomy: [
       { part: 'container', label: 'Container', note: '테두리는 border-input, 높이는 size 토큰, 모서리는 radius-md' },
       {
         part: 'value',
         label: 'Value',
-        note: '사용자가 입력한 값. text-16. 비어 있으면 이 자리에 자리표시자가 대신 보인다',
+        note: '사용자가 입력한 값. text-body-2-regular. 비어 있으면 이 자리에 자리표시자가 대신 보인다',
       },
       {
         part: 'prefix-icon',
@@ -1528,7 +1528,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.25.0',
-    changedIn: 'v0.25.0',
+    changedIn: 'v0.32.0',
     purpose:
       'Input에 아이콘·버튼·짧은 텍스트를 붙여 하나의 입력처럼 보이게 묶는다. 검색 아이콘, 단위, 지우기 버튼처럼 입력과 한 몸으로 움직여야 하는 것에 쓴다.',
     anatomy: [
@@ -1602,7 +1602,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.29.0',
-    changedIn: 'v0.29.0',
+    changedIn: 'v0.32.0',
     purpose:
       '비밀번호를 가린 채 입력받고, 오른쪽 눈 아이콘으로 입력한 값을 잠깐 펼쳐 확인하게 한다. 로그인·비밀번호 재설정·비밀번호 변경에 쓴다. 가리기만 하면 될 때는 Input에 type="password"를 준다.',
     anatomy: [
@@ -1677,7 +1677,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '여럿 중 하나만 고르도록 한다. 여럿을 고를 수 있으면 Checkbox를 쓴다.',
     anatomy: [
       {
@@ -1690,11 +1690,11 @@ export const components: ComponentMeta[] = [
         label: 'Item',
         note: '4×4(16px) 원, 꺼짐은 border-input, 켜지면 border-primary. 켜지면 안쪽에 지름 8px 점이 채워진다',
       },
-      { part: 'label', label: 'Label', note: 'text-16. 항목과 함께 눌리는 자리' },
+      { part: 'label', label: 'Label', note: 'text-body-2-regular. 항목과 함께 눌리는 자리' },
       {
         part: 'description',
         label: 'Description',
-        note: '라벨 아래의 보조 설명. text-muted-foreground / text-12',
+        note: '라벨 아래의 보조 설명. text-muted-foreground / text-caption-1-regular',
         optional: true,
       },
     ],
@@ -1780,13 +1780,13 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.7.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '여러 값 중 하나를 고르게 한다. 선택지가 둘셋뿐이면 Radio를, 동작을 실행하는 자리에는 Dropdown Menu를 쓴다.',
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '테두리·높이·포커스 링은 Input과 같은 토큰을 쓴다. 나란히 놓여도 어긋나지 않는다. 오른쪽 끝에 16×16 ChevronDown이 열림 여부와 무관하게 항상 보인다. 열리면 트리거 아래에 목록이 뜬다. bg-popover, 모서리는 radius-md, 쌓임 순서는 z-popover. 목록의 각 줄은 text-16이고 포커스되면 bg-accent, 고른 항목에는 오른쪽에 16×16 Check 아이콘이 함께 보인다',
+        note: '테두리·높이·포커스 링은 Input과 같은 토큰을 쓴다. 나란히 놓여도 어긋나지 않는다. 오른쪽 끝에 16×16 ChevronDown이 열림 여부와 무관하게 항상 보인다. 열리면 트리거 아래에 목록이 뜬다. bg-popover, 모서리는 radius-md, 쌓임 순서는 z-popover. 목록의 각 줄은 text-body-2-regular이고 포커스되면 bg-accent, 고른 항목에는 오른쪽에 16×16 Check 아이콘이 함께 보인다',
       },
       {
         part: 'value',
@@ -1882,7 +1882,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.10.0',
+    changedIn: 'v0.32.0',
     purpose: '드래그하거나 화살표 키로 움직여 값을 어림잡아 고른다. Radix의 Slider를 감싼다.',
     anatomy: [
       { part: 'track', label: 'Track', note: '전체 범위를 나타내는 바탕. 늘 bg-muted다' },
@@ -1988,7 +1988,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '즉시 반영되는 켜고 끄기를 나타낸다. Checkbox와 다르다 — 체크박스는 저장을 눌러야 반영되고 스위치는 누르는 즉시 반영된다.',
     anatomy: [
@@ -2002,11 +2002,11 @@ export const components: ComponentMeta[] = [
         label: 'Thumb',
         note: '5×5(20px)의 흰 원. 상태에 따라 트랙의 왼쪽이나 오른쪽으로 옮겨간다. pending이면 이 자리에 스피너가 대신 그려진다',
       },
-      { part: 'label', label: 'Label', note: 'text-16. 켜진 상태를 뜻하는 말로 적는다', optional: true },
+      { part: 'label', label: 'Label', note: 'text-body-2-regular. 켜진 상태를 뜻하는 말로 적는다', optional: true },
       {
         part: 'description',
         label: 'Description',
-        note: '라벨 아래의 보조 설명. text-muted-foreground / text-12',
+        note: '라벨 아래의 보조 설명. text-muted-foreground / text-caption-1-regular',
         optional: true,
       },
     ],
@@ -2096,7 +2096,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '여러 줄짜리 값을 직접 입력하도록 한다. 한 줄이면 Input을 쓴다.',
     anatomy: [
       {
@@ -2107,7 +2107,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'value',
         label: 'Value',
-        note: '사용자가 입력한 값. text-16. 비어 있으면 이 자리에 자리표시자가 대신 보인다',
+        note: '사용자가 입력한 값. text-body-2-regular. 비어 있으면 이 자리에 자리표시자가 대신 보인다',
       },
       {
         part: 'handle',
@@ -2118,7 +2118,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'char-count',
         label: 'Character Count',
-        note: '글자 수 제한이 있을 때 남은 수를 보인다. text-muted-foreground / text-12',
+        note: '글자 수 제한이 있을 때 남은 수를 보인다. text-muted-foreground / text-caption-1-regular',
         optional: true,
       },
     ],
@@ -2209,7 +2209,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이다. md 이상은 고정 사이드바, 그 아래는 상단 바 + 햄버거로 여는 Sheet 메뉴로 바뀐다. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 쓴다.',
     anatomy: [],
     properties: [
@@ -2277,7 +2277,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '지금 어디에 있는지와 어떻게 왔는지를 보인다. 뒤로 가기의 대체물로 쓰지 않는다.',
     anatomy: [
       {
@@ -2288,7 +2288,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'item',
         label: 'Item',
-        note: '지나온 계층으로 가는 링크. text-16, text-muted-foreground, hover에서 text-foreground',
+        note: '지나온 계층으로 가는 링크. text-body-2-regular, text-muted-foreground, hover에서 text-foreground',
       },
       {
         part: 'separator',
@@ -2363,7 +2363,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose:
       '검색해서 곧장 실행한다. 값을 골라 폼에 담으면 Combobox고, 어딘가로 가거나 동작을 실행하면 Command다. cmdk 없이 Dialog와 이 저장소의 순수 함수만으로 세웠다.',
     anatomy: [
@@ -2459,7 +2459,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '긴 목록을 나눠 보인다. 스크롤로 계속 불러오게 하려면 무한 스크롤을 쓴다.',
     anatomy: [
       { part: 'previous', label: 'Previous', note: 'Button variant="outline" size="sm". 첫 페이지에서 비활성' },
@@ -2540,7 +2540,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose:
       '여러 단계로 이루어진 흐름에서 지금 단계와 전체 진행 상태를 보인다. state는 단계 하나의 상태이므로 Steps가 현재 단계 번호로 계산하지 않고 각 Step이 직접 받는다.',
     anatomy: [
@@ -2592,15 +2592,15 @@ export const components: ComponentMeta[] = [
         options: [
           {
             value: 'sm',
-            note: '원 size-6, 라벨 text-14, 설명 text-12. 어드민 처리 띠, 카드 머리, 사이드 패널처럼 좁은 자리에 써요',
+            note: '원 size-6, 라벨 text-label-2-medium, 설명 text-caption-1-regular. 어드민 처리 띠, 카드 머리, 사이드 패널처럼 좁은 자리에 써요',
           },
           {
             value: 'default',
-            note: '기본. 원 size-8, 라벨 text-16, 설명 text-12. 본문 폭을 쓰는 여러 단계 폼에 써요',
+            note: '기본. 원 size-8, 라벨 text-label-1-medium, 설명 text-caption-1-regular. 본문 폭을 쓰는 여러 단계 폼에 써요',
           },
           {
             value: 'lg',
-            note: '원 size-10, 라벨 text-18, 설명 text-14, 커넥터 h-0.5. 설치 안내처럼 단계가 화면의 중심일 때 써요',
+            note: '원 size-10, 라벨 text-heading-2-semibold, 설명 text-body-3-regular, 커넥터 h-0.5. 설치 안내처럼 단계가 화면의 중심일 때 써요',
           },
         ],
       },
@@ -2661,7 +2661,7 @@ export const components: ComponentMeta[] = [
         title: 'Size by place',
         body: '크기는 놓이는 자리로 골라요. 제목, 안내 문구, 버튼과 한 줄에 서는 처리 띠처럼 좁은 자리에는 sm을 써요. 이때 Steps 폭은 Fixed(w-64)로 두고 각 단계는 Fill로 나눠요. 라벨만 className으로 줄이면 원과 커넥터는 그대로 커서 주변 글자보다 Steps가 먼저 눈에 들어와요.',
         do: ['좁은 자리에는 size="sm"을 넘겨 원, 글자, 간격을 함께 줄여요'],
-        dont: ['StepLabel에 text-14를 덮어 라벨만 줄이지 않아요'],
+        dont: ['StepLabel에 다른 Text Style을 덮어 라벨만 줄이지 않아요'],
       },
     ],
     usage: [
@@ -2709,7 +2709,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '같은 자리에서 내용을 바꿔 보인다.',
     anatomy: [
       {
@@ -2720,7 +2720,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'tab',
         label: 'Tab',
-        note: "role='tab'. text-16 / font-medium, 기본은 text-muted-foreground, 활성이면 text-foreground",
+        note: "role='tab'. text-label-1-medium, 기본은 text-muted-foreground, 활성이면 text-foreground",
       },
       {
         part: 'active-indicator',
@@ -2803,7 +2803,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '여러 항목 중 필요한 것만 펼쳐 한 번에 필요한 만큼만 보인다. 포털을 쓰지 않고 페이지를 잠그지 않아 expanded를 defaultValue로 그대로 보일 수 있다.',
     anatomy: [
@@ -2919,7 +2919,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '사람이나 조직을 나타낸다.',
     anatomy: [
       {
@@ -2930,7 +2930,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'content',
         label: 'Content',
-        note: '이미지가 성공적으로 불러와지면 그 사진(object-cover)이 안을 채운다. 이미지가 없거나 아직 불러오는 동안에는 대체 글자가 대신한다 — 이름이 있으면 이니셜(첫 글자), 이름조차 없으면 일반 사람 아이콘. bg-muted, text-muted-foreground, text-12',
+        note: '이미지가 성공적으로 불러와지면 그 사진(object-cover)이 안을 채운다. 이미지가 없거나 아직 불러오는 동안에는 대체 글자가 대신한다 — 이름이 있으면 이니셜(첫 글자), 이름조차 없으면 일반 사람 아이콘. bg-muted, text-muted-foreground, text-caption-1-regular',
       },
     ],
     properties: [
@@ -3001,7 +3001,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '짧은 상태나 분류를 보인다. 누를 수 있는 동작에는 쓰지 않는다.',
     anatomy: [
       { part: 'container', label: 'Container', note: 'radius-sm, variant에 따른 배경·글자색' },
@@ -3011,7 +3011,7 @@ export const components: ComponentMeta[] = [
         note: '1.5×1.5, bg-current로 글자색을 그대로 물려받는다',
         optional: true,
       },
-      { part: 'label', label: 'Label', note: 'text-12 / font-bold' },
+      { part: 'label', label: 'Label', note: 'text-caption-1-semibold' },
     ],
     properties: [
       {
@@ -3082,7 +3082,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose: '관련된 내용을 하나의 틀로 묶어 보인다. 안쪽 구획은 Separator로 나눈다.',
     anatomy: [
       { part: 'container', label: 'Container', note: 'rounded-lg. variant에 따른 테두리, 면, 그림자' },
@@ -3092,11 +3092,11 @@ export const components: ComponentMeta[] = [
         note: 'grid. Action이 있으면 두 번째 열을 만들어 오른쪽 끝에 고정한다',
         optional: true,
       },
-      { part: 'title', label: 'Title', note: 'font-semibold' },
+      { part: 'title', label: 'Title', note: 'text-heading-2-semibold' },
       {
         part: 'description',
         label: 'Description',
-        note: 'text-muted-foreground text-16',
+        note: 'text-muted-foreground text-body-2-regular',
         optional: true,
       },
       {
@@ -3215,10 +3215,10 @@ export const components: ComponentMeta[] = [
       {
         part: 'title',
         label: 'Title',
-        note: 'text-12 text-muted-foreground. 있으면 머리 줄이 생기고 아래에 border-b가 그어져요',
+        note: 'text-caption-1-regular text-muted-foreground. 있으면 머리 줄이 생기고 아래에 border-b가 그어져요',
         optional: true,
       },
-      { part: 'code', label: 'Code', note: 'font-mono text-14, 좌우 여백 px-4, 위아래 py-3' },
+      { part: 'code', label: 'Code', note: 'font-mono text-body-3-regular, 좌우 여백 px-4, 위아래 py-3' },
       { part: 'copy', label: 'Copy Button', note: "Button ghost, size sm. 아이콘과 '복사' 글자가 늘 보여요" },
     ],
     properties: [
@@ -3304,7 +3304,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '접히는 자리 하나를 감싼다. Accordion과 달리 트리거를 헤딩으로 감싸지 않아, 카드 안이든 표 행 안이든 제목 층위를 새로 만들지 않고 놓을 수 있다.',
     anatomy: [
@@ -3385,7 +3385,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.13.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose:
       '여러 행을 훑어보고 골라 한꺼번에 다루는 어드민 표다. 정렬·페이지 나눔·선택을 한 벌로 갖춰 목록 화면마다 그 셋을 다시 짜지 않게 한다. 세 상태 모두 비제어가 기본이고, 이름이 같은 prop을 주면 그때부터 부모가 쥔다.',
     anatomy: [
@@ -3595,7 +3595,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '라벨과 값의 쌍을 나열해 상세 정보를 보인다. <dl>·<dt>·<dd>를 써 키와 값이라는 뜻을 마크업에 그대로 담는다.',
     anatomy: [
@@ -3683,7 +3683,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.24.0',
-    changedIn: 'v0.24.0',
+    changedIn: 'v0.32.0',
     purpose:
       'media·title·description·actions 조합이 행마다 달라지는 목록 한 칸을 만든다. 열이 고정된 데이터는 Table을, 폼 입력을 보여야 하면 Field를 대신 쓴다.',
     anatomy: [
@@ -3776,7 +3776,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보인다. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이다.',
     anatomy: [],
     properties: [
@@ -3849,7 +3849,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose: '페이지 상단의 타이틀 영역이다. 제목과 설명을 왼쪽에, 기간 선택 같은 동작을 오른쪽에 둔다.',
     anatomy: [],
     properties: [
@@ -3907,7 +3907,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.16.0',
-    changedIn: 'v0.16.0',
+    changedIn: 'v0.32.0',
     purpose: '화면을 여러 패널로 나누고, 경계를 드래그해 각 패널의 크기를 바꾸게 한다.',
     verified: true,
     anatomy: [
@@ -3953,7 +3953,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.12.0',
+    changedIn: 'v0.32.0',
     purpose:
       '브라우저의 기본 스크롤바는 운영체제마다 다르게 생기고 다크 모드에서 색이 따라오지 않는다. Radix가 그 자리에 자기 스크롤바를 그려 토큰으로 칠할 수 있게 한다. 굴리는 일 자체는 브라우저가 그대로 한다.',
     anatomy: [
@@ -4055,7 +4055,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.9.0',
+    changedIn: 'v0.32.0',
     purpose: '가로 또는 세로로 선을 그어 화면의 영역을 나눈다. 기본은 장식이므로 뜻이 있는 경계에서만 decorative를 거짓으로 둔다.',
     anatomy: [],
     properties: [
@@ -4110,12 +4110,12 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose: '어드민의 중심 화면이다. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러낸다. 다음 방향을 고르는 일은 호출하는 쪽의 몫이다.',
     anatomy: [
-      { part: 'header', label: 'Header', note: 'bg-surface-raised. 열 이름을 담는 행. text-12 font-bold' },
+      { part: 'header', label: 'Header', note: 'bg-surface-raised. 열 이름을 담는 행. text-caption-1-semibold' },
       { part: 'row', label: 'Row', note: '높이는 density가 정한다 — --spacing-row 또는 --spacing-row-compact' },
-      { part: 'cell', label: 'Cell', note: 'text-14. 숫자 칸은 text-right에 tabular-nums' },
+      { part: 'cell', label: 'Cell', note: 'text-body-3-regular. 숫자 칸은 text-right에 tabular-nums' },
       {
         part: 'select-cell',
         label: 'Select cell',
@@ -4222,7 +4222,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.32.0',
     purpose: '증감률을 화살표와 색으로 보인다. 색만으로 좋고 나쁨을 말하지 않는다.',
     anatomy: [],
     properties: [
@@ -4280,7 +4280,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.18.0',
-    changedIn: 'v0.22.0',
+    changedIn: 'v0.32.0',
     purpose: '시간에 따른 값의 흐름을 채워진 영역으로 보인다. 값 자체보다 크기·비중의 인상을 강조할 때 막대·선보다 낫다.',
     anatomy: [],
     properties: [
@@ -4340,7 +4340,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.18.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '카테고리별 값을 막대로 비교한다. 순위·크기 비교의 기본 차트다.',
     anatomy: [],
     properties: [
@@ -4400,7 +4400,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.28.0',
+    changedIn: 'v0.32.0',
     purpose: '여러 단계를 거치며 줄어드는 값을 보인다. 어디서 많이 빠지는지, 처음부터 끝까지 몇 %가 남는지를 함께 본다.',
     anatomy: [],
     properties: [],
@@ -4428,7 +4428,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.18.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '시간에 따라 값이 어떻게 늘고 주는지 보인다. 여러 계열을 겹쳐 비교할 때도 쓴다.',
     anatomy: [],
     properties: [
@@ -4478,7 +4478,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.18.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '전체에서 각 항목이 차지하는 비율을 보인다. 항목이 4~6개 안팎일 때 가장 잘 읽힌다.',
     anatomy: [],
     properties: [
@@ -4527,7 +4527,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.18.0',
-    changedIn: 'v0.22.0',
+    changedIn: 'v0.32.0',
     purpose: '여러 축에 걸친 값을 한 도형으로 보인다. 역량·평가 항목처럼 서로 다른 기준을 한눈에 비교할 때 쓴다.',
     anatomy: [],
     properties: [
@@ -4575,7 +4575,7 @@ export const components: ComponentMeta[] = [
     category: 'chart',
     status: 'stable',
     addedIn: 'v0.18.0',
-    changedIn: 'v0.18.0',
+    changedIn: 'v0.32.0',
     purpose: '목표 대비 달성률이나 여러 항목의 합을 둥근 막대로 보인다.',
     anatomy: [],
     properties: [
@@ -4624,12 +4624,12 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.21.0',
+    changedIn: 'v0.32.0',
     purpose: '화면에 머무르는 알림을 보인다. 잠깐 나타났다 사라져도 되면 Toast를 쓴다.',
     anatomy: [
-      { part: 'icon', label: 'Icon', note: '24×24, Title(text-16)과 시각적으로 비슷한 무게로 맞춘 크기다. variant가 정하는 색을 그대로 물려받는다' },
-      { part: 'title', label: 'Title', note: 'text-16 / font-medium' },
-      { part: 'body', label: 'Body', note: 'text-muted-foreground / text-16', optional: true },
+      { part: 'icon', label: 'Icon', note: '24×24, Title(text-body-2-semibold)과 시각적으로 비슷한 무게로 맞춘 크기다. variant가 정하는 색을 그대로 물려받는다' },
+      { part: 'title', label: 'Title', note: 'text-body-2-semibold' },
+      { part: 'body', label: 'Body', note: 'text-muted-foreground / text-body-2-regular', optional: true },
       { part: 'action', label: 'Action', note: 'Button을 그대로 재사용한다', optional: true },
       { part: 'dismiss', label: 'Dismiss', note: '닫기 버튼. 16×16', optional: true },
     ],
@@ -4720,13 +4720,13 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: '되돌릴 수 없는 동작을 실행하기 전에 취소와 실행 중 하나를 고르게 한다.',
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 가운데 정렬된 컨테이너(bg-background, 테두리, radius-lg, shadow-lg)가 뜬다. 컨테이너 안은 제목(text-20 font-semibold)·본문(text-16 text-muted-foreground)·오른쪽 정렬된 취소·실행 버튼 순서로 쌓이고, Dialog와 달리 닫기(X) 아이콘이 없다 — 나가는 길은 취소 버튼 하나다. 바깥을 눌러도 닫히지 않고 접근성 트리에서 alertdialog로 읽힌다(설치한 패키지의 소스로 확인). 쌓임 순서는 z-overlay. 컨테이너는 화면 전체를 덮어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 본다',
+        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 가운데 정렬된 컨테이너(bg-background, 테두리, radius-lg, shadow-lg)가 뜬다. 컨테이너 안은 제목(text-heading-1-semibold)·본문(text-body-2-regular text-muted-foreground)·오른쪽 정렬된 취소·실행 버튼 순서로 쌓이고, Dialog와 달리 닫기(X) 아이콘이 없다 — 나가는 길은 취소 버튼 하나다. 바깥을 눌러도 닫히지 않고 접근성 트리에서 alertdialog로 읽힌다(설치한 패키지의 소스로 확인). 쌓임 순서는 z-overlay. 컨테이너는 화면 전체를 덮어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 본다',
       },
     ],
     properties: [
@@ -4796,13 +4796,13 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.29.0',
+    changedIn: 'v0.32.0',
     purpose: '흐름을 멈추고 확인이나 입력을 받는다.',
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 가운데 정렬된 컨테이너(bg-background, 테두리, radius-lg, shadow-lg)가 뜬다. 컨테이너 안은 제목(text-20 font-semibold)·본문(text-16 text-muted-foreground)·오른쪽 정렬된 동작 버튼 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 항상 있다. 쌓임 순서는 z-overlay. 컨테이너는 화면 전체를 덮어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 본다',
+        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 가운데 정렬된 컨테이너(bg-background, 테두리, radius-lg, shadow-lg)가 뜬다. 컨테이너 안은 제목(text-heading-1-semibold)·본문(text-body-2-regular text-muted-foreground)·오른쪽 정렬된 동작 버튼 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 항상 있다. 쌓임 순서는 z-overlay. 컨테이너는 화면 전체를 덮어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 본다',
       },
     ],
     /*
@@ -4875,7 +4875,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose:
       '표나 목록에 보일 내용이 없을 때 무엇이 없는지, 왜 없는지, 무엇을 할 수 있는지 안내한다. 아직 만든 것이 없는 것과 불러오지 못한 것을 variant로 구별한다.',
     anatomy: [
@@ -4984,7 +4984,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.10.0',
+    changedIn: 'v0.32.0',
     purpose: '트리거를 누르면 그 곁에 곁들여 보는 내용을 띄운다.',
     anatomy: [
       {
@@ -5061,7 +5061,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.9.0',
+    changedIn: 'v0.32.0',
     purpose:
       '작업이 얼마나 끝났는지 막대 길이로 보인다. Radix의 Progress를 감싸 role="progressbar"와 aria-valuenow를 맡기고, Indicator는 width 대신 translateX로 값만큼만 보이게 민다.',
     anatomy: [
@@ -5186,13 +5186,13 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.14.0',
+    changedIn: 'v0.32.0',
     purpose: 'Radix의 Dialog를 감싸 가장자리에 붙인다. 목록이나 작업 맥락을 곁에 둔 채 이어서 일할 때 쓴다.',
     anatomy: [
       {
         part: 'trigger',
         label: 'Trigger',
-        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 side가 정한 가장자리에 붙는 컨테이너(bg-background, 테두리, shadow-lg)가 뜬다. 컨테이너는 좌우에서 열리면 세로 전체를, 위아래에서 열리면 가로 전체를 채우고 반대쪽 치수만 size가 정한 max-w 또는 max-h로 제한한다. 안은 제목(text-20 font-semibold)·본문(text-16 text-muted-foreground)이 있는 Header, 스크롤되는 Body, 오른쪽 정렬된 동작 버튼이 있는 Footer 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 항상 있다. 쌓임 순서는 z-overlay. 컨테이너는 화면 가장자리에 붙어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 본다',
+        note: '누르면 화면 전체를 덮는 반투명 덮개(bg-black/50)와 side가 정한 가장자리에 붙는 컨테이너(bg-background, 테두리, shadow-lg)가 뜬다. 컨테이너는 좌우에서 열리면 세로 전체를, 위아래에서 열리면 가로 전체를 채우고 반대쪽 치수만 size가 정한 max-w 또는 max-h로 제한한다. 안은 제목(text-heading-1-semibold)·본문(text-body-2-regular text-muted-foreground)이 있는 Header, 스크롤되는 Body, 오른쪽 정렬된 동작 버튼이 있는 Footer 순서로 쌓이고, 오른쪽 위 모서리에 닫기(X) 아이콘이 항상 있다. 쌓임 순서는 z-overlay. 컨테이너는 화면 가장자리에 붙어 구조도 무대 안에 담을 수 없으므로 나머지 부위는 Usage에서 실제로 눌러서 본다',
       },
     ],
     /*
@@ -5262,7 +5262,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.9.0',
-    changedIn: 'v0.9.0',
+    changedIn: 'v0.32.0',
     purpose:
       '아직 도착하지 않은 내용의 자리를 실제 모양에 가까운 뼈대로 채운다. 뼈대 자체는 aria-hidden이고, 불러오는 중이라는 사실은 role="status" 문구가 따로 알린다.',
     anatomy: [],
@@ -5342,7 +5342,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.24.0',
-    changedIn: 'v0.24.0',
+    changedIn: 'v0.32.0',
     purpose:
       '지금 무언가 처리되고 있다는 사실만 알린다. 얼마나 남았는지는 모른다 — 퍼센트를 알면 Progress, 도착할 내용의 모양을 알면 Skeleton을 대신 쓴다.',
     anatomy: [],
@@ -5408,7 +5408,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.30.0',
+    changedIn: 'v0.32.0',
     purpose: '잠깐 나타났다 사라지는 알림을 보인다. 화면에 계속 남아야 하면 Alert를 쓴다.',
     anatomy: [
       {
@@ -5416,7 +5416,7 @@ export const components: ComponentMeta[] = [
         label: 'Container',
         note: 'bg-popover, 테두리, radius-md, 쌓임 순서는 z-toast(50). variant마다 테두리·배경 색조가 다르고 아이콘은 없다. Toast는 항상 앱 전체에 하나뿐인 뷰포트로 Portal되어 화면 오른쪽 아래에 뜬다 — 이 문서의 예시는 격자마다 제자리에 보여야 하므로 문서 전용 뷰포트에 열림 상태를 고정해 두었다. 실제 Toast는 이렇게 붙박이로 있지 않고 5초 안에 사라진다. Usage의 저장 완료만 진짜로 나타났다 사라지는 예시다',
       },
-      { part: 'message', label: 'Message', note: 'text-16. 한두 줄 안에서 끝나는 짧은 문장' },
+      { part: 'message', label: 'Message', note: 'text-body-2-regular. 한두 줄 안에서 끝나는 짧은 문장' },
       {
         part: 'action',
         label: 'Action',
@@ -5492,7 +5492,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.31.0',
+    changedIn: 'v0.32.0',
     purpose: '가리키는 것의 이름이나 짧은 설명을 보인다.',
     anatomy: [
       {
@@ -5503,7 +5503,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'content',
         label: 'Content',
-        note: '말풍선 몸통이에요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-14, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
+        note: '말풍선 몸통이에요. 바탕은 bg-foreground(라이트는 검정, 다크는 흰색), 글자는 text-background와 text-body-3-regular, 모서리는 radius-md이고 테두리와 그림자는 없어요. 쌓임 순서는 z-popover예요. 자리는 placement로 정해요(Placement 절 참고). 표 헤더처럼 넘침이 있는 컨테이너 안에서도 잘리지 않도록 Portal로 렌더링돼요',
       },
       {
         part: 'tail',

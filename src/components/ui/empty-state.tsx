@@ -88,7 +88,7 @@ function EmptyStateIcon({ className, ...props }: React.ComponentProps<'div'>) {
 
 function EmptyStateTitle({ className, ...props }: React.ComponentProps<'p'>) {
   return (
-    <p data-slot="empty-state-title" className={cn('text-16 font-semibold', className)} {...props} />
+    <p data-slot="empty-state-title" className={cn('text-body-2-semibold', className)} {...props} />
   )
 }
 
@@ -96,7 +96,7 @@ function EmptyStateDescription({ className, ...props }: React.ComponentProps<'p'
   return (
     <p
       data-slot="empty-state-description"
-      className={cn('text-muted-foreground max-w-sm text-16', className)}
+      className={cn('text-muted-foreground max-w-sm text-body-2-regular', className)}
       {...props}
     />
   )

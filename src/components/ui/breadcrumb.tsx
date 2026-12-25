@@ -12,7 +12,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        'text-muted-foreground flex flex-wrap items-center gap-1.5 text-16',
+        'text-muted-foreground flex flex-wrap items-center gap-1.5 text-body-2-regular',
         className,
       )}
       {...props}
@@ -69,7 +69,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {
     <span
       data-slot="breadcrumb-page"
       aria-current="page"
-      className={cn('text-foreground truncate font-medium', className)}
+      className={cn('text-foreground text-body-2-semibold truncate', className)}
       {...props}
     />
   )

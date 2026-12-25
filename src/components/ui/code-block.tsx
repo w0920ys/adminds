@@ -95,7 +95,7 @@ function CodeBlock({
       data-slot="code-block-code"
       tabIndex={wrap ? undefined : 0}
       className={cn(
-        'w-0 min-w-0 flex-1 px-4 py-3 font-mono text-14 [tab-size:2] [word-break:normal] outline-none',
+        'w-0 min-w-0 flex-1 px-4 py-3 font-mono text-body-3-regular [tab-size:2] [word-break:normal] outline-none',
         'focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:ring-inset',
         /*
          * 가로 스크롤 막대는 border 색의 얇은 막대로 칠한다. 토큰에 color-scheme이
@@ -120,7 +120,7 @@ function CodeBlock({
       {title ? (
         <>
           <div className="flex min-h-control items-center justify-between gap-2 border-b py-1 pr-2 pl-4">
-            <span data-slot="code-block-title" className="text-muted-foreground truncate text-12 font-medium">{title}</span>
+            <span data-slot="code-block-title" className="text-muted-foreground truncate text-caption-1-regular">{title}</span>
             {copyButton}
           </div>
           <div className="flex">{pre}</div>

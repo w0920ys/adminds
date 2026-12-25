@@ -310,8 +310,8 @@ function FileUploadItem({
     >
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-16 font-medium">{name}</p>
-          {size != null && <p className="text-muted-foreground text-12">{formatFileSize(size)}</p>}
+          <p className="truncate text-body-2-semibold">{name}</p>
+          {size != null && <p className="text-muted-foreground text-caption-1-regular">{formatFileSize(size)}</p>}
         </div>
         {onRemove && (
           <button
@@ -333,7 +333,7 @@ function FileUploadItem({
       </div>
       {progress != null && <Progress value={progress} size="sm" />}
       {error && (
-        <p id={errorId} className="text-destructive text-12">
+        <p id={errorId} className="text-destructive text-caption-1-regular">
           {error}
         </p>
       )}

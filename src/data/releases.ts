@@ -29,6 +29,33 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.32.0',
+    publishedAt: '2026-12-26',
+    title: 'Text Style 13개를 들이고 컴포넌트 문서를 Design과 Web 탭으로 나눴어요',
+    purpose: '글자를 크기, 줄 간격, 굵기, 자간을 묶은 Text Style 13개로 통일하고, 컴포넌트 문서에서 가져다 쓰는 법을 Web 탭에 모았어요.',
+    changes: [
+      { target: 'Foundations / Typography', type: 'New', note: 'Text Style 13개(text-display-1-semibold부터 text-caption-1-semibold까지)를 tokens.css에 더하고 Text Style 절에 이름 규칙과 고르는 법을 적었어요.' },
+      { target: 'Foundations / Typography', type: 'New', note: '등폭 글꼴 토큰 --font-mono를 더했어요. 인라인 코드와 Code Block은 Body 3 크기에 이 글꼴을 써요.' },
+      { target: 'Components / Code Block', type: 'New', note: '복사 버튼이 늘 보이는 Code Block을 더했어요.' },
+      { target: 'Components', type: 'New', note: '모든 컴포넌트 문서를 Design 탭과 Web 탭으로 나눴어요. Web 탭에는 설치 명령, import, 사용 예, 고른 옵션의 코드, props 표가 있고 props는 소스에서 읽어요.' },
+      { target: 'Components', type: 'Updated', note: '모든 컴포넌트의 글자를 Text Style로 옮겼어요. 크기와 굵기를 따로 쓰던 자리는 Text Style 하나로 바꿨어요.' },
+      { target: 'Components / Dropdown Menu', type: 'Updated', note: 'Dropdown Menu, Context Menu, Menubar, Command의 항목이 text-16 Regular에서 Label 2 Medium(text-14)으로 바뀌어요. Select와 Combobox의 선택지는 그대로예요.' },
+      { target: 'Components / Dropdown Menu', type: 'Updated', note: 'Dropdown Menu, Context Menu, Command의 묶음 이름이 굵고 넓은 글자에서 Caption 1 Regular로 바뀌어요.' },
+      { target: 'Components / Table', type: 'Updated', note: 'Table 머리와 Badge 글자가 bold에서 Caption 1 Semibold로 바뀌어요.' },
+      { target: 'Components / Dialog', type: 'Updated', note: 'Dialog, Alert Dialog, Sheet 제목은 Heading 1 Semibold, Card 제목은 Heading 2 Semibold로 바뀌어 자간이 조금 좁아지고, Card 제목은 줄 간격도 Text Style을 따라요.' },
+      { target: 'Components / Metric Card', type: 'Updated', note: '라벨이 text-12 Medium에서 Caption 1 Regular로 바뀌어요.' },
+      { target: 'Components / Alert', type: 'Updated', note: 'Alert 제목, Item 제목, File Upload 파일 이름, Breadcrumb 현재 페이지, Calendar 연월이 Medium에서 Body 2 Semibold로 바뀌어요.' },
+      { target: 'Components / Steps', type: 'Updated', note: 'lg 크기의 번호와 단계 이름이 Medium에서 Heading 2 Semibold로 굵어지고, sm 번호는 Caption 1 Regular로 바뀌어요.' },
+      { target: 'Components / Calendar', type: 'Updated', note: 'sm 크기 날짜와 Avatar 이니셜, Chart Funnel 도형 안 라벨, Code Block 머리 이름이 Medium에서 Caption 1 Regular로 바뀌어요.' },
+      { target: 'Components / Chart', type: 'Updated', note: '툴팁 값은 Caption 1 Semibold, 툴팁 이름은 Caption 1 Regular, Chart Radial 가운데 합계는 bold에서 Display 2 Semibold로 바뀌어요.' },
+      { target: 'Components / App Shell', type: 'Updated', note: '메뉴 묶음 제목이 Semibold에서 Label 2 Medium으로 바뀌어요.' },
+      { target: 'Docs', type: 'Updated', note: '문서와 사이트 틀의 글자를 Text Style로 맞췄어요. 메뉴와 목차는 Label 2 Medium(text-14), 절 제목은 Heading 1 Semibold(text-20)예요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Foundations', 'Components', 'Patterns'],
+  },
+  {
     version: 'v0.31.0',
     publishedAt: '2026-12-22',
     title: '회색 바탕에 흰 구획을 얹는 배경 층 규칙과 새 Tooltip, Steps 크기를 더했어요',

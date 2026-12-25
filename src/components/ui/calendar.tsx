@@ -21,9 +21,19 @@ export type CalendarSize = 'sm' | 'default' | 'lg'
  * DatePicker가 그대로 이어 준다.
  */
 const CELL_SIZE: Record<CalendarSize, string> = {
-  sm: 'size-7 text-12',
-  default: 'size-8 text-14',
-  lg: 'size-9 text-14',
+  sm: 'size-7 text-caption-1-regular',
+  default: 'size-8 text-label-2-medium',
+  lg: 'size-9 text-label-2-medium',
+}
+
+/*
+ * 오늘 날짜는 같은 크기의 Semibold로 굵힌다. 날짜 칸의 Text Style이 크기마다
+ * 달라서(sm은 Caption 1, 그 위는 Label 2) 오늘 표시도 크기를 따라간다.
+ */
+const TODAY_TEXT: Record<CalendarSize, string> = {
+  sm: 'text-caption-1-semibold',
+  default: 'text-body-3-semibold',
+  lg: 'text-body-3-semibold',
 }
 
 /*
@@ -245,7 +255,7 @@ function Calendar(props: CalendarProps) {
         >
           <ChevronLeft className="size-4" aria-hidden />
         </button>
-        <p className="text-16 font-medium" aria-live="polite">
+        <p className="text-body-2-semibold" aria-live="polite">
           {view.year}년 {view.month + 1}월
         </p>
         <button
@@ -276,7 +286,7 @@ function Calendar(props: CalendarProps) {
                 key={label}
                 scope="col"
                 className={cn(
-                  'text-muted-foreground pb-1 text-12 font-normal',
+                  'text-muted-foreground text-caption-1-regular pb-1',
                   HEADER_CELL_WIDTH[size],
                 )}
               >
@@ -376,12 +386,12 @@ function Calendar(props: CalendarProps) {
                       onClick={() => handleDayClick(cell)}
                       onKeyDown={(event) => handleDayKeyDown(event, cell)}
                       className={cn(
-                        'grid place-items-center rounded-full font-medium outline-none transition',
+                        'grid place-items-center rounded-full outline-none transition',
                         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
                         CELL_SIZE[size],
                         !cell.inMonth && 'text-muted-foreground',
                         cell.inMonth && !isBoundary && !disabled && 'text-foreground',
-                        isToday && !isBoundary && !disabled && 'border-foreground/60 border font-semibold',
+                        isToday && !isBoundary && !disabled && cn('border-foreground/60 border', TODAY_TEXT[size]),
                         isBoundary && !disabled && 'bg-primary text-primary-foreground',
                         !disabled && !isBoundary && 'hover:bg-accent hover:text-accent-foreground',
                         /*

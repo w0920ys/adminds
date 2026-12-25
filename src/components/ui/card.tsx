@@ -124,7 +124,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-title"
-      className={cn('text-18 leading-none font-semibold', className)}
+      className={cn('text-heading-2-semibold', className)}
       {...props}
     />
   )
@@ -134,7 +134,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-description"
-      className={cn('text-muted-foreground text-16', className)}
+      className={cn('text-muted-foreground text-body-2-regular', className)}
       {...props}
     />
   )

@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils'
  * 비슷해지게 했다.
  */
 const alertVariants = cva(
-  'relative flex w-full items-start gap-3 rounded-md border p-4 text-16 [&>svg]:box-content [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:rounded-md [&>svg]:p-1',
+  'relative flex w-full items-start gap-3 rounded-md border p-4 text-body-2-regular [&>svg]:box-content [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:rounded-md [&>svg]:p-1',
   {
     variants: {
       variant: {
@@ -74,7 +74,7 @@ function Alert({
 }
 
 function AlertTitle({ className, ...props }: React.ComponentProps<'p'>) {
-  return <p data-slot="alert-title" className={cn('font-medium', className)} {...props} />
+  return <p data-slot="alert-title" className={cn('text-body-2-semibold', className)} {...props} />
 }
 
 function AlertDescription({ className, ...props }: React.ComponentProps<'p'>) {
