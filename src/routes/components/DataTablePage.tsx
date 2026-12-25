@@ -156,7 +156,7 @@ function renderDataTable(options: RenderOptions, context?: RenderContext) {
   return (
     <div className="w-full max-w-sm">
       <DataTable
-        label={`${stage} · 밀도 ${density} · 선택 ${selection} · 상태 ${state}인 컴포넌트 목록`}
+        label={`${stage}, 밀도 ${density}, 선택 ${selection}, 상태 ${state}인 컴포넌트 목록`}
         columns={axisColumns}
         rows={axisRows}
         getRowId={rowId}
@@ -710,7 +710,7 @@ function AnatomyPreview() {
 
 export function DataTablePage() {
   const meta = getComponent('data-table')
-  if (!meta) return <Placeholder title="Data Table 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Data Table 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

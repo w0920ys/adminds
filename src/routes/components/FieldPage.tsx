@@ -321,7 +321,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function FieldPage() {
   const meta = getComponent('field')
-  if (!meta) return <Placeholder title="Field 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Field 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

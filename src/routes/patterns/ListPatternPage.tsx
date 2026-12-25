@@ -485,7 +485,7 @@ function renderCase(caseId: string): ReactNode {
 
 export function ListPatternPage() {
   const meta = getPattern('list')
-  if (!meta) return <Placeholder title="List 패턴 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="List 패턴 메타를 찾을 수 없어요" />
 
   return (
     <PatternPage

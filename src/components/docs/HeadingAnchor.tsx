@@ -42,7 +42,7 @@ export function HeadingAnchor() {
       className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:opacity-100 ml-2 inline-grid size-6 shrink-0 place-items-center rounded align-middle opacity-0 group-hover:opacity-100"
     >
       <span aria-live="polite" className="sr-only">
-        {state === 'copied' ? '복사했습니다' : state === 'failed' ? '복사하지 못했습니다' : ''}
+        {state === 'copied' ? '복사했어요' : state === 'failed' ? '복사하지 못했어요' : ''}
       </span>
       {state === 'copied' ? (
         <Check size={14} className="text-success" aria-hidden />

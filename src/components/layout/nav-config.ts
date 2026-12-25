@@ -42,7 +42,7 @@ export const sections: NavSection[] = [
     label: 'Get started',
     to: '/',
     items: [
-      { to: '/', label: 'Overview', summary: '이 디자인 시스템이 무엇이고 어디서부터 읽는가', updatedAt: '2026-08-29' },
+      { to: '/', label: 'Overview', summary: '이 디자인 시스템의 소개와 읽는 순서', updatedAt: '2026-08-29' },
       { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', updatedAt: '2026-12-26' },
       { to: '/get-started/principles', label: 'Principles', summary: '판단이 갈릴 때 기대는 원칙', updatedAt: '2026-08-29' },
     ],
@@ -57,7 +57,7 @@ export const sections: NavSection[] = [
       {
         to: '/foundations/color',
         label: 'Color',
-        summary: '역할 기반 시맨틱 색 토큰과 라이트·다크 대응',
+        summary: '역할 기반 시맨틱 색 토큰과 라이트, 다크 대응',
         updatedAt: '2026-12-17',
         children: [
           { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', updatedAt: '2026-12-22' },
@@ -67,10 +67,10 @@ export const sections: NavSection[] = [
       { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', updatedAt: '2026-12-26' },
       { to: '/foundations/spacing', label: 'Spacing', summary: '4px 기반 간격과 어드민 밀도 축', updatedAt: '2026-08-29' },
       { to: '/foundations/layout', label: 'Layout', summary: '반응형 기준점, 콘텐츠 폭, Container Grid System', updatedAt: '2026-12-22' },
-      { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기·스트로크·사용 규칙', updatedAt: '2026-08-29' },
+      { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기, 스트로크, 사용 규칙', updatedAt: '2026-08-29' },
       { to: '/foundations/state', label: 'State', summary: '상호작용 상태의 표현 규칙', updatedAt: '2026-08-29' },
       { to: '/foundations/voice-and-tone', label: 'Voice and Tone', summary: '어드민이 사용자에게 말하는 방식', updatedAt: '2026-08-29' },
-      { to: '/foundations/writing', label: 'Writing', summary: '라벨·문구·오류 메시지 작성 규칙', updatedAt: '2026-12-26' },
+      { to: '/foundations/writing', label: 'Writing', summary: '라벨, 문구, 오류 메시지 작성 규칙', updatedAt: '2026-12-26' },
     ],
   },
   {
@@ -180,7 +180,7 @@ export const sections: NavSection[] = [
       { to: '/patterns', label: 'Overview', summary: '여러 부품을 엮는 화면 단위의 규칙', updatedAt: '2026-08-29' },
       { to: '/patterns/list', label: 'List', summary: '여러 항목을 훑고 걸러 하나를 고르는 화면', updatedAt: '2026-08-29' },
       { to: '/patterns/detail', label: 'Detail', summary: '항목 하나를 갈래로 나눠 보이는 화면', updatedAt: '2026-08-29' },
-      { to: '/patterns/form', label: 'Form', summary: '라벨·도움말·오류의 배치를 정하는 입력 화면', updatedAt: '2026-08-29' },
+      { to: '/patterns/form', label: 'Form', summary: '라벨, 도움말, 오류의 배치를 정하는 입력 화면', updatedAt: '2026-08-29' },
       { to: '/patterns/empty-and-error', label: 'Empty and error', summary: '비어 있을 때와 실패했을 때의 화면', updatedAt: '2026-08-29' },
       { to: '/patterns/destructive-confirm', label: 'Destructive confirm', summary: '되돌릴 수 없는 동작을 묻고 알리는 흐름', updatedAt: '2026-08-27' },
     ],
@@ -189,7 +189,7 @@ export const sections: NavSection[] = [
     id: 'updates',
     label: 'Updates',
     to: '/updates',
-    items: [{ to: '/updates', label: 'Overview', summary: '버전마다 무엇이 바뀌었는가', updatedAt: '2026-08-29' }],
+    items: [{ to: '/updates', label: 'Overview', summary: '버전마다 바뀐 것', updatedAt: '2026-08-29' }],
   },
 ]
 

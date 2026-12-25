@@ -283,7 +283,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function AlertPage() {
   const meta = getComponent('alert')
-  if (!meta) return <Placeholder title="Alert 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Alert 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

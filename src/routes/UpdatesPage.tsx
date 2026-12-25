@@ -20,17 +20,17 @@ export function UpdatesPage() {
   return (
     <DocPage
       title="Updates"
-      description="버전마다 무엇을 새로 넣고 무엇을 고쳤는지 모은 기록입니다. 최신 버전이 맨 위에 옵니다."
+      description="버전마다 무엇을 새로 넣고 무엇을 고쳤는지 모은 기록이에요. 최신 버전이 맨 위에 와요."
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-body-2-regular">
           이 디자인 시스템은 releases.ts 한 곳에 버전 기록을 두고, Updates는 그 기록을
-          최신순으로 펼쳐 보여줍니다. 화면 위쪽 제목 옆에 붙는 버전 번호도 같은
-          기록에서 가장 최신 것을 가져옵니다.
+          최신순으로 펼쳐 보여줘요. 화면 위쪽 제목 옆에 붙는 버전 번호도 같은
+          기록에서 가장 최신 것을 가져와요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
-          버전을 열면 그 버전에서 바뀐 항목을 대상과 종류로 나눠 보여줍니다. 종류는
-          새로 생긴 것(New), 기존 것이 바뀐 것(Updated), 문제를 고친 것(Fixed) 셋입니다.
+          버전을 열면 그 버전에서 바뀐 항목을 대상과 종류로 나눠 보여줘요. 종류는
+          새로 생긴 것(New), 기존 것이 바뀐 것(Updated), 문제를 고친 것(Fixed) 셋이에요.
         </p>
       </DocSection>
 

@@ -306,7 +306,7 @@ function renderCase(caseId: string): ReactNode {
 
 export function EmptyAndErrorPatternPage() {
   const meta = getPattern('empty-and-error')
-  if (!meta) return <Placeholder title="Empty and error 패턴 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Empty and error 패턴 메타를 찾을 수 없어요" />
 
   return (
     <PatternPage

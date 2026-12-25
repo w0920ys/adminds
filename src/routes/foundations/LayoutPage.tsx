@@ -30,37 +30,37 @@ const GRID_RECIPES = [
     name: 'Full',
     classes: 'col-span-1 sm:col-span-2 lg:col-span-12',
     spans: [12],
-    usage: '표, 긴 카드 — 늘 한 줄 전체',
+    usage: '표, 긴 카드, 늘 한 줄 전체',
   },
   {
     name: 'Half',
     classes: 'col-span-1 sm:col-span-1 lg:col-span-6',
     spans: [6, 6],
-    usage: '설정 카드 2개처럼 sm부터 2-up. 가벼운 카드는 이 사이트도 sm부터 쓴다(DoDont · PatternsOverview · ComponentsIndex)',
+    usage: '설정 카드 2개처럼 sm부터 2-up. 가벼운 카드는 이 사이트도 sm부터 써요(DoDont, PatternsOverview, ComponentsIndex)',
   },
   {
     name: 'Third',
     classes: 'col-span-1 sm:col-span-2 lg:col-span-4',
     spans: [4, 4, 4],
-    usage: '차트 카드는 lg 전까지 풀와이드로 쌓인다. 숫자·아이콘처럼 가벼운 카드는 이 사이트도 sm부터 쓴다(Iconography · Voice and Tone)',
+    usage: '차트 카드는 lg 전까지 풀와이드로 쌓여요. 숫자, 아이콘처럼 가벼운 카드는 이 사이트도 sm부터 써요(Iconography, Voice and Tone)',
   },
   {
     name: 'Quarter',
     classes: 'col-span-1 sm:col-span-1 lg:col-span-3',
     spans: [3, 3, 3, 3],
-    usage: '차트·설명이 딸린 Metric Card — 정보량이 있는 4-up',
+    usage: '차트, 설명이 딸린 Metric Card, 정보량이 있는 4-up',
   },
   {
     name: 'Sixth',
     classes: 'col-span-1 sm:col-span-1 lg:col-span-2',
     spans: [2, 2, 2, 2, 2, 2],
-    usage: '숫자만 있는 저정보량 카드 — KPI 타일처럼 6-up',
+    usage: '숫자만 있는 저정보량 카드, KPI 타일처럼 6-up',
   },
   {
     name: 'Two-thirds + One-third',
     classes: 'lg:col-span-8 그리고 lg:col-span-4 (둘 다 col-span-1 sm:col-span-2)',
     spans: [8, 4],
-    usage: '차트+도넛처럼 무게가 다른 카드 2개를 짝짓는다',
+    usage: '차트+도넛처럼 무게가 다른 카드 2개를 짝지어요',
   },
 ] as const
 
@@ -87,9 +87,9 @@ function RecipeBar({ spans }: { spans: readonly number[] }) {
  * 도해다(라이브 리사이즈는 이 문서 페이지의 몫이 아니다).
  */
 const BREAKPOINT_SCENARIOS = [
-  { label: 'Mobile', sub: '<640px · LNB 숨김', frame: 'w-24', lnb: null, cols: 'grid-cols-1', tiles: 1 },
-  { label: 'md', sub: '≥768px · LNB 224px', frame: 'w-40', lnb: 'w-8', cols: 'grid-cols-2', tiles: 2 },
-  { label: 'lg', sub: '≥1024px · LNB 224px', frame: 'w-64', lnb: 'w-10', cols: 'grid-cols-6', tiles: 6 },
+  { label: 'Mobile', sub: '<640px, LNB 숨김', frame: 'w-24', lnb: null, cols: 'grid-cols-1', tiles: 1 },
+  { label: 'md', sub: '≥768px, LNB 224px', frame: 'w-40', lnb: 'w-8', cols: 'grid-cols-2', tiles: 2 },
+  { label: 'lg', sub: '≥1024px, LNB 224px', frame: 'w-64', lnb: 'w-10', cols: 'grid-cols-6', tiles: 6 },
 ] as const
 
 function BreakpointStrip() {
@@ -119,26 +119,26 @@ export function LayoutPage() {
   return (
     <DocPage
       title="Layout"
-      description="화면이 큰 틀에서 어떻게 나뉘는지 — 반응형 기준점, 콘텐츠 폭, 반복되는 격자 패턴입니다."
+      description="화면이 큰 틀에서 어떻게 나뉘는지, 반응형 기준점, 콘텐츠 폭, 반복되는 격자 패턴이에요."
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-body-2-regular">
-          반응형 기준점과 콘텐츠 폭은 지금 이 저장소가 실제로 쓰는 값을 있는 그대로 보입니다.
-          카드가 늘어서는 격자는 다릅니다 — Container Grid System이라는 하나의 규칙이 있고, 이
+          반응형 기준점과 콘텐츠 폭은 지금 이 저장소가 실제로 쓰는 값을 있는 그대로 보여요.
+          카드가 늘어서는 격자는 달라요. Container Grid System이라는 하나의 규칙이 있고, 이
           문서 사이트 자신과 설치형 <code className="text-body-3-regular font-mono">App Shell</code>을 쓰는 소비
-          프로젝트(momeokji-admin 등) 양쪽에 같은 이름으로 적용됩니다.
+          프로젝트 양쪽에 같은 이름으로 적용돼요.
         </p>
       </DocSection>
 
       <DocSection title="Breakpoints">
         <p className="text-muted-foreground text-body-2-regular">
-          Tailwind v4 기본 다섯 단계를 그대로 씁니다. 이 저장소는 반응형 분기 대부분을{' '}
+          Tailwind v4 기본 다섯 단계를 그대로 써요. 이 저장소는 반응형 분기 대부분을{' '}
           <code className="text-body-3-regular font-mono">sm</code>과 <code className="text-body-3-regular font-mono">md</code>에서
-          만듭니다 — 예를 들어 GNB의 데스크톱 메뉴와 모바일 메뉴 버튼, LNB 서랍의 2뎁스
-          전환이 모두 <code className="text-body-3-regular font-mono">md</code> 기준입니다.{' '}
+          만들어요. 예를 들어 GNB의 데스크톱 메뉴와 모바일 메뉴 버튼, LNB 서랍의 2뎁스
+          전환이 모두 <code className="text-body-3-regular font-mono">md</code> 기준이에요.{' '}
           <code className="text-body-3-regular font-mono">lg</code>는 드물게 쓰고,{' '}
           <code className="text-body-3-regular font-mono">xl</code>과 <code className="text-body-3-regular font-mono">2xl</code>은
-          아직 쓰지 않습니다.
+          아직 쓰지 않아요.
         </p>
         <div className="overflow-x-auto rounded-lg border">
           <table className="w-full text-left text-body-3-regular">
@@ -164,8 +164,8 @@ export function LayoutPage() {
 
       <DocSection title="Content width">
         <p className="text-muted-foreground text-body-2-regular">
-          페이지 콘텐츠 영역의 폭과 본문 줄 길이는 서로 다른 값을 씁니다. 화면 전체를 쓰는
-          콘텐츠 영역은 <code className="text-body-3-regular font-mono">AppShell</code>이 정합니다.
+          페이지 콘텐츠 영역의 폭과 본문 줄 길이는 서로 다른 값을 써요. 화면 전체를 쓰는
+          콘텐츠 영역은 <code className="text-body-3-regular font-mono">AppShell</code>이 정해요.
         </p>
         <div className="rounded-lg border p-4">
           <code className="text-body-3-regular font-mono">
@@ -173,38 +173,37 @@ export function LayoutPage() {
           </code>
         </div>
         <p className="text-muted-foreground text-body-2-regular">
-          본문+TOC 두 컬럼을 합쳐 <code className="text-body-3-regular font-mono">max-w-6xl</code>(1152px)입니다.
+          본문+TOC 두 컬럼을 합쳐 <code className="text-body-3-regular font-mono">max-w-6xl</code>(1152px)이에요.
           같은 자리에서 안쪽 여백도 화면 폭에 따라{' '}
-          <code className="text-body-3-regular font-mono">px-5 py-8</code> → <code className="text-body-3-regular font-mono">sm:px-8 py-10</code> →{' '}
-          <code className="text-body-3-regular font-mono">md:px-10 py-12</code>로 늘어납니다.
+          <code className="text-body-3-regular font-mono">px-5 py-8</code>에서 <code className="text-body-3-regular font-mono">sm:px-8 py-10</code>,{' '}
+          <code className="text-body-3-regular font-mono">md:px-10 py-12</code> 순으로 늘어나요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
           반면 문단처럼 줄글을 읽는 자리는 화면 폭과 무관하게 줄 길이 자체가
-          가독성을 정합니다. 문서 본문은{' '}
-          <code className="text-body-3-regular font-mono">max-w-2xl</code>(672px)로 고정합니다 — 화면이 넓다고
-          한 줄이 한없이 길어지면 오히려 읽기 어려워집니다.
+          가독성을 정해요. 문서 본문은{' '}
+          <code className="text-body-3-regular font-mono">max-w-2xl</code>(672px)로 고정해요. 화면이 넓다고
+          한 줄이 한없이 길어지면 오히려 읽기 어려워져요.
         </p>
       </DocSection>
 
       <DocSection title="Container Grid System">
         <p className="text-muted-foreground text-body-2-regular">
-          카드가 늘어서는 자리는 이 저장소 전체가 같은 규칙을 씁니다 — 컨테이너 하나 · 그리드
-          행 하나 · span recipe 여섯 개. <code className="text-body-3-regular font-mono">App Shell</code>(설치형{' '}
+          카드가 늘어서는 자리는 이 저장소 전체가 같은 규칙을 써요. 컨테이너 하나, 그리드
+          행 하나, span recipe 여섯 개. <code className="text-body-3-regular font-mono">App Shell</code>(설치형{' '}
           <code className="text-body-3-regular font-mono">ui/app-shell.tsx</code>)을 쓰는 소비 프로젝트의 어드민
-          화면뿐 아니라, 이 문서 사이트 자신(<code className="text-body-3-regular font-mono">DoDont</code> ·{' '}
-          <code className="text-body-3-regular font-mono">ExampleList</code> · <code className="text-body-3-regular font-mono">ComponentsIndex</code>{' '}
-          등)도 같은 recipe로 짓습니다 — 이 사이트도 <code className="text-body-3-regular font-mono">layout/AppShell.tsx</code>의
-          LNB가 md부터 콘텐츠 실폭을 줄이는 같은 구조이기 때문입니다. 다른 건 카드의 무게뿐입니다
-          — 무거운 카드(차트·표)는 recipe가 <code className="text-body-3-regular font-mono">lg</code>에서 트리거되고,
-          가벼운 카드(숫자·짧은 목록)는 <code className="text-body-3-regular font-mono">sm</code>에서 이미 트리거됩니다.
+          화면뿐 아니라, 이 문서 사이트 자신(<code className="text-body-3-regular font-mono">DoDont</code>,{' '}
+          <code className="text-body-3-regular font-mono">ExampleList</code>, <code className="text-body-3-regular font-mono">ComponentsIndex</code>{' '}
+          등)도 같은 recipe로 지어요. 이 사이트도 <code className="text-body-3-regular font-mono">layout/AppShell.tsx</code>의
+          LNB가 md부터 콘텐츠 실폭을 줄이는 같은 구조이기 때문이에요. 다른 건 카드의 무게뿐이에요. 무거운 카드(차트, 표)는 recipe가 <code className="text-body-3-regular font-mono">lg</code>에서 트리거되고,
+          가벼운 카드(숫자, 짧은 목록)는 <code className="text-body-3-regular font-mono">sm</code>에서 이미 트리거돼요.
         </p>
 
         <p className="text-muted-foreground text-body-2-semibold">페이지 컨테이너</p>
         <p className="text-muted-foreground text-body-2-regular">
-          이 값은 <code className="text-body-3-regular font-mono">App Shell</code> 기반 대시보드 페이지(momeokji-admin 등)의
-          몫입니다 — 이 문서 사이트 자신은 <code className="text-body-3-regular font-mono">DocPage</code>가 이미 정한 읽기용
+          이 값은 <code className="text-body-3-regular font-mono">App Shell</code>을 쓰는 소비 프로젝트의 대시보드 페이지
+          몫이에요. 이 문서 사이트 자신은 <code className="text-body-3-regular font-mono">DocPage</code>가 이미 정한 읽기용
           리듬(절 사이 <code className="text-body-3-regular font-mono">gap-16</code>/<code className="text-body-3-regular font-mono">md:gap-20</code>)을
-          그대로 씁니다. 서로 다른 콘텐츠(줄글 문서 vs 데이터 대시보드)라 의도적으로 다릅니다.
+          그대로 써요. 서로 다른 콘텐츠(줄글 문서 vs 데이터 대시보드)라 의도적으로 달라요.
         </p>
         <div className="rounded-lg border p-4">
           <code className="text-body-3-regular font-mono">{'<div className="flex flex-col gap-10 px-6 py-8">'}</code>
@@ -212,7 +211,7 @@ export function LayoutPage() {
         <p className="text-muted-foreground text-body-2-regular">
           <code className="text-body-3-regular font-mono">px-6</code>(24px)은 <code className="text-body-3-regular font-mono">PageHeader</code>가
           이미 쓰는 값이고, <code className="text-body-3-regular font-mono">gap-10</code>(40px)은 섹션(카드 묶음) 사이 세로
-          간격입니다. 최대폭은 두지 않습니다 — 표·차트가 중심인 화면은 넓게 쓸수록 유리합니다.
+          간격이에요. 최대폭은 두지 않아요. 표, 차트가 중심인 화면은 넓게 쓸수록 유리해요.
         </p>
 
         <p className="text-muted-foreground mt-4 text-body-2-semibold">그리드 행</p>
@@ -223,17 +222,17 @@ export function LayoutPage() {
         </div>
         <p className="text-muted-foreground text-body-2-regular">
           모바일은 1칸, <code className="text-body-3-regular font-mono">sm</code>(640px)은 2칸, <code className="text-body-3-regular font-mono">lg</code>
-          (1024px)은 진짜 12칸입니다. <code className="text-body-3-regular font-mono">md</code>(768px)에 별도 단계를 두지
+          (1024px)은 진짜 12칸이에요. <code className="text-body-3-regular font-mono">md</code>(768px)에 별도 단계를 두지
           않는 이유는 LNB(설치형 <code className="text-body-3-regular font-mono">App Shell</code>이든 이 문서 사이트 자신의{' '}
           <code className="text-body-3-regular font-mono">layout/AppShell.tsx</code>든)가 md부터 폭을 항상 고정으로 가져가기
-          때문입니다 — 뷰포트가 넓어져도 콘텐츠 실폭은 그만큼 못 늘어납니다:
+          때문이에요. 뷰포트가 넓어져도 콘텐츠 실폭은 그만큼 못 늘어나요:
         </p>
         <BreakpointStrip />
 
         <p className="text-muted-foreground mt-4 text-body-2-regular">
-          카드마다 아래 여섯 recipe 중 하나를 이름으로 고릅니다. 전부 모바일→sm→lg 세 단계를
+          카드마다 아래 여섯 recipe 중 하나를 이름으로 골라요. 전부 모바일, sm, lg 세 단계를
           이미 포함한 완성형 클래스이고, 간격은 여섯 개 모두 <code className="text-body-3-regular font-mono">gap-4</code>
-          (16px) 하나로 고정입니다 — recipe는 폭(span)만 정합니다.
+          (16px) 하나로 고정이에요. recipe는 폭(span)만 정해요.
         </p>
         <div className="divide-y rounded-lg border">
           {GRID_RECIPES.map((recipe) => (
@@ -249,10 +248,10 @@ export function LayoutPage() {
           ))}
         </div>
         <p className="text-muted-foreground text-body-2-regular">
-          이 규칙에 안 맞는 특이 케이스(라벨+값처럼 폭이 고정된 두 칸, <code className="text-body-3-regular font-mono">Steps</code> ·{' '}
+          이 규칙에 안 맞는 특이 케이스(라벨+값처럼 폭이 고정된 두 칸, <code className="text-body-3-regular font-mono">Steps</code>,{' '}
           <code className="text-body-3-regular font-mono">Field</code>가 쓰는 <code className="text-body-3-regular font-mono">grid-cols-[auto_1fr]</code>)는
-          recipe의 대상이 아닙니다 — 카드 나열이 아닌 다른 문제입니다. 한 줄짜리 배치도 grid 대신
-          flex로 충분합니다.
+          recipe의 대상이 아니에요. 카드 나열이 아닌 다른 문제예요. 한 줄짜리 배치도 grid 대신
+          flex로 충분해요.
         </p>
       </DocSection>
 
@@ -277,16 +276,16 @@ export function LayoutPage() {
       <DocSection title="Guidelines">
         <DoDont
           do={[
-            '반응형은 sm과 md 위주로 설계한다',
-            '페이지 콘텐츠 폭은 max-w-6xl을 벗어나지 않는다',
-            '카드가 늘어서는 자리는 그리드 행 + 여섯 recipe 중 하나로 짓는다 — 이 사이트 자신도 예외가 아니다',
-            '가벼운 카드(숫자·짧은 목록)는 recipe를 sm부터, 무거운 카드(차트·표)는 lg부터 트리거한다',
+            '반응형은 sm과 md 위주로 설계해요',
+            '페이지 콘텐츠 폭은 max-w-6xl을 벗어나지 않아요',
+            '카드가 늘어서는 자리는 그리드 행 + 여섯 recipe 중 하나로 지어요. 이 사이트 자신도 예외가 아니에요',
+            '가벼운 카드(숫자, 짧은 목록)는 recipe를 sm부터, 무거운 카드(차트, 표)는 lg부터 트리거해요',
           ]}
           dont={[
-            '임의로 새 breakpoint 값을 만든다',
-            '임의 값 대괄호 표기([3px] · [#abc])를 쓴다',
-            '근거 없이 lg·xl 단계에 새 레이아웃을 얹는다',
-            '카드 폭을 계산해서 col-span 숫자를 직접 고른다 — 여섯 recipe 중 하나를 그대로 쓴다',
+            '임의로 새 breakpoint 값을 만들어요',
+            '임의 값 대괄호 표기([3px], [#abc])를 써요',
+            '근거 없이 lg, xl 단계에 새 레이아웃을 얹어요',
+            '카드 폭을 계산해서 col-span 숫자를 직접 골라요. 여섯 recipe 중 하나를 그대로 써요',
           ]}
         />
       </DocSection>

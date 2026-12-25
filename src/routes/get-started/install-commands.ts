@@ -12,8 +12,8 @@ export type InstallCommand = {
 }
 
 export const installCommands: InstallCommand[] = [
-  { script: 'dev', note: '개발 서버를 띄웁니다. 이 작업대를 브라우저에서 보는 방법입니다.' },
-  { script: 'build', note: '타입을 검사하고(tsc -b) 프로덕션 번들을 만듭니다. 타입이 깨지면 여기서 멈춥니다.' },
-  { script: 'test', note: 'vitest를 한 번 돌립니다. DOM 없이 도는 순수 로직만 덮습니다.' },
-  { script: 'registry', note: 'registry.json에서 public/r/을 다시 만듭니다. 컴포넌트를 고친 뒤 이 명령을 돌려야 바깥에 닿습니다.' },
+  { script: 'dev', note: '개발 서버를 띄워요. 이 작업대를 브라우저에서 보는 방법이에요.' },
+  { script: 'build', note: '타입을 검사하고(tsc -b) 프로덕션 번들을 만들어요. 타입이 깨지면 여기서 멈춰요.' },
+  { script: 'test', note: 'vitest를 한 번 돌려요. DOM 없이 도는 순수 로직만 덮어요.' },
+  { script: 'registry', note: 'registry.json에서 public/r/을 다시 만들어요. 컴포넌트를 고친 뒤 이 명령을 돌려야 바깥에 닿아요.' },
 ]

@@ -257,7 +257,7 @@ function AnatomyPreview() {
 
 export function TabsPage() {
   const meta = getComponent('tabs')
-  if (!meta) return <Placeholder title="Tabs 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Tabs 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

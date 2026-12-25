@@ -46,7 +46,7 @@ export function CopyValue({ value, className }: { value: string; className?: str
     >
       <span className="truncate">{value}</span>
       <span aria-live="polite" className="sr-only">
-        {state === 'copied' ? '복사했습니다' : state === 'failed' ? '복사하지 못했습니다' : ''}
+        {state === 'copied' ? '복사했어요' : state === 'failed' ? '복사하지 못했어요' : ''}
       </span>
       {state === 'copied' && <Check size={12} className="text-success shrink-0" aria-hidden />}
       {state === 'failed' && <X size={12} className="text-destructive shrink-0" aria-hidden />}

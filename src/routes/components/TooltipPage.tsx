@@ -192,7 +192,7 @@ function renderExample(exampleId: string): ReactNode {
                 <Info aria-hidden />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="left">화면 밖으로 나가면 반대쪽으로 뒤집힌다</TooltipContent>
+            <TooltipContent side="left">화면 밖으로 나가면 반대쪽으로 뒤집혀요</TooltipContent>
           </Tooltip>
         </Bounds>
       )
@@ -205,7 +205,7 @@ function renderExample(exampleId: string): ReactNode {
               <Info aria-hidden />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>터치 기기는 호버가 없어 우연히 발견되진 않지만, 트리거를 탭하면 뜬다</TooltipContent>
+          <TooltipContent>터치 기기는 호버가 없어 우연히 발견되진 않지만, 트리거를 탭하면 떠요</TooltipContent>
         </Tooltip>
       )
 
@@ -444,7 +444,7 @@ function TailSection() {
 
 export function TooltipPage() {
   const meta = getComponent('tooltip')
-  if (!meta) return <Placeholder title="Tooltip 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Tooltip 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

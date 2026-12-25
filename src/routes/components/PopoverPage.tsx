@@ -458,7 +458,7 @@ function AnatomyPreview() {
 
 export function PopoverPage() {
   const meta = getComponent('popover')
-  if (!meta) return <Placeholder title="Popover 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Popover 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

@@ -108,12 +108,12 @@ function DemoContent({ label, compact = false }: { label: string; compact?: bool
        */}
       <div className="text-heading-2-semibold">{label}</div>
       {compact ? (
-        <p className="text-muted-foreground text-body-3-regular">{label} 화면의 본문이 이 안에서 스크롤된다.</p>
+        <p className="text-muted-foreground text-body-3-regular">{label} 화면의 본문이 이 안에서 스크롤돼요.</p>
       ) : (
         Array.from({ length: 6 }).map((_, i) => (
           <p key={i} className="text-muted-foreground text-body-3-regular">
-            {label} 화면의 본문 {i + 1}번째 문단이다. 사이드바에서 다른 항목을 눌러도 이 영역만
-            스크롤되고 사이드바는 그대로 남는다.
+            {label} 화면의 본문 {i + 1}번째 문단이에요. 사이드바에서 다른 항목을 눌러도 이 영역만
+            스크롤되고 사이드바는 그대로 남아요.
           </p>
         ))
       )}
@@ -205,7 +205,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function AppShellPage() {
   const meta = getComponent('app-shell')
-  if (!meta) return <Placeholder title="App Shell 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="App Shell 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

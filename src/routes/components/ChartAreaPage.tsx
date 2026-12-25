@@ -62,7 +62,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function ChartAreaPage() {
   const meta = getComponent('chart-area')
-  if (!meta) return <Placeholder title="Chart Area 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Chart Area 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

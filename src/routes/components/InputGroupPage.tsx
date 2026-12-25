@@ -40,7 +40,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <Search aria-hidden />
             </InputGroupAddon>
           </InputGroup>
-          <p className="text-muted-foreground text-caption-1-regular">JSX에서도 Input을 먼저 적는다 — Tab이 입력 → addon 순서로 간다</p>
+          <p className="text-muted-foreground text-caption-1-regular">JSX에서도 Input을 먼저 적어요. Tab이 입력 칸 다음 addon 순서로 가요</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -50,7 +50,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <Search aria-hidden />
             </InputGroupAddon>
           </InputGroup>
-          <p className="text-muted-foreground text-caption-1-regular">겉모습은 같지만 addon을 Input보다 앞서 적으면 Tab 순서가 뒤집힌다</p>
+          <p className="text-muted-foreground text-caption-1-regular">겉모습은 같지만 addon을 Input보다 앞서 적으면 Tab 순서가 뒤집혀요</p>
         </div>
       )
 
@@ -213,7 +213,7 @@ function AnatomyPreview() {
 
 export function InputGroupPage() {
   const meta = getComponent('input-group')
-  if (!meta) return <Placeholder title="Input Group 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Input Group 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

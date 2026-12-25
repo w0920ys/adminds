@@ -131,7 +131,7 @@ export function SearchDialog({
             autoFocus
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="컴포넌트·문서·토큰 검색"
+            placeholder="컴포넌트, 문서, 토큰 검색"
             className="placeholder:text-muted-foreground h-full w-full bg-transparent text-body-2-regular outline-none"
             role="combobox"
             aria-expanded={flat.length > 0}
@@ -148,7 +148,7 @@ export function SearchDialog({
 
           {flat.length === 0 && (
             <p className="text-muted-foreground px-2 py-6 text-center text-body-2-regular">
-              ‘{query.trim()}’에 맞는 문서가 없습니다
+              ‘{query.trim()}’에 맞는 문서가 없어요
             </p>
           )}
 

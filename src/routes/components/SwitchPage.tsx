@@ -221,7 +221,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function SwitchPage() {
   const meta = getComponent('switch')
-  if (!meta) return <Placeholder title="Switch 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Switch 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

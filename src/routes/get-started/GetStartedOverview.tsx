@@ -17,12 +17,13 @@ export function GetStartedOverview() {
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-body-2-regular">
-          제품이 아니라 작업대입니다. 컴포넌트를 실제 화면에 붙이기 전에 변형과 상태를 한자리에
-          늘어놓고 눈으로 확인하는 곳이고, 확인을 마친 것을 다음 프로젝트로 가져가는 곳입니다.
+          제품이 아니라 작업대예요. 컴포넌트를 실제 화면에 붙이기 전에 변형과 상태를 한자리에
+          늘어놓고 눈으로 확인하는 곳이고, 확인을 마친 것을 다음 프로젝트로 가져가는 곳이에요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
-          한 사람이 만들고 한 사람이 씁니다. 그래서 기여 안내도 합의 절차도 없습니다. 대신
-          문서가 코드에 대해 사실만 말하는지를 계속 확인합니다 — 여기서는 문서가 곧 제품입니다.
+          소비 프로젝트는 레지스트리에서 컴포넌트를 받아 쓰고, AI 에이전트는 이 문서를 읽고 화면을
+          만들어요. 그래서 문서가 코드에 대해 사실만 말하는지를 계속 확인해요. 여기서는 문서가 곧
+          제품이에요.
         </p>
       </DocSection>
 
@@ -47,16 +48,16 @@ export function GetStartedOverview() {
 
       <DocSection title="Reading order">
         <p className="text-muted-foreground text-body-2-regular">
-          순서가 있습니다. Foundations가 바닥입니다 — 색과 간격과 말투를 여기서 정하고, 그
-          값이 모든 컴포넌트에 그대로 실립니다.
+          순서가 있어요. Foundations가 바닥이에요. 색과 간격과 말투를 여기서 정하고, 그
+          값이 모든 컴포넌트에 그대로 실려요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
-          그 위에 Components가 섭니다. 부품 하나하나의 구조와 속성을 다루고, 값은 Foundations에서
-          가져다 씁니다.
+          그 위에 Components가 서요. 부품 하나하나의 구조와 속성을 다루고, 값은 Foundations에서
+          가져다 써요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
-          Patterns가 그것들을 엮습니다. 목록·상세·입력처럼 화면 단위의 규칙이라, 엮을 부품이
-          없으면 쓸 수 없습니다. 그래서 이 섹션이 가장 늦게 채워졌습니다.
+          Patterns가 그것들을 엮어요. 목록, 상세, 입력처럼 화면 단위의 규칙이라, 엮을 부품이
+          없으면 쓸 수 없어요. 그래서 이 섹션이 가장 늦게 채워졌어요.
         </p>
       </DocSection>
 
@@ -65,13 +66,13 @@ export function GetStartedOverview() {
           <li className="rounded-lg border p-4">
             <strong className="text-display-1-semibold">{components.total}</strong>
             <p className="text-muted-foreground mt-1 text-caption-1-regular">
-              컴포넌트 · 그중 {components.verified}개를 눈으로 확인했습니다
+              컴포넌트, 그중 {components.verified}개를 눈으로 확인했어요
             </p>
           </li>
           <li className="rounded-lg border p-4">
             <strong className="text-display-1-semibold">{patterns.total}</strong>
             <p className="text-muted-foreground mt-1 text-caption-1-regular">
-              패턴 · 그중 {patterns.verified}개를 눈으로 확인했습니다
+              패턴, 그중 {patterns.verified}개를 눈으로 확인했어요
             </p>
           </li>
           <li className="rounded-lg border p-4">

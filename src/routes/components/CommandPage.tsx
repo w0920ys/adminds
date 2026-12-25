@@ -351,7 +351,7 @@ function AnatomyPreview() {
 
 export function CommandPage() {
   const meta = getComponent('command')
-  if (!meta) return <Placeholder title="Command 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Command 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

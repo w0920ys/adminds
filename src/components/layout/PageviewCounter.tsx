@@ -58,7 +58,7 @@ export function PageviewCounter() {
   return (
     <p className="text-muted-foreground text-caption-1-regular" aria-live="polite">
       오늘 {data.count.toLocaleString('ko-KR')}
-      {data.updatedAt && ` · ${formatRelativeKo(data.updatedAt, now)}`}
+      {data.updatedAt && `, ${formatRelativeKo(data.updatedAt, now)}`}
     </p>
   )
 }

@@ -71,7 +71,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function MetricCardPage() {
   const meta = getComponent('metric-card')
-  if (!meta) return <Placeholder title="Metric Card 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Metric Card 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

@@ -288,7 +288,7 @@ function AnatomyPreview() {
 
 export function ScrollAreaPage() {
   const meta = getComponent('scroll-area')
-  if (!meta) return <Placeholder title="Scroll Area 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Scroll Area 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

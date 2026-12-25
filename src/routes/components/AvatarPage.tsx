@@ -223,7 +223,7 @@ function AnatomyPreview() {
 
 export function AvatarPage() {
   const meta = getComponent('avatar')
-  if (!meta) return <Placeholder title="Avatar 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Avatar 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

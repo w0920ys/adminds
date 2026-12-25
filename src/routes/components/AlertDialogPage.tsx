@@ -412,7 +412,7 @@ function renderExample(exampleId: string): ReactNode {
               <AlertDialogHeader>
                 <AlertDialogTitle>계정을 삭제하시겠습니까</AlertDialogTitle>
                 <AlertDialogDescription>
-                  좁은 화면에서도 컨테이너는 가장자리에 여백을 두고 너비를 채운다.
+                  좁은 화면에서도 컨테이너는 가장자리에 여백을 두고 너비를 채워요.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -460,7 +460,7 @@ function AnatomyPreview() {
 
 export function AlertDialogPage() {
   const meta = getComponent('alert-dialog')
-  if (!meta) return <Placeholder title="Alert Dialog 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Alert Dialog 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

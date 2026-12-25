@@ -59,7 +59,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function PageHeaderPage() {
   const meta = getComponent('page-header')
-  if (!meta) return <Placeholder title="Page Header 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Page Header 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage
