@@ -112,7 +112,7 @@ function ScreenHeader() {
       <OriginBreadcrumb />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h4 className="text-28 font-semibold tracking-tight">{USER_NAME}</h4>
+          <h4 className="text-heading-1-semibold">{USER_NAME}</h4>
           <Badge variant="success">활성</Badge>
         </div>
         <div className="flex items-center gap-2">
@@ -170,9 +170,9 @@ function ActivityPanel() {
   return (
     <ul className="flex flex-col gap-3">
       {ACTIVITIES.map((activity) => (
-        <li key={activity.id} className="flex items-center justify-between gap-4 text-16">
+        <li key={activity.id} className="flex items-center justify-between gap-4 text-body-2-regular">
           <span>{activity.label}</span>
-          <span className="text-muted-foreground text-12">{activity.at}</span>
+          <span className="text-muted-foreground text-caption-1-regular">{activity.at}</span>
         </li>
       ))}
     </ul>
@@ -212,7 +212,7 @@ function DetailExample() {
 
 /** breadcrumb-shows-origin의 dont: 상위 갈래 없이 제목만 남는다 */
 function TitleOnlyHeader() {
-  return <h4 className="text-28 font-semibold tracking-tight">{USER_NAME}</h4>
+  return <h4 className="text-heading-1-semibold">{USER_NAME}</h4>
 }
 
 /** breadcrumb-shows-origin의 do: Breadcrumb 아래에 제목을 둔다 */
@@ -229,7 +229,7 @@ function BreadcrumbHeader() {
 function DangerInlineHeader() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h4 className="text-28 font-semibold tracking-tight">{USER_NAME}</h4>
+      <h4 className="text-heading-1-semibold">{USER_NAME}</h4>
       <div className="flex items-center gap-2">
         <Button variant="outline" size="sm">
           수정
@@ -246,7 +246,7 @@ function DangerInlineHeader() {
 function DangerInMenuHeader() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h4 className="text-28 font-semibold tracking-tight">{USER_NAME}</h4>
+      <h4 className="text-heading-1-semibold">{USER_NAME}</h4>
       <div className="flex items-center gap-2">
         <Button variant="outline" size="sm">
           수정
@@ -312,7 +312,7 @@ function LongTitleCase() {
   return (
     <div className="max-w-sm">
       <div className="flex flex-wrap items-start gap-3">
-        <h4 className="min-w-0 flex-1 text-28 font-semibold tracking-tight">
+        <h4 className="min-w-0 flex-1 text-heading-1-semibold">
           주식회사 아주 긴 이름의 고객사를 담당하는 홍길동
         </h4>
         <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -362,7 +362,7 @@ function LockedTabCase() {
           <OrdersPanel />
         </TabsContent>
       </Tabs>
-      <p className="text-muted-foreground text-12">활동 탭은 열람 권한이 없어 잠겼습니다.</p>
+      <p className="text-muted-foreground text-caption-1-regular">활동 탭은 열람 권한이 없어 잠겼습니다.</p>
     </div>
   )
 }
@@ -375,7 +375,7 @@ function NarrowScreenCase() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col items-start gap-3">
             <div className="flex items-center gap-2">
-              <h4 className="text-28 font-semibold tracking-tight">{USER_NAME}</h4>
+              <h4 className="text-heading-1-semibold">{USER_NAME}</h4>
               <Badge variant="success">활성</Badge>
             </div>
             <div className="flex items-center gap-2">
@@ -406,7 +406,7 @@ function NarrowScreenCase() {
           </Tabs>
         </div>
       </div>
-      <p className="text-muted-foreground text-12">
+      <p className="text-muted-foreground text-caption-1-regular">
         점선은 화면 폭입니다. 제목과 동작은 세로로 쌓이고, Description List는 한 줄씩 놓입니다.
       </p>
     </div>

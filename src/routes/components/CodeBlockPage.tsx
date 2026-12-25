@@ -81,7 +81,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'install-command':
       return (
         <div className="flex flex-col gap-3">
-          <p className="text-16">Code Block을 프로젝트에 받아요.</p>
+          <p className="text-body-2-regular">Code Block을 프로젝트에 받아요.</p>
           <CodeBlock code={INSTALL} copyLabel="설치 명령 복사" />
         </div>
       )
@@ -89,7 +89,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'webhook-url':
       return (
         <div className="flex flex-col gap-3">
-          <p className="text-16">메신저의 수신 웹훅 설정에 아래 주소를 붙여 넣어요.</p>
+          <p className="text-body-2-regular">메신저의 수신 웹훅 설정에 아래 주소를 붙여 넣어요.</p>
           <CodeBlock code={WEBHOOK_URL} title="수신 웹훅 주소" wrap />
         </div>
       )

@@ -40,7 +40,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <Search aria-hidden />
             </InputGroupAddon>
           </InputGroup>
-          <p className="text-muted-foreground text-12">JSX에서도 Input을 먼저 적는다 — Tab이 입력 → addon 순서로 간다</p>
+          <p className="text-muted-foreground text-caption-1-regular">JSX에서도 Input을 먼저 적는다 — Tab이 입력 → addon 순서로 간다</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -50,7 +50,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <Search aria-hidden />
             </InputGroupAddon>
           </InputGroup>
-          <p className="text-muted-foreground text-12">겉모습은 같지만 addon을 Input보다 앞서 적으면 Tab 순서가 뒤집힌다</p>
+          <p className="text-muted-foreground text-caption-1-regular">겉모습은 같지만 addon을 Input보다 앞서 적으면 Tab 순서가 뒤집힌다</p>
         </div>
       )
 

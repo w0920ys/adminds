@@ -16,9 +16,9 @@ function renderExample(exampleId: string): ReactNode {
     case 'metric-card-delta':
       return (
         <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground text-12">이번 달 매출</span>
+          <span className="text-muted-foreground text-caption-1-regular">이번 달 매출</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-24 font-semibold tabular-nums">₩12,400,000</span>
+            <span className="text-display-2-semibold tabular-nums">₩12,400,000</span>
             <TrendBadge deltaPct={8.2} />
           </div>
         </div>
@@ -28,11 +28,11 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <div className="bg-surface divide-y overflow-hidden rounded-md border">
           <div className="flex h-row-compact items-center gap-3 px-3">
-            <span className="flex-1 truncate text-14">전환율</span>
+            <span className="flex-1 truncate text-body-3-regular">전환율</span>
             <TrendBadge deltaPct={3.4} />
           </div>
           <div className="flex h-row-compact items-center gap-3 px-3">
-            <span className="flex-1 truncate text-14">이탈률</span>
+            <span className="flex-1 truncate text-body-3-regular">이탈률</span>
             <TrendBadge deltaPct={-2.1} higherIsBetter={false} />
           </div>
         </div>

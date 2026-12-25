@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { docProse } from '@/components/docs/DocPage'
-import { useDocTextStyles } from '@/components/docs/doc-text'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
 import { forcedStateClass } from '@/components/docs/state-preview'
 import type { ComponentMeta, ComponentProperty } from '@/data/registry'
@@ -43,22 +42,21 @@ export function PropertyBlock({
 }) {
   const base = baseOptions(meta)
   /*
-   * Text Style을 켠 문서에서는 옵션 이름은 한 줄 라벨(Caption 1 Regular), 옵션 설명은
+   * 옵션 이름은 한 줄 라벨(Caption 1 Regular), 옵션 설명은
    * 읽어야 하는 설명 문장(Body 3 Regular)으로 둔다. 설명은 칸마다 줄 수가 달라지므로,
    * 칸을 아래가 아니라 위에 맞춰 라벨과 무대가 한 줄에 서게 한다.
    */
-  const textStyles = useDocTextStyles()
-  const noteClass = textStyles ? 'text-body-3-regular' : 'text-12'
+  const noteClass = 'text-body-3-regular'
   const cross = property.crossWith ? getProperty(meta, property.crossWith) : undefined
 
   return (
     <section className="flex flex-col gap-4">
       <div>
         <div className="group flex items-center">
-          <h3 className={textStyles ? 'text-heading-2-semibold' : 'text-18 font-semibold'}>{property.title}</h3>
+          <h3 className="text-heading-2-semibold">{property.title}</h3>
           <HeadingAnchor />
         </div>
-        <p className={cn('text-muted-foreground mt-2', textStyles ? 'text-body-2-regular' : 'text-16', docProse)}>
+        <p className={cn('text-muted-foreground mt-2', 'text-body-2-regular', docProse)}>
           {property.description}
         </p>
       </div>
@@ -67,12 +65,12 @@ export function PropertyBlock({
         <div className="overflow-x-auto rounded-lg border">
           <table className="w-full text-left">
             <thead>
-              <tr className={cn('text-muted-foreground', textStyles ? 'text-caption-1-semibold' : 'text-12')}>
-                <th scope="col" className={cn('bg-surface sticky left-0 px-3 py-2', !textStyles && 'font-bold')}>
+              <tr className="text-muted-foreground text-caption-1-semibold">
+                <th scope="col" className="bg-surface sticky left-0 px-3 py-2">
                   {property.title}
                 </th>
                 {cross.options.map((option) => (
-                  <th key={option.value} scope="col" className={cn('px-3 py-2', !textStyles && 'font-bold')}>
+                  <th key={option.value} scope="col" className="px-3 py-2">
                     {option.value}
                   </th>
                 ))}
@@ -83,14 +81,11 @@ export function PropertyBlock({
                 <tr key={option.value}>
                   <th
                     scope="row"
-                    className={cn(
-                      'bg-surface sticky left-0 border-t px-3 py-3',
-                      textStyles ? 'text-body-3-semibold' : 'text-14 font-medium',
-                    )}
+                    className="bg-surface sticky left-0 border-t px-3 py-3 text-body-3-semibold"
                   >
                     {option.value}
                     {option.note && (
-                      <span className={cn('text-muted-foreground block font-normal', noteClass)}>
+                      <span className={cn('text-muted-foreground block', noteClass)}>
                         {option.note}
                       </span>
                     )}
@@ -117,7 +112,7 @@ export function PropertyBlock({
           className={cn(
             'gap-x-4 gap-y-5 rounded-lg border p-4 md:p-5',
             property.display === 'row'
-              ? cn('flex flex-wrap gap-x-6', textStyles ? 'items-start' : 'items-end')
+              ? cn('flex flex-wrap gap-x-6', 'items-start')
               : /*
                  * 칸 수를 옵션 개수에 맞춘다 — 옵션이 2개인데 lg:grid-cols-3을
                  * 고정으로 주면 3번째 칸이 항상 비어 그만큼 나머지 두 칸이
@@ -137,7 +132,7 @@ export function PropertyBlock({
              * 이유로 이미 쓰고 있는 것과 같은 처방이다.
              */
             <div key={option.value} className="flex min-w-0 flex-col gap-3">
-              <p className={cn('text-muted-foreground', textStyles ? 'text-caption-1-regular' : 'text-12 font-bold')}>
+              <p className="text-muted-foreground text-caption-1-regular">
                 {option.value}
               </p>
               <div
@@ -152,7 +147,7 @@ export function PropertyBlock({
                 )}
               </div>
               {option.note && (
-                <p className={cn('text-muted-foreground', textStyles ? 'max-w-56' : 'max-w-48', noteClass)}>
+                <p className={cn('text-muted-foreground max-w-56', noteClass)}>
                   {option.note}
                 </p>
               )}

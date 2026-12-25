@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Check, X } from 'lucide-react'
 import { docProse } from '@/components/docs/DocPage'
-import { useDocTextStyles } from '@/components/docs/doc-text'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
 import type { Guideline } from '@/data/registry'
@@ -16,7 +15,6 @@ function Side({
   example?: ReactNode
   rules: string[]
 }) {
-  const textStyles = useDocTextStyles()
   if (!example && rules.length === 0) return null
 
   return (
@@ -39,7 +37,7 @@ function Side({
       <p
         className={cn(
           'flex items-center gap-1.5',
-          textStyles ? 'text-caption-1-semibold' : 'text-12 font-bold tracking-widest',
+          'text-caption-1-semibold',
           kind === 'do' ? 'text-success-on-tint' : 'text-destructive',
         )}
       >
@@ -52,7 +50,7 @@ function Side({
       {rules.length > 0 && (
         <ul className="flex flex-col gap-3">
           {rules.map((line) => (
-            <li key={line} className={textStyles ? 'text-body-2-regular' : 'text-16'}>
+            <li key={line} className="text-body-2-regular">
               {line}
             </li>
           ))}
@@ -69,15 +67,14 @@ export function GuidelineBlock({
   guideline: Guideline
   renderExample?: (guidelineId: string, kind: 'do' | 'dont') => ReactNode
 }) {
-  const textStyles = useDocTextStyles()
   return (
     <section className="flex flex-col gap-4 md:gap-5">
       <div>
         <div className="group flex items-center">
-          <h3 className={textStyles ? 'text-heading-2-semibold' : 'text-18 font-semibold'}>{guideline.title}</h3>
+          <h3 className="text-heading-2-semibold">{guideline.title}</h3>
           <HeadingAnchor />
         </div>
-        <p className={cn('text-muted-foreground mt-2', textStyles ? 'text-body-2-regular' : 'text-16', docProse)}>
+        <p className={cn('text-muted-foreground mt-2', 'text-body-2-regular', docProse)}>
           {guideline.body}
         </p>
       </div>

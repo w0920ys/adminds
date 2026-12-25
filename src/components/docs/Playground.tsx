@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import type { ComponentMeta } from '@/data/registry'
 import type { PropertyRender, RenderOptions } from '@/components/docs/PropertyBlock'
-import { useDocTextStyles } from '@/components/docs/doc-text'
 import { forcedStateClass } from '@/components/docs/state-preview'
 import { CodeBlock } from '@/components/ui/code-block'
 import { cn } from '@/lib/utils'
@@ -30,14 +29,11 @@ export function Playground({
   onOptionsChange?: (next: RenderOptions) => void
 }) {
   /*
-   * Text Style을 켠 문서에서는 옵션 묶음 이름을 메뉴 묶음 이름과 같은 Caption 1
-   * Regular로 두고 대문자로 바꾸지 않는다. 옵션 이름도 한 줄 라벨이라 Caption 1
-   * Regular이고, 고른 옵션은 굵기가 아니라 면으로 가른다.
+   * 옵션 묶음 이름은 메뉴 묶음 이름과 같은 Caption 1 Regular로 두고 대문자로 바꾸지
+   * 않는다. 옵션 이름도 한 줄 라벨이라 Caption 1 Regular이고, 고른 옵션은 굵기가
+   * 아니라 면으로 가른다.
    */
-  const textStyles = useDocTextStyles()
-  const groupLabelClass = textStyles
-    ? 'text-muted-foreground text-caption-1-regular'
-    : 'text-muted-foreground text-12 font-bold tracking-widest'
+  const groupLabelClass = 'text-muted-foreground text-caption-1-regular'
   const [ownOptions, setOwnOptions] = useState<RenderOptions>(() => initialOptions(meta))
   const options = controlledOptions ?? ownOptions
   const setOptions = (update: RenderOptions | ((prev: RenderOptions) => RenderOptions)) => {
@@ -72,10 +68,7 @@ export function Playground({
             type="button"
             onClick={() => setOptions(initialOptions(meta))}
             disabled={isInitial}
-            className={cn(
-              'text-muted-foreground hover:bg-accent flex items-center gap-1 rounded-md px-2 py-1 disabled:pointer-events-none disabled:opacity-50',
-              textStyles ? 'text-caption-1-regular' : 'text-12',
-            )}
+            className="text-muted-foreground hover:bg-accent flex items-center gap-1 rounded-md px-2 py-1 disabled:pointer-events-none disabled:opacity-50 text-caption-1-regular"
           >
             <RotateCcw size={12} aria-hidden /> Reset
           </button>
@@ -83,7 +76,7 @@ export function Playground({
         {meta.properties.map((property) => (
           <fieldset key={property.name} className="flex flex-col gap-2">
             <legend className={groupLabelClass}>
-              {textStyles ? property.title : property.title.toUpperCase()}
+              {property.title}
             </legend>
             <div className="flex flex-wrap gap-1.5">
               {property.options.map((option) => {
@@ -98,9 +91,9 @@ export function Playground({
                     }
                     className={cn(
                       'rounded-md border px-2 py-1',
-                      textStyles ? 'text-caption-1-regular' : 'text-12',
+                      'text-caption-1-regular',
                       selected
-                        ? cn('bg-primary text-primary-foreground border-transparent', !textStyles && 'font-medium')
+                        ? cn('bg-primary text-primary-foreground border-transparent')
                         : 'hover:bg-accent/60',
                     )}
                   >
@@ -115,12 +108,13 @@ export function Playground({
     </div>
   )
 
-  if (!renderCode) return stage
+  const code = renderCode?.(options)
+  if (!code) return stage
 
   return (
     <div className="flex flex-col gap-4 md:gap-5">
       {stage}
-      <CodeBlock code={renderCode(options)} title="고른 옵션의 코드" copyLabel="고른 옵션의 코드 복사" />
+      <CodeBlock code={code} title="고른 옵션의 코드" copyLabel="고른 옵션의 코드 복사" />
     </div>
   )
 }

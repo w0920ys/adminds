@@ -69,7 +69,7 @@ function Field({
 }) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={htmlFor} className="text-16 font-medium">
+      <label htmlFor={htmlFor} className="text-label-1-medium">
         {label}
       </label>
       {children}
@@ -188,7 +188,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'table-filter':
       return (
         <div className="bg-surface flex items-center gap-2 rounded-md border p-2">
-          <span className="text-muted-foreground text-12">상태</span>
+          <span className="text-muted-foreground text-caption-1-regular">상태</span>
           <Select defaultValue="all">
             <SelectTrigger size="sm" aria-label="상태로 필터" className="w-28">
               <SelectValue />
@@ -219,7 +219,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'page-size':
       return (
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-12">페이지당 행 수</span>
+          <span className="text-muted-foreground text-caption-1-regular">페이지당 행 수</span>
           <Select defaultValue="25">
             <SelectTrigger size="sm" aria-label="페이지당 행 수" className="w-20">
               <SelectValue />
@@ -237,7 +237,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'status-change':
       return (
         <div className="bg-surface flex h-row-compact items-center gap-3 rounded-md border px-3">
-          <span className="flex-1 truncate text-14">홍길동</span>
+          <span className="flex-1 truncate text-body-3-regular">홍길동</span>
           <Select defaultValue="active">
             <SelectTrigger size="sm" aria-label="'홍길동' 상태 변경" className="w-24">
               <SelectValue />
@@ -324,7 +324,7 @@ function renderExample(exampleId: string): ReactNode {
             <SelectValue placeholder="담당자 선택" />
           </SelectTrigger>
           <SelectContent>
-            <p className="text-muted-foreground px-2 py-1.5 text-16">담당자가 없습니다</p>
+            <p className="text-muted-foreground px-2 py-1.5 text-body-2-regular">담당자가 없습니다</p>
           </SelectContent>
         </Select>
       )

@@ -25,7 +25,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
   switch (guidelineId) {
     case 'pair-with-text':
       return kind === 'do' ? (
-        <div className="text-muted-foreground flex items-center gap-2 text-16">
+        <div className="text-muted-foreground flex items-center gap-2 text-body-2-regular">
           <Spinner size="sm" aria-hidden />
           <span>불러오는 중</span>
         </div>
@@ -35,12 +35,12 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
 
     case 'progress-or-skeleton-for-long-waits':
       return kind === 'do' ? (
-        <div className="text-muted-foreground flex items-center gap-2 text-16">
+        <div className="text-muted-foreground flex items-center gap-2 text-body-2-regular">
           <Spinner size="sm" aria-hidden />
           <span>잠깐 기다려 주세요</span>
         </div>
       ) : (
-        <div className="text-muted-foreground flex items-center gap-2 text-16">
+        <div className="text-muted-foreground flex items-center gap-2 text-body-2-regular">
           <Spinner size="lg" aria-hidden />
           <span>대용량 파일을 업로드하는 중 (3분 이상 걸릴 수 있음)</span>
         </div>
@@ -100,7 +100,7 @@ function renderExample(exampleId: string): ReactNode {
             <TableRow className="hover:bg-transparent">
               <TableCell>결제 내역</TableCell>
               <TableCell>
-                <span className="text-muted-foreground flex items-center gap-1.5 text-14">
+                <span className="text-muted-foreground flex items-center gap-1.5 text-body-3-regular">
                   <Spinner size="sm" aria-hidden />
                   동기화 중
                 </span>
@@ -109,7 +109,7 @@ function renderExample(exampleId: string): ReactNode {
             <TableRow className="hover:bg-transparent">
               <TableCell>사용자 목록</TableCell>
               <TableCell>
-                <span className="text-success text-14">완료</span>
+                <span className="text-success text-body-3-regular">완료</span>
               </TableCell>
             </TableRow>
           </TableBody>
@@ -120,7 +120,7 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <div className="flex w-64 flex-col items-center gap-3 rounded-md border py-12">
           <Spinner size="lg" aria-hidden />
-          <p className="text-muted-foreground text-14">화면을 불러오는 중입니다</p>
+          <p className="text-muted-foreground text-body-3-regular">화면을 불러오는 중입니다</p>
         </div>
       )
 
@@ -147,7 +147,7 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'inline-with-text':
       return (
-        <div className="text-muted-foreground flex items-center gap-2 text-16">
+        <div className="text-muted-foreground flex items-center gap-2 text-body-2-regular">
           <Spinner size="sm" aria-hidden />
           <span>결제를 확인하는 중이에요</span>
         </div>

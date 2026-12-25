@@ -30,7 +30,7 @@ function Mark({ text, token }: { text: string; token: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="bg-info/20 text-info-on-tint rounded-xs bg-none font-semibold">
+      <mark className="bg-info/20 text-info-on-tint rounded-xs bg-none text-body-2-semibold">
         {text.slice(at, at + token.length)}
       </mark>
       {text.slice(at + token.length)}
@@ -132,7 +132,7 @@ export function SearchDialog({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="컴포넌트·문서·토큰 검색"
-            className="placeholder:text-muted-foreground h-full w-full bg-transparent text-16 outline-none"
+            className="placeholder:text-muted-foreground h-full w-full bg-transparent text-body-2-regular outline-none"
             role="combobox"
             aria-expanded={flat.length > 0}
             aria-controls="search-hits"
@@ -147,14 +147,14 @@ export function SearchDialog({
           </p>
 
           {flat.length === 0 && (
-            <p className="text-muted-foreground px-2 py-6 text-center text-16">
+            <p className="text-muted-foreground px-2 py-6 text-center text-body-2-regular">
               ‘{query.trim()}’에 맞는 문서가 없습니다
             </p>
           )}
 
           {groups.map((group, groupIndex) => (
             <section key={group.kind + group.label} className="mb-2 last:mb-0">
-              <h3 className="text-muted-foreground px-2 py-1 text-12 font-bold tracking-widest">
+              <h3 className="text-muted-foreground px-2 py-1 text-caption-1-semibold">
                 {group.label.toUpperCase()}
               </h3>
               {group.hits.map((hit, i) => {
@@ -176,26 +176,26 @@ export function SearchDialog({
                     <Icon size={15} className="text-muted-foreground mt-0.5 shrink-0" aria-hidden />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5">
-                        <span className="truncate text-16 font-medium">
+                        <span className="truncate text-label-1-medium">
                           <Mark text={hit.title} token={token} />
                         </span>
                         {showsUpdateDot(hit.to, hit.updatedAt) && <UpdateDot />}
                       </span>
                       {hit.snippet && (
-                        <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-12">
+                        <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-caption-1-regular">
                           {hit.snippet[0]}
-                          <mark className="bg-info/20 text-info-on-tint rounded-xs font-semibold">
+                          <mark className="bg-info/20 text-info-on-tint rounded-xs text-caption-1-semibold">
                             {hit.snippet[1]}
                           </mark>
                           {hit.snippet[2]}
                         </span>
                       )}
                       {!hit.snippet && hit.summary && (
-                        <span className="text-muted-foreground mt-0.5 line-clamp-1 block text-12">
+                        <span className="text-muted-foreground mt-0.5 line-clamp-1 block text-caption-1-regular">
                           {hit.summary}
                         </span>
                       )}
-                      <span className="text-muted-foreground mt-1 block text-12">
+                      <span className="text-muted-foreground mt-1 block text-caption-1-regular">
                         {hit.breadcrumb.join(' › ')}
                       </span>
                     </span>
@@ -206,7 +206,7 @@ export function SearchDialog({
           ))}
         </div>
 
-        <div className="text-muted-foreground flex gap-3 border-t px-4 py-2 text-12">
+        <div className="text-muted-foreground flex gap-3 border-t px-4 py-2 text-caption-1-regular">
           <span>↵ 이동</span>
           <span>↑↓ 선택</span>
           <span>esc 닫기</span>

@@ -317,7 +317,7 @@ function renderExample(exampleId: string): ReactNode {
               </BreadcrumbList>
             </Breadcrumb>
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-caption-1-regular">
             점선은 컨테이너 폭입니다. 줄바꿈하지 않고 끝을 줄임표로 자릅니다.
           </p>
         </div>
@@ -385,7 +385,7 @@ function renderExample(exampleId: string): ReactNode {
               </BreadcrumbList>
             </Breadcrumb>
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-caption-1-regular">
             점선은 컨테이너 폭입니다. 자리가 부족하면 다음 줄로 넘어갑니다.
           </p>
         </div>

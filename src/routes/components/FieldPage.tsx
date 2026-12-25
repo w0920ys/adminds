@@ -28,7 +28,7 @@ function renderField(options: RenderOptions) {
             *
           </span>
         )}
-        {label === 'optional' && <span className="text-muted-foreground font-normal"> (선택)</span>}
+        {label === 'optional' && <span className="text-muted-foreground text-body-2-regular"> (선택)</span>}
       </FieldLabel>
       <FieldControl>
         <Input placeholder="홍길동" className={layout === 'stacked' ? 'w-48' : undefined} />
@@ -127,7 +127,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
           </Field>
           <Field className="w-48">
             <FieldLabel>
-              회사 <span className="text-muted-foreground font-normal">(선택)</span>
+              회사 <span className="text-muted-foreground text-body-2-regular">(선택)</span>
             </FieldLabel>
             <FieldControl>
               <Input placeholder="어드민랩" />
@@ -246,13 +246,13 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Field>
           <fieldset className="contents">
-            <legend className="text-16 font-medium">배포 범위</legend>
+            <legend className="text-label-1-medium">배포 범위</legend>
             <RadioGroup defaultValue="canary" className="gap-1.5 pt-1.5">
-              <label className="flex items-center gap-2 text-16">
+              <label className="flex items-center gap-2 text-body-2-regular">
                 <RadioGroupItem value="all" />
                 전체 배포
               </label>
-              <label className="flex items-center gap-2 text-16">
+              <label className="flex items-center gap-2 text-body-2-regular">
                 <RadioGroupItem value="canary" />
                 단계적 배포
               </label>

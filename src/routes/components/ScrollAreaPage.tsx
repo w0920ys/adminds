@@ -30,7 +30,7 @@ function ComponentList({ className }: { className?: string }) {
 
 function WideTable({ rows = components }: { rows?: typeof components }) {
   return (
-    <table className="text-14">
+    <table className="text-body-3-regular">
       <TableHeader>
         <TableRow>
           <TableHead>이름</TableHead>
@@ -91,7 +91,7 @@ function renderScrollArea(options: RenderOptions) {
 
   return (
     <ScrollArea type={type} orientation="vertical" className="h-40 w-full max-w-sm rounded-lg border">
-      <ComponentList className="px-4 text-16" />
+      <ComponentList className="px-4 text-body-2-regular" />
     </ScrollArea>
   )
 }
@@ -107,10 +107,10 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
     case 'fixed-size-only':
       return kind === 'do' ? (
         <ScrollArea className="h-40 w-full max-w-64 rounded-lg border">
-          <ComponentList className="px-3 text-16" />
+          <ComponentList className="px-3 text-body-2-regular" />
         </ScrollArea>
       ) : (
-        <div className="text-muted-foreground w-full max-w-64 rounded-lg border border-dashed p-4 text-12">
+        <div className="text-muted-foreground w-full max-w-64 rounded-lg border border-dashed p-4 text-caption-1-regular">
           h-40처럼 높이를 주지 않으면 아무것도 굴러가지 않고, 안의 목록
           37개가 그대로 늘어나 이 카드 밖까지 밀려납니다.
         </div>
@@ -119,13 +119,13 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
     case 'dont-wrap-whole-page':
       return kind === 'do' ? (
         <div className="flex w-full max-w-64 flex-col gap-2 rounded-lg border p-3">
-          <p className="text-16 font-semibold">최근 활동</p>
+          <p className="text-body-2-semibold">최근 활동</p>
           <ScrollArea className="h-32 w-full">
-            <ComponentList className="pr-3 text-12" />
+            <ComponentList className="pr-3 text-caption-1-regular" />
           </ScrollArea>
         </div>
       ) : (
-        <div className="text-muted-foreground w-full max-w-64 rounded-lg border border-dashed p-4 text-12">
+        <div className="text-muted-foreground w-full max-w-64 rounded-lg border border-dashed p-4 text-caption-1-regular">
           main이나 페이지 전체를 ScrollArea로 감싸면, 브라우저가
           되돌려 주던 스크롤 위치가 사라집니다.
         </div>
@@ -155,7 +155,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
     case 'set-always-visible-when-it-matters':
       return (
         <ScrollArea type={kind === 'do' ? 'always' : 'hover'} className="h-32 w-full max-w-64 rounded-lg border">
-          <ComponentList className="px-3 text-12" />
+          <ComponentList className="px-3 text-caption-1-regular" />
         </ScrollArea>
       )
 
@@ -179,7 +179,7 @@ function renderExample(exampleId: string): ReactNode {
               <SheetTitle>컴포넌트 {components.length}개</SheetTitle>
             </SheetHeader>
             <ScrollArea className="min-h-0 w-full flex-1">
-              <ComponentList className="pr-3 text-16" />
+              <ComponentList className="pr-3 text-body-2-regular" />
             </ScrollArea>
             <SheetFooter>
               <SheetClose asChild>
@@ -200,7 +200,7 @@ function renderExample(exampleId: string): ReactNode {
           </PopoverTrigger>
           <PopoverContent aria-label="컴포넌트 목록" className="w-56">
             <ScrollArea className="h-48 w-full">
-              <ComponentList className="pr-3 text-16" />
+              <ComponentList className="pr-3 text-body-2-regular" />
             </ScrollArea>
           </PopoverContent>
         </Popover>
@@ -216,7 +216,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'log-viewer':
       return (
         <ScrollArea type="always" className="h-40 w-full max-w-96 rounded-lg border">
-          <pre className="p-3 font-mono text-12 whitespace-pre-wrap">
+          <pre className="p-3 font-mono text-caption-1-regular whitespace-pre-wrap">
             {components
               .map((component) => `${component.addedIn}  ${component.id} 추가됨 (${component.status})`)
               .join('\n')}
@@ -227,7 +227,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'short-content':
       return (
         <ScrollArea className="h-40 w-full max-w-64 rounded-lg border">
-          <ComponentList className="px-3 text-16" />
+          <ComponentList className="px-3 text-body-2-regular" />
         </ScrollArea>
       )
 
@@ -241,7 +241,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'always-visible':
       return (
         <ScrollArea type="always" className="h-40 w-full max-w-64 rounded-lg border">
-          <ComponentList className="px-3 text-16" />
+          <ComponentList className="px-3 text-body-2-regular" />
         </ScrollArea>
       )
 
@@ -249,7 +249,7 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Bounds className="w-40">
           <ScrollArea className="h-32 w-full max-w-sm rounded-lg border">
-            <ComponentList className="px-2 text-12" />
+            <ComponentList className="px-2 text-caption-1-regular" />
           </ScrollArea>
         </Bounds>
       )
@@ -275,7 +275,7 @@ function renderExample(exampleId: string): ReactNode {
 function AnatomyPreview() {
   return (
     <ScrollArea data-anatomy="viewport" className="h-40 w-72 rounded-lg border">
-      <ul data-anatomy="content" className="px-4 text-16">
+      <ul data-anatomy="content" className="px-4 text-body-2-regular">
         {components.map((component) => (
           <li key={component.id} className="border-b py-2 last:border-b-0">
             {component.name}

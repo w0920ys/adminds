@@ -59,7 +59,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
             <Button variant="outline">이름순</Button>
             <Button variant="outline">최신순</Button>
           </ButtonGroup>
-          <p className="text-muted-foreground text-12">고른 정렬을 계속 보여야 한다 — Toggle Group을 써야 한다</p>
+          <p className="text-muted-foreground text-caption-1-regular">고른 정렬을 계속 보여야 한다 — Toggle Group을 써야 한다</p>
         </div>
       )
 

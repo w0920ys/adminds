@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react'
-import { useDocTextStyles } from '@/components/docs/doc-text'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import type { Example } from '@/data/registry'
-import { cn } from '@/lib/utils'
 
 export function ExampleList({
   examples,
@@ -18,7 +16,6 @@ export function ExampleList({
    * 428이 된다. 0으로 내리면 칸이 컨테이너에 맞고, 넘치는 표는 Table이
    * 스스로 가진 overflow-x-auto 영역 안에서 굴러간다.
    */
-  const textStyles = useDocTextStyles()
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {examples.map((example) => {
@@ -26,9 +23,9 @@ export function ExampleList({
         return (
           <li key={example.id} className="flex min-w-0 flex-col gap-3">
             <div>
-              <strong className={textStyles ? 'text-body-2-semibold' : 'text-16'}>{example.title}</strong>
+              <strong className="text-body-2-semibold">{example.title}</strong>
               {/* 예시의 설명은 한 문장짜리 읽는 글이라 캡션(text-12)이 아니라 본문 크기로 둔다 */}
-              <p className={cn('text-muted-foreground mt-2', textStyles ? 'text-body-2-regular' : 'text-16')}>
+              <p className="text-muted-foreground mt-2 text-body-2-regular">
                 {example.note}
               </p>
             </div>

@@ -16,8 +16,8 @@ export function Placeholder({ title }: { title: string }) {
       <div className="bg-muted text-muted-foreground grid size-12 place-items-center rounded-full">
         <SearchX size={22} aria-hidden />
       </div>
-      <h1 className="text-18 font-semibold">{title}</h1>
-      <p className="text-muted-foreground max-w-sm text-16">
+      <h1 className="text-heading-2-semibold">{title}</h1>
+      <p className="text-muted-foreground max-w-sm text-body-2-regular">
         주소를 다시 확인하거나, 문서 목록에서 다른 문서를 골라 주세요.
       </p>
     </div>

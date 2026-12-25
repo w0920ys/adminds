@@ -33,7 +33,7 @@ function SliderField({
       <FieldLabel className="flex items-center justify-between">
         <span>{label}</span>
         {valueLabel != null && (
-          <span className="text-muted-foreground text-12 font-normal">{valueLabel}</span>
+          <span className="text-muted-foreground text-caption-1-regular">{valueLabel}</span>
         )}
       </FieldLabel>
       <FieldControl>
@@ -160,15 +160,15 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
     case 'five-or-fewer-use-radio':
       return kind === 'do' ? (
         <RadioGroup defaultValue="normal" className="gap-1.5">
-          <label className="flex items-center gap-2 text-16">
+          <label className="flex items-center gap-2 text-body-2-regular">
             <RadioGroupItem value="low" />
             낮음
           </label>
-          <label className="flex items-center gap-2 text-16">
+          <label className="flex items-center gap-2 text-body-2-regular">
             <RadioGroupItem value="normal" />
             보통
           </label>
-          <label className="flex items-center gap-2 text-16">
+          <label className="flex items-center gap-2 text-body-2-regular">
             <RadioGroupItem value="high" />
             높음
           </label>
@@ -197,7 +197,7 @@ function renderExample(exampleId: string): ReactNode {
         <Field className="w-72">
           <FieldLabel className="flex items-center justify-between">
             <span>가격</span>
-            <span className="text-muted-foreground text-12 font-normal">₩20,000 – ₩120,000</span>
+            <span className="text-muted-foreground text-caption-1-regular">₩20,000 – ₩120,000</span>
           </FieldLabel>
           <FieldControl>
             <Slider defaultValue={[20000, 120000]} min={0} max={200000} step={1000} />
@@ -270,7 +270,7 @@ function renderExample(exampleId: string): ReactNode {
         <Field state="error" className="w-64">
           <FieldLabel className="flex items-center justify-between">
             <span>재고 부족 알림 기준</span>
-            <span className="text-muted-foreground text-12 font-normal">120개 이하</span>
+            <span className="text-muted-foreground text-caption-1-regular">120개 이하</span>
           </FieldLabel>
           <FieldHelp>재고가 이 값 이하로 떨어지면 담당자에게 알립니다</FieldHelp>
           <FieldControl>
@@ -303,7 +303,7 @@ function AnatomyPreview() {
     <Field className="w-64">
       <FieldLabel className="flex items-center justify-between">
         <span>이미지 품질</span>
-        <span data-anatomy="value" className="text-muted-foreground text-12 font-normal">
+        <span data-anatomy="value" className="text-muted-foreground text-caption-1-regular">
           72%
         </span>
       </FieldLabel>

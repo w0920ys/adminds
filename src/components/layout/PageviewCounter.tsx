@@ -56,7 +56,7 @@ export function PageviewCounter() {
    * 붙이면 문장이 길어져 읽기 번거로워, 저작권 문구 아래 한 줄로 둔다.
    */
   return (
-    <p className="text-muted-foreground text-12" aria-live="polite">
+    <p className="text-muted-foreground text-caption-1-regular" aria-live="polite">
       오늘 {data.count.toLocaleString('ko-KR')}
       {data.updatedAt && ` · ${formatRelativeKo(data.updatedAt, now)}`}
     </p>
