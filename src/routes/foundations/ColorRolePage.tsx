@@ -9,6 +9,7 @@ import { toHex } from '@/lib/color'
 import { parseRoleColorNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
 import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
@@ -294,29 +295,29 @@ export function ColorRolePage() {
           구획은 선 없이 면의 밝기로만 갈려요(라이트 1.09:1, 다크 1.10:1). 테두리와 그림자는
           떠 있는 것에만 둬요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">층</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">토큰</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">쓰는 곳</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="배경 층">
+            <TableHeader>
+              <TableRow>
+                <TableHead>층</TableHead>
+                <TableHead>토큰</TableHead>
+                <TableHead>쓰는 곳</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {LAYERS.map((layer) => (
-                <tr key={layer.name}>
-                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                <TableRow key={layer.name}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                     {layer.layer}
-                  </th>
-                  <td className="border-t px-3 py-2 whitespace-nowrap">
+                  </TableHead>
+                  <TableCell>
                     <code className="text-body-3-regular font-mono">{layer.name}</code>
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2">{layer.note}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground whitespace-normal">{layer.note}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
         <p className="text-muted-foreground text-body-2-regular">
           <code className="text-body-3-regular font-mono">card</code>와 <code className="text-body-3-regular font-mono">surface</code>는 같은 높이예요. <code className="text-body-3-regular font-mono">card</code>는 짝이
@@ -357,22 +358,22 @@ export function ColorRolePage() {
           배경 토큰을 쓰면 글자색은 그 배경의 짝을 써요. 짝은 이름으로 찾아요. 배경 이름 뒤에 <code className="text-body-3-regular font-mono">-foreground</code>를 붙인 토큰이 있으면 그것이 짝이에요.
           아래 목록은 지금 정의된 토큰 이름에서 그렇게 찾아낸 것이에요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Background</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Foreground</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Background HEX</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Foreground HEX</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="배경과 글자색 짝">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Background</TableHead>
+                <TableHead>Foreground</TableHead>
+                <TableHead>Background HEX</TableHead>
+                <TableHead>Foreground HEX</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {pairs.map((row) => {
                 const pair = pairOf(row.name)!
                 return (
-                  <tr key={row.cssVar}>
-                    <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                  <TableRow key={row.cssVar}>
+                    <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                       <span className="flex items-center gap-2">
                         <span
                           className="size-4 shrink-0 rounded-sm border"
@@ -381,19 +382,19 @@ export function ColorRolePage() {
                         />
                         {row.name}
                       </span>
-                    </th>
-                    <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">{pair}</td>
-                    <td className="text-muted-foreground border-t px-1.5 py-1">
+                    </TableHead>
+                    <TableCell className="text-muted-foreground">{pair}</TableCell>
+                    <TableCell className="text-muted-foreground px-1.5 whitespace-normal">
                       {hexes[row.name] && <CopyValue value={hexes[row.name]} className="text-caption-1-regular" />}
-                    </td>
-                    <td className="text-muted-foreground border-t px-1.5 py-1">
+                    </TableCell>
+                    <TableCell className="text-muted-foreground px-1.5 whitespace-normal">
                       {hexes[pair] && <CopyValue value={hexes[pair]} className="text-caption-1-regular" />}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 )
               })}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
         <p className="text-muted-foreground text-body-2-regular">
           짝을 어기면 대비가 무너져요. 아래 두 예시의 배경은 같고 글자색만 달라요.

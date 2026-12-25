@@ -29,7 +29,10 @@ export type SearchHit = SearchRecord & {
   snippet?: [string, string, string]
 }
 
-export type SearchGroup = { kind: SearchKind; label: string; hits: SearchHit[] }
+/** best는 종류와 상관없이 이름이나 별칭이 맞은 결과의 묶음이다. 늘 맨 앞에 온다 */
+export type SearchGroup = { kind: SearchKind | 'best'; label: string; hits: SearchHit[] }
+
+export const BEST_LABEL = '이름이 맞는 결과'
 
 export const KIND_LABEL: Record<SearchKind, string> = {
   component: '컴포넌트',
@@ -58,12 +61,25 @@ export function tokenize(query: string): string[] {
     .filter(Boolean)
 }
 
-/** 완전일치 3 · 접두 2 · 부분 1. 접두에 가산점을 주어 'sep'이 Separator를 위로 올린다 */
+/** 원문을 낱말로 가른다. 한 글자 질의가 낱말 시작에 맞는지 볼 때 쓴다 */
+function words(text: string): string[] {
+  return text.normalize('NFC').toLowerCase().split(/[\s\-_/.,()]+/).filter(Boolean)
+}
+
+/**
+ * 완전일치 3, 접두 2, 부분 1. 접두에 가산점을 주어 'sep'이 Separator를 위로 올린다.
+ *
+ * 한 글자 질의는 부분 매치를 받지 않고 낱말 시작에 맞을 때만 접두와 같은 2를 준다.
+ * '색'은 '검색'과 '채색' 안에도 있어서, 부분 매치를 받으면 별칭에 '검색'을 든
+ * 컴포넌트가 Color 문서와 나란히 걸린다. '원시 색'이나 '색상'처럼 낱말이 그 글자로
+ * 시작하면 걸린다.
+ */
 function matchScore(text: string, token: string): number {
   const target = normalize(text)
   if (!target) return 0
   if (target === token) return 3
   if (target.startsWith(token)) return 2
+  if ([...token].length === 1) return words(text).some((word) => word.startsWith(token)) ? 2 : 0
   return target.includes(token) ? 1 : 0
 }
 
@@ -81,6 +97,16 @@ const WEIGHT = { title: 10, keywords: 9, terms: 6, summary: 5, body: 2 } as cons
  * 짧고 의도가 분명하므로 한 글자로도 계속 걸린다.
  */
 const BODY_MIN_LENGTH = 2
+
+/**
+ * 낱말마다 제목이나 별칭에 접두 이상(완전일치, 접두, 한 글자의 낱말 시작)으로 맞았는가.
+ * 맞으면 이 결과는 사람이 이름을 알고 친 것이라 종류 묶음보다 앞에 둔다.
+ */
+export function matchesName(record: SearchRecord, tokens: string[]): boolean {
+  return tokens.every(
+    (token) => Math.max(matchScore(record.title, token), bestOf(record.keywords, token)) >= 2,
+  )
+}
 
 export function scoreRecord(record: SearchRecord, tokens: string[]): number {
   let total = 0
@@ -119,9 +145,11 @@ export function makeSnippet(body: string, token: string): [string, string, strin
 }
 
 /**
- * 종류별로 묶어 돌려준다.
- * 묶는 이유는 질의가 두 종류이기 때문이다 — 이름을 알고 그 문서로 가려는 사람과,
- * 설명을 찾는 사람. 앞의 것이 뒤의 것에 묻히면 검색이 쓸모없어진다.
+ * 이름이 맞는 결과를 맨 앞 묶음에 두고, 나머지를 종류별로 묶어 돌려준다.
+ * 질의가 두 종류이기 때문이다. 이름을 알고 그 문서로 가려는 사람과, 설명을 찾는
+ * 사람. 종류 순서(컴포넌트, 문서, 토큰)를 먼저 세우면 '색'을 친 사람이 Color 문서를
+ * 보기 전에 본문에 색이 스친 컴포넌트를 지나야 했다. 이름이 맞는 결과는 종류와
+ * 상관없이 점수순으로 앞에 오고, 같은 결과가 아래 종류 묶음에 다시 나오지 않는다.
  */
 export function search(
   query: string,
@@ -149,9 +177,15 @@ export function search(
    */
   hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
 
-  return KIND_ORDER.map((kind) => ({
-    kind,
-    label: KIND_LABEL[kind],
-    hits: hits.filter((hit) => hit.kind === kind).slice(0, limitPerKind),
-  })).filter((group) => group.hits.length > 0)
+  const best = hits.filter((hit) => matchesName(hit, tokens)).slice(0, limitPerKind)
+  const rest = hits.filter((hit) => !best.includes(hit))
+
+  return [
+    { kind: 'best' as const, label: BEST_LABEL, hits: best },
+    ...KIND_ORDER.map((kind) => ({
+      kind,
+      label: KIND_LABEL[kind],
+      hits: rest.filter((hit) => hit.kind === kind).slice(0, limitPerKind),
+    })),
+  ].filter((group) => group.hits.length > 0)
 }

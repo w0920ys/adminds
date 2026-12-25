@@ -62,3 +62,20 @@ export function groupCommandEntries(entries: CommandEntry[]): CommandSection[] {
 export function flattenCommandSections(sections: CommandSection[]): CommandEntry[] {
   return sections.flatMap((section) => section.entries)
 }
+
+/** 항목을 거르는 규칙. Command의 filter 속성이 이 모양이다 */
+export type CommandFilter = (entries: CommandEntry[], query: string) => CommandEntry[]
+
+/**
+ * 질의로 거른 뒤 묶음으로 나눈다. Command가 그리는 묶음은 이 함수 하나에서 나온다.
+ * filter를 주지 않으면 filterCommandEntries로 거른다. 검색처럼 순위와 묶음을 바깥에서
+ * 정하는 화면은 filter로 거른 결과의 순서와 group을 그대로 쓴다.
+ */
+export function commandSections(
+  entries: CommandEntry[],
+  query: string,
+  filter: CommandFilter = filterCommandEntries,
+): { filtered: CommandEntry[]; sections: CommandSection[] } {
+  const filtered = filter(entries, query)
+  return { filtered, sections: groupCommandEntries(filtered) }
+}

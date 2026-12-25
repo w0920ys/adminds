@@ -3,6 +3,7 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { cn } from '@/lib/utils'
 import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
  * Tailwind v4 기본값 그대로다 — 이 저장소는 breakpoint를 커스텀하지
@@ -141,25 +142,25 @@ export function LayoutPage() {
           <code className="text-body-3-regular font-mono">xl</code>과 <code className="text-body-3-regular font-mono">2xl</code>은
           아직 쓰지 않아요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">PREFIX</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">MIN-WIDTH</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="반응형 기준점">
+            <TableHeader>
+              <TableRow>
+                <TableHead>PREFIX</TableHead>
+                <TableHead>MIN-WIDTH</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {BREAKPOINTS.map((bp) => (
-                <tr key={bp.prefix}>
-                  <th scope="row" className="border-t px-3 py-3 text-body-3-semibold whitespace-nowrap">
+                <TableRow key={bp.prefix}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                     <code className="text-body-3-regular font-mono">{bp.prefix}</code>
-                  </th>
-                  <td className="text-muted-foreground border-t px-3 py-3 whitespace-nowrap">{bp.minWidth}</td>
-                </tr>
+                  </TableHead>
+                  <TableCell className="text-muted-foreground">{bp.minWidth}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
       </DocSection>
 

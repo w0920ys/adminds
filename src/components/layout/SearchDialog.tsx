@@ -1,14 +1,13 @@
-import * as React from 'react'
 import { Component, FileText, Palette, Search } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { findSection, UPDATE_DOT_SECTION_IDS } from '@/components/layout/nav-config'
 import { UpdateDot } from '@/components/layout/UpdateDot'
+import { Command, type CommandEntry } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { currentRelease } from '@/data/releases'
 import { recentDocs, searchIndex } from '@/data/search-index'
 import { isUpdatedInRelease } from '@/lib/freshness'
-import { search, tokenize, type SearchGroup, type SearchKind } from '@/lib/search'
-import { cn } from '@/lib/utils'
+import { makeSnippet, search, tokenize, type SearchKind, type SearchRecord } from '@/lib/search'
 
 /** 이 문서가 업데이트 점을 보일 자격이 있는가 — 세 섹션 소속이고, 이번 릴리스에서 바뀌었는가 */
 function showsUpdateDot(to: string, updatedAt: string | undefined): boolean {
@@ -38,6 +37,70 @@ function Mark({ text, token }: { text: string; token: string }) {
   )
 }
 
+/*
+ * 인덱스의 문서 하나가 Command 항목 하나다. value는 종류와 경로와 제목을 이어 만든다.
+ * 토큰 여러 개가 같은 문서로 가므로 경로만으로는 겹친다.
+ */
+const recordKey = (record: SearchRecord) => `${record.kind}:${record.to}:${record.title}`
+const RECORDS = new Map(searchIndex.map((record) => [recordKey(record), record]))
+const ENTRIES: CommandEntry[] = searchIndex.map((record) => ({ value: recordKey(record), label: record.title }))
+
+/*
+ * 순위와 묶음은 lib/search가 정하고 Command는 그 순서대로 그리기만 한다. 이름이나
+ * 별칭이 맞은 결과가 맨 앞 묶음에 오고, 나머지는 종류(컴포넌트, 문서, 토큰)별로 온다.
+ * 빈 질의는 무엇을 칠 수 있는지 가르치는 자리라 전체 목록 대신 방금 바뀐 문서를 보인다.
+ */
+function searchFilter(_entries: CommandEntry[], query: string): CommandEntry[] {
+  if (!query.trim()) {
+    return recentDocs.map((record) => ({ value: recordKey(record), label: record.title, group: '최근 갱신' }))
+  }
+  return search(query, searchIndex).flatMap((group) =>
+    group.hits.map((hit) => ({ value: recordKey(hit), label: hit.title, group: group.label })),
+  )
+}
+
+/* 결과 한 줄. 아이콘, 매치 강조, 발췌(없으면 한 줄 설명), 경로를 그린다 */
+function SearchHitRow({ entry, query }: { entry: CommandEntry; query: string }) {
+  const record = RECORDS.get(entry.value)
+  if (!record) return entry.label
+  const token = tokenize(query)[0] ?? ''
+  const snippet = token && record.body ? makeSnippet(record.body, token) : undefined
+  const Icon = KIND_ICON[record.kind]
+  return (
+    <>
+      <Icon size={15} className="text-muted-foreground mt-0.5 shrink-0" aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-1.5">
+          <span className="truncate text-label-1-medium">
+            <Mark text={record.title} token={token} />
+          </span>
+          {showsUpdateDot(record.to, record.updatedAt) && <UpdateDot />}
+        </span>
+        {snippet && (
+          <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-caption-1-regular">
+            {snippet[0]}
+            <mark className="bg-info/20 text-info-on-tint rounded-xs text-caption-1-semibold">{snippet[1]}</mark>
+            {snippet[2]}
+          </span>
+        )}
+        {!snippet && record.summary && (
+          <span className="text-muted-foreground mt-0.5 line-clamp-1 block text-caption-1-regular">
+            {record.summary}
+          </span>
+        )}
+        <span className="text-muted-foreground mt-1 block text-caption-1-regular">
+          {record.breadcrumb.join(' › ')}
+        </span>
+      </span>
+    </>
+  )
+}
+
+/*
+ * 문서 검색. 검색 칸, 결과 목록, 키보드 이동은 adminds Command가 맡고, 이 파일은
+ * 순위(filter)와 결과 줄(renderItem)만 넘긴다. Command는 열릴 때마다 새로 그려져
+ * 닫으면 질의가 비워진다.
+ */
 export function SearchDialog({
   open,
   onOpenChange,
@@ -46,167 +109,41 @@ export function SearchDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const navigate = useNavigate()
-  const [query, setQuery] = React.useState('')
-  /* 커서를 질의와 함께 들고 다닌다. 질의가 바뀌면 커서는 저절로 처음으로 돌아간다 */
-  const [cursor, setCursor] = React.useState({ query: '', at: 0 })
 
-  const token = tokenize(query)[0] ?? ''
-
-  /* 빈 검색창은 "무엇을 칠 수 있는지" 가르치는 자리다. 전체 목록을 쏟는 대신 방금 바뀐 문서를 보인다 */
-  const groups: SearchGroup[] = React.useMemo(() => {
-    if (!query.trim()) {
-      return recentDocs.length
-        ? [{ kind: 'doc', label: '최근 갱신', hits: recentDocs.map((r) => ({ ...r, score: 0 })) }]
-        : []
-    }
-    return search(query, searchIndex)
-  }, [query])
-
-  /* 위아래 이동은 묶음 경계를 넘어 이어진다 — 사용자에게 묶음은 칸막이가 아니라 이름표다 */
-  const flat = React.useMemo(() => groups.flatMap((group) => group.hits), [groups])
-
-  const active = cursor.query === query ? cursor.at : 0
-
-  React.useEffect(() => {
-    document.getElementById(`search-hit-${active}`)?.scrollIntoView({ block: 'nearest' })
-  }, [active])
-
-  function moveTo(at: number) {
-    setCursor({ query, at })
+  function go(entry: CommandEntry) {
+    const record = RECORDS.get(entry.value)
+    if (!record) return
+    onOpenChange(false)
+    navigate(record.to)
   }
-
-  /* 닫힐 때 질의를 비운다 — Esc·덮개·이동 어느 쪽으로 닫히든 여기를 지난다 */
-  function change(next: boolean) {
-    if (!next) setQuery('')
-    onOpenChange(next)
-  }
-
-  function go(index: number) {
-    const hit = flat[index]
-    if (!hit) return
-    change(false)
-    navigate(hit.to)
-  }
-
-  function onKeyDown(event: React.KeyboardEvent) {
-    if (flat.length === 0) return
-    if (event.key === 'ArrowDown') {
-      event.preventDefault()
-      moveTo((active + 1) % flat.length)
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault()
-      moveTo((active - 1 + flat.length) % flat.length)
-    } else if (event.key === 'Enter') {
-      event.preventDefault()
-      go(active)
-    }
-  }
-
-  /* 묶음마다 평탄한 목록에서의 시작 번호. 위아래 이동이 묶음을 가로지르려면 번호가 이어져야 한다 */
-  const offsets = groups.map((_, i) =>
-    groups.slice(0, i).reduce((total, group) => total + group.hits.length, 0),
-  )
 
   return (
-    <Dialog open={open} onOpenChange={change}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         size="lg"
         showClose={false}
         /*
-         * self-start로 항상 화면 위쪽에 붙이되, 위 여백(mt)은 화면
-         * 크기로 가른다 — 데스크톱(mt-16, 64px)은 GNB 아래 적당히 뜬
-         * 자리가 검색창임을 알아보기 좋지만, 모바일은 화면 자체가
-         * 짧아 같은 64px이 입력 칸과 결과 목록이 함께 보이는 공간을
-         * 크게 깎았다(키보드까지 뜨면 더 줄어든다). sm(640px) 밑에서는
-         * mt-0으로 최상단(바깥 그릇의 p-4만 남은 여백)까지 바짝 붙인다.
+         * self-start로 항상 화면 위쪽에 붙이되, 위 여백은 화면 크기로 가른다.
+         * 데스크톱(mt-16)은 위 바 아래 적당히 뜬 자리가 검색창임을 알아보기 좋지만,
+         * 모바일은 화면이 짧아 같은 여백이 입력 칸과 결과가 함께 보이는 공간을 깎는다.
+         * 구르는 것은 Command의 결과 목록 하나다. 다이얼로그까지 구르면 막대가 둘 겹친다.
          */
-        className="mt-0 max-w-xl gap-0 self-start p-0 sm:mt-16"
-        onKeyDown={onKeyDown}
+        className="mt-0 flex max-w-xl flex-col gap-0 self-start overflow-hidden p-0 sm:mt-16"
       >
         <DialogTitle className="sr-only">문서 검색</DialogTitle>
-
-        <div className="flex h-12 items-center gap-2 border-b px-4">
-          <Search size={16} className="text-muted-foreground shrink-0" aria-hidden />
-          <input
-            autoFocus
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="컴포넌트, 문서, 토큰 검색"
-            className="placeholder:text-muted-foreground h-full w-full bg-transparent text-body-2-regular outline-none"
-            role="combobox"
-            aria-expanded={flat.length > 0}
-            aria-controls="search-hits"
-            aria-activedescendant={flat.length ? `search-hit-${active}` : undefined}
-            aria-autocomplete="list"
-          />
-        </div>
-
-        <div id="search-hits" role="listbox" aria-label="검색 결과" className="max-h-96 overflow-y-auto p-2">
-          <p className="sr-only" aria-live="polite">
-            {query.trim() ? `결과 ${flat.length}개` : ''}
-          </p>
-
-          {flat.length === 0 && (
-            <p className="text-muted-foreground px-2 py-6 text-center text-body-2-regular">
-              ‘{query.trim()}’에 맞는 문서가 없어요
-            </p>
-          )}
-
-          {groups.map((group, groupIndex) => (
-            <section key={group.kind + group.label} className="mb-2 last:mb-0">
-              <h3 className="text-muted-foreground px-2 py-1 text-caption-1-semibold">
-                {group.label.toUpperCase()}
-              </h3>
-              {group.hits.map((hit, i) => {
-                const at = offsets[groupIndex] + i
-                const Icon = KIND_ICON[hit.kind]
-                return (
-                  <button
-                    key={hit.kind + hit.to + hit.title}
-                    id={`search-hit-${at}`}
-                    role="option"
-                    aria-selected={at === active}
-                    onMouseMove={() => moveTo(at)}
-                    onClick={() => go(at)}
-                    className={cn(
-                      'flex w-full items-start gap-2.5 rounded-md px-2 py-2 text-left',
-                      at === active && 'bg-accent text-accent-foreground',
-                    )}
-                  >
-                    <Icon size={15} className="text-muted-foreground mt-0.5 shrink-0" aria-hidden />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-1.5">
-                        <span className="truncate text-label-1-medium">
-                          <Mark text={hit.title} token={token} />
-                        </span>
-                        {showsUpdateDot(hit.to, hit.updatedAt) && <UpdateDot />}
-                      </span>
-                      {hit.snippet && (
-                        <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-caption-1-regular">
-                          {hit.snippet[0]}
-                          <mark className="bg-info/20 text-info-on-tint rounded-xs text-caption-1-semibold">
-                            {hit.snippet[1]}
-                          </mark>
-                          {hit.snippet[2]}
-                        </span>
-                      )}
-                      {!hit.snippet && hit.summary && (
-                        <span className="text-muted-foreground mt-0.5 line-clamp-1 block text-caption-1-regular">
-                          {hit.summary}
-                        </span>
-                      )}
-                      <span className="text-muted-foreground mt-1 block text-caption-1-regular">
-                        {hit.breadcrumb.join(' › ')}
-                      </span>
-                    </span>
-                  </button>
-                )
-              })}
-            </section>
-          ))}
-        </div>
-
-        <div className="text-muted-foreground flex gap-3 border-t px-4 py-2 text-caption-1-regular">
+        <Command
+          entries={ENTRIES}
+          filter={searchFilter}
+          renderItem={(entry, query) => <SearchHitRow entry={entry} query={query} />}
+          onSelect={go}
+          placeholder="컴포넌트, 문서, 토큰 검색"
+          emptyMessage="맞는 문서가 없어요"
+          itemProps={{ className: 'items-start gap-2.5 py-2' }}
+          className="min-h-0"
+          listProps={{ className: 'min-h-0 flex-1' }}
+        />
+        {/* 키보드 안내는 키보드가 있는 넓은 화면에서만 보인다 */}
+        <div className="text-muted-foreground hidden gap-3 border-t px-4 py-2 text-caption-1-regular md:flex">
           <span>↵ 이동</span>
           <span>↑↓ 선택</span>
           <span>esc 닫기</span>

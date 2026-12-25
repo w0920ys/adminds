@@ -2478,6 +2478,11 @@ export const components: ComponentMeta[] = [
       { id: 'run-action', title: '동작 실행', note: '폼을 거치지 않고 자주 쓰는 동작을 곧바로 수행해요' },
       { id: 'column-picker', title: '표에서 보일 열 고르기', note: '고른 열이 바로 반영돼요. 값을 쌓아 두는 Combobox와 달라요' },
       { id: 'global-search', title: '전역 검색', note: '컴포넌트와 Foundations 문서를 한 자리에서 함께 찾아요' },
+      {
+        id: 'ranked-search',
+        title: '순위를 정하는 검색 상자',
+        note: '이름이나 별칭이 맞는 결과를 맨 앞 묶음에 올려요. filter로 거르는 순서와 묶음을 정하고, renderItem으로 결과 줄에 이름과 갈래를 함께 그려요. 이 문서 사이트의 검색 상자가 같은 방식이에요',
+      },
     ],
     cases: [
       { id: 'no-results', title: '결과가 없는 경우', note: '검색어를 바꿔 보라는 안내를 함께 보여요' },

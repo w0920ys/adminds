@@ -5,6 +5,7 @@ import { DoDont } from '@/components/docs/DoDont'
 import { TokenTable } from '@/components/docs/TokenTable'
 import { parseRoleColorNames, parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
  * 접두사별 토큰 묶음. 이름은 tokens.css에서 파싱하고 값은 실측하므로
@@ -170,29 +171,29 @@ export function DesignTokenPage() {
           이름은 접두사와 역할로 이루어져요. 접두사가 그 값이 어떤 종류인지를, 뒤에 붙는 낱말이
           어디에 쓰이는지를 말해요. 값을 가리키는 낱말은 이름에 넣지 않아요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">형태</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">뜻</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">예</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="토큰 이름의 형태">
+            <TableHeader>
+              <TableRow>
+                <TableHead>형태</TableHead>
+                <TableHead>뜻</TableHead>
+                <TableHead>예</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {NAMING_RULES.map((rule) => (
-                <tr key={rule.shape}>
-                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                <TableRow key={rule.shape}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                     <code className="text-body-3-regular font-mono">{rule.shape}</code>
-                  </th>
-                  <td className="border-t px-3 py-2">{rule.meaning}</td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableHead>
+                  <TableCell className="whitespace-normal">{rule.meaning}</TableCell>
+                  <TableCell className="text-muted-foreground">
                     <code className="text-body-3-regular font-mono">{rule.example}</code>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
         <p className="text-muted-foreground text-body-2-regular">
           짝 규칙이 하나 있어요. 배경으로 쓰는 색 토큰에는 같은 이름에{' '}
@@ -218,7 +219,7 @@ export function DesignTokenPage() {
             </div>
             <p className="text-muted-foreground text-caption-1-regular">{group.note}</p>
             {group.caution && <p className="text-annotation text-caption-1-regular">{group.caution}</p>}
-            <TokenTable rows={measured[index]} />
+            <TokenTable rows={measured[index]} label={`${group.prefix} 토큰`} />
           </div>
         ))}
       </DocSection>

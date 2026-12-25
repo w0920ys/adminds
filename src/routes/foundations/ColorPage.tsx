@@ -11,6 +11,7 @@ import { toHex } from '@/lib/color'
 import { parseRoleColorNames, parseTokenValue, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
 import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
@@ -172,44 +173,44 @@ export function ColorPage() {
             </div>
           ))}
         </div>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" rowSpan={2} className="px-3 py-2 align-bottom text-caption-1-semibold">MEANING</th>
-                <th scope="colgroup" colSpan={2} className="border-l px-3 pt-2 text-caption-1-semibold">LIGHT</th>
-                <th scope="colgroup" colSpan={2} className="border-l px-3 pt-2 text-caption-1-semibold">DARK</th>
-              </tr>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="border-l px-3 pb-2 text-body-3-semibold">면</th>
-                <th scope="col" className="px-3 pb-2 text-body-3-semibold">글자</th>
-                <th scope="col" className="border-l px-3 pb-2 text-body-3-semibold">면</th>
-                <th scope="col" className="px-3 pb-2 text-body-3-semibold">글자</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="의미별 라이트, 다크 색 값">
+            <TableHeader>
+              <TableRow>
+                <TableHead rowSpan={2} className="align-bottom">MEANING</TableHead>
+                <TableHead scope="colgroup" colSpan={2} className="border-l">LIGHT</TableHead>
+                <TableHead scope="colgroup" colSpan={2} className="border-l">DARK</TableHead>
+              </TableRow>
+              <TableRow>
+                <TableHead className="border-l text-body-3-semibold">면</TableHead>
+                <TableHead className="text-body-3-semibold">글자</TableHead>
+                <TableHead className="border-l text-body-3-semibold">면</TableHead>
+                <TableHead className="text-body-3-semibold">글자</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {DIAGRAM.map((item) => {
                 const hex = diagramHex[item.fill]
                 return (
-                  <tr key={item.fill}>
-                    <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                  <TableRow key={item.fill}>
+                    <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                       {item.meaning}
-                    </th>
+                    </TableHead>
                     {(['light', 'dark'] as const).map((theme) =>
                       (['fill', 'text'] as const).map((part, index) => (
-                        <td
+                        <TableCell
                           key={`${theme}-${part}`}
-                          className={cn('text-muted-foreground border-t px-1.5 py-1', index === 0 && 'border-l')}
+                          className={cn('text-muted-foreground px-1.5', index === 0 && 'border-l')}
                         >
                           {hex?.[theme][part] && <CopyValue value={hex[theme][part]} className="text-caption-1-regular" />}
-                        </td>
+                        </TableCell>
                       )),
                     )}
-                  </tr>
+                  </TableRow>
                 )
               })}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
         <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-5 text-body-2-regular">
           <li>한 장에 색상 계열은 기본 1, 최대 2이에요.</li>
@@ -234,7 +235,7 @@ export function ColorPage() {
         <p className="text-muted-foreground text-body-2-regular">
           아래 값은 지금 적용된 테마에서 실측한 것이에요. 테마를 바꾸면 값도 바뀌어요.
         </p>
-        <TokenTable rows={rows} />
+        <TokenTable rows={rows} label="색 토큰" />
       </DocSection>
 
       <DocSection title="Guidelines">

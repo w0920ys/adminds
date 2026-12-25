@@ -254,6 +254,42 @@ function GlobalSearchExample() {
   )
 }
 
+/*
+ * 순위를 바깥에서 정하는 검색. 이름이나 별칭이 질의로 시작하는 항목을 '이름이 맞는 결과'
+ * 묶음으로 맨 앞에 올리고, 나머지는 원래 묶음에 남긴다. 결과 줄에는 이름 아래 묶음 이름을
+ * 한 줄 더 그린다. 이 문서 사이트의 검색 상자가 같은 두 속성으로 만들어져 있다.
+ */
+function rankedFilter(entries: CommandEntry[], query: string): CommandEntry[] {
+  const needle = query.trim().toLowerCase()
+  if (!needle) return entries.slice(0, 6)
+  const names = (entry: CommandEntry) => [entry.label, ...(entry.keywords ?? [])].map((text) => text.toLowerCase())
+  const best = entries.filter((entry) => names(entry).some((text) => text.startsWith(needle)))
+  const rest = entries.filter((entry) => !best.includes(entry) && names(entry).some((text) => text.includes(needle)))
+  return [...best.map((entry) => ({ ...entry, group: '이름이 맞는 결과' })), ...rest]
+}
+
+function RankedSearchExample() {
+  const navigate = useNavigate()
+  return (
+    <Command
+      entries={GLOBAL_SEARCH_ENTRIES}
+      filter={rankedFilter}
+      renderItem={(entry) => (
+        <span className="flex min-w-0 flex-col">
+          <span className="truncate">{entry.label}</span>
+          <span className="text-muted-foreground text-caption-1-regular">
+            {GLOBAL_SEARCH_ENTRIES.find((item) => item.value === entry.value)?.group}
+          </span>
+        </span>
+      )}
+      onSelect={(entry) => navigate(entry.value)}
+      placeholder="컴포넌트, 문서 검색"
+      defaultQuery="색"
+      className="w-full max-w-sm rounded-lg border"
+    />
+  )
+}
+
 function ColumnPickerExample() {
   const [hidden, setHidden] = useState<Set<string>>(new Set())
 
@@ -296,6 +332,9 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'global-search':
       return <GlobalSearchExample />
+
+    case 'ranked-search':
+      return <RankedSearchExample />
 
     case 'no-results':
       return (

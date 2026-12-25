@@ -49,11 +49,11 @@ export function SpacingPage() {
         <p className="text-muted-foreground text-body-2-regular">
           컨트롤과 테이블 행의 높이를 토큰으로 묶어 화면마다 흔들리지 않게 해요.
         </p>
-        <TokenTable rows={density} />
+        <TokenTable rows={density} label="밀도 토큰" />
       </DocSection>
 
       <DocSection title="Radius">
-        <TokenTable rows={radius} />
+        <TokenTable rows={radius} label="radius 토큰" />
       </DocSection>
 
       <DocSection title="Guidelines">

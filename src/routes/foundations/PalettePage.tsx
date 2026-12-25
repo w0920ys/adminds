@@ -8,6 +8,7 @@ import { toHex } from '@/lib/color'
 import { parseRoleColorNames, readTokens, type TokenRow } from '@/lib/tokens'
 import { cn } from '@/lib/utils'
 import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 const COLOR_NAMES = parseRoleColorNames(tokensCss)
 
@@ -264,32 +265,32 @@ export function PalettePage() {
           시맨틱 토큰이 맡아요. 아래 hex는 팔레트 클래스로 칠한 칸을 실측해 변환한 값이라
           Tailwind가 실제로 내보내는 색과 어긋나지 않아요.
         </p>
-        <Card ref={gridRef} variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">STEP</th>
+        <Card ref={gridRef} variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="팔레트 단계별 색 값">
+            <TableHeader>
+              <TableRow>
+                <TableHead>STEP</TableHead>
                 {PALETTE.map((column) => (
-                  <th key={column.hue} scope="col" className="px-3 py-2 text-caption-1-semibold">
+                  <TableHead key={column.hue}>
                     {column.hue.toUpperCase()}
                     <span className="text-muted-foreground block text-caption-1-regular">
                       {column.note}
                     </span>
-                  </th>
+                  </TableHead>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {STEPS.map((step, index) => (
-                <tr key={step}>
-                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold">
+                <TableRow key={step}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold">
                     {step}
-                  </th>
+                  </TableHead>
                   {PALETTE.map((column) => {
                     const cell = column.steps[index]
                     const key = `${column.hue}-${cell.step}`
                     return (
-                      <td key={column.hue} className="border-t px-1.5 py-1">
+                      <TableCell key={column.hue} className="px-1.5 whitespace-normal">
                         {/* 7개 색상이 문서 폭(856px) 안에 들도록 견본과 간격을 한 단계 줄였다 */}
                         <div className="flex items-center gap-1">
                           <span
@@ -304,13 +305,13 @@ export function PalettePage() {
                             />
                           )}
                         </div>
-                      </td>
+                      </TableCell>
                     )
                   })}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
       </DocSection>
 
@@ -339,24 +340,24 @@ export function PalettePage() {
           같은 이유로 차이가 0이 아닌 대응은 그 색이 팔레트의 어느 근처에서 왔는지 알려줄 뿐,
           그 원시 값으로 바꿔도 된다는 뜻은 아니에요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">TOKEN</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">HEX</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Nearest raw</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Raw HEX</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Diff</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="시맨틱 토큰과 가장 가까운 원시 색">
+            <TableHeader>
+              <TableRow>
+                <TableHead>TOKEN</TableHead>
+                <TableHead>HEX</TableHead>
+                <TableHead>Nearest raw</TableHead>
+                <TableHead>Raw HEX</TableHead>
+                <TableHead>Diff</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {rows.map((row) => {
                 const hex = tokenHex[row.name] ?? ''
                 const match = hex ? nearest(hex, paletteHex) : null
                 return (
-                  <tr key={row.cssVar}>
-                    <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                  <TableRow key={row.cssVar}>
+                    <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                       <span className="flex items-center gap-2">
                         <span
                           className="size-4 shrink-0 rounded-sm border"
@@ -365,24 +366,24 @@ export function PalettePage() {
                         />
                         {row.name}
                       </span>
-                    </th>
-                    <td className="text-muted-foreground border-t px-1.5 py-1">
+                    </TableHead>
+                    <TableCell className="text-muted-foreground px-1.5 whitespace-normal">
                       {hex && <CopyValue value={hex} className="text-caption-1-regular" />}
-                    </td>
-                    <td className="text-muted-foreground border-t px-3 py-2 text-caption-1-regular">
+                    </TableCell>
+                    <TableCell className="text-muted-foreground text-caption-1-regular whitespace-normal">
                       {match?.key}
-                    </td>
-                    <td className="text-muted-foreground border-t px-1.5 py-1">
+                    </TableCell>
+                    <TableCell className="text-muted-foreground px-1.5 whitespace-normal">
                       {match && <CopyValue value={match.hex} className="text-caption-1-regular" />}
-                    </td>
-                    <td className="text-muted-foreground border-t px-3 py-2 text-caption-1-regular">
+                    </TableCell>
+                    <TableCell className="text-muted-foreground text-caption-1-regular whitespace-normal">
                       {match ? Math.round(match.gap) : null}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 )
               })}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
         <p className="text-muted-foreground text-body-2-regular">
           이 표는 대응을 정하는 문서가 아니라 지금 상태를 비추는 거울이에요. 어떤 토큰의 차이가

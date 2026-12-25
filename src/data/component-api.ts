@@ -1343,6 +1343,12 @@ export const componentApi: Record<string, ComponentApi> = {
     "component": "AppShell",
     "props": [
       {
+        "name": "layout",
+        "type": "'header' | 'sidebar'",
+        "default": "'sidebar'",
+        "description": "로고와 메뉴를 어디에 세울지 정해요. header는 위 바에 큰 갈래를 두고 오른쪽에 목차 자리를 둬요."
+      },
+      {
         "name": "brand",
         "type": "ReactNode",
         "description": "사이드바 맨 위에 놓일 로고나 서비스 이름이에요."
@@ -1353,13 +1359,28 @@ export const componentApi: Record<string, ComponentApi> = {
         "description": "메뉴 항목과 묶음 배열이에요."
       },
       {
+        "name": "navLabel",
+        "type": "string",
+        "description": "메뉴 목록의 이름이에요. 스크린리더가 읽고, header 배치에서는 메뉴 맨 위와 서랍 머리에도 보여요."
+      },
+      {
+        "name": "topNav",
+        "type": "AppShellTopNavItem[]",
+        "description": "header 배치의 위 바에 놓이는 큰 갈래예요. 갈래마다 nav를 주면 좁은 화면 서랍이 그 메뉴를 미리 펼쳐요."
+      },
+      {
+        "name": "activeTopId",
+        "type": "string",
+        "description": "지금 화면이 든 큰 갈래의 id예요."
+      },
+      {
         "name": "activeId",
         "type": "string",
         "description": "지금 화면에 해당하는 메뉴 항목 id예요."
       },
       {
         "name": "onNavigate",
-        "type": "((id: string) => void)",
+        "type": "((id: string, href?: string | undefined) => void)",
         "description": "메뉴 항목을 누를 때 그 id를 받아요."
       },
       {
@@ -1383,6 +1404,11 @@ export const componentApi: Record<string, ComponentApi> = {
         "description": "오른쪽 끝에 놓일 동작이에요. 주요 동작은 하나만 둬요."
       },
       {
+        "name": "aside",
+        "type": "ReactNode",
+        "description": "header 배치에서 본문 오른쪽에 붙는 칸이에요. 목차처럼 본문을 따라 읽는 길잡이를 두고, xl 이상에서만 보여요."
+      },
+      {
         "name": "children",
         "type": "ReactNode",
         "description": "안에 놓일 내용이에요."
@@ -1394,9 +1420,15 @@ export const componentApi: Record<string, ComponentApi> = {
       }
     ],
     "parts": {
-      "AppShell": {}
+      "AppShell": {
+        "layout": "'header' | 'sidebar'"
+      }
     },
-    "defaults": {}
+    "defaults": {
+      "AppShell": {
+        "layout": "'sidebar'"
+      }
+    }
   },
   "breadcrumb": {
     "importLine": "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb'",
@@ -1457,6 +1489,16 @@ export const componentApi: Record<string, ComponentApi> = {
         "name": "onSelect",
         "type": "((entry: CommandEntry) => void)",
         "description": "항목을 고를 때 그 항목을 받아요."
+      },
+      {
+        "name": "filter",
+        "type": "CommandFilter",
+        "description": "항목을 거르는 규칙이에요. 비우면 이름과 keywords에 질의가 든 항목을 원래 순서로 남겨요. 돌려준 순서와 group이 그대로 화면의 순서와 묶음이 돼요."
+      },
+      {
+        "name": "renderItem",
+        "type": "((entry: CommandEntry, query: string) => ReactNode)",
+        "description": "항목 한 줄의 내용이에요. 비우면 label만 그려요. 짚기, 누르기, 키보드 이동은 Command가 그대로 맡아요."
       },
       {
         "name": "className",

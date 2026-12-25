@@ -7,6 +7,8 @@ export type DocLink = {
   updatedAt: string
   /** LNB에서 이 항목 아래 들여쓰기로 놓이는 하위 문서. 순서에서는 부모 바로 뒤에 온다 */
   children?: DocLink[]
+  /** 검색에서 이 문서를 부르는 다른 이름. 사람이 실제로 치는 한글 낱말과 명령을 적는다 */
+  aliases?: string[]
 }
 
 /**
@@ -43,8 +45,8 @@ export const sections: NavSection[] = [
     to: '/',
     items: [
       { to: '/', label: 'Overview', summary: '이 디자인 시스템의 소개와 읽는 순서', updatedAt: '2026-08-29' },
-      { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', updatedAt: '2026-12-26' },
-      { to: '/get-started/principles', label: 'Principles', summary: '판단이 갈릴 때 기대는 원칙', updatedAt: '2026-08-29' },
+      { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', aliases: ['설치', '시작', '시작하기', '받기', 'npx', 'npm', 'shadcn', 'install', 'llms.txt'], updatedAt: '2026-12-26' },
+      { to: '/get-started/principles', label: 'Principles', summary: '판단이 갈릴 때 기대는 원칙', aliases: ['원칙'], updatedAt: '2026-08-29' },
     ],
   },
   {
@@ -53,24 +55,25 @@ export const sections: NavSection[] = [
     to: '/foundations',
     items: [
       { to: '/foundations', label: 'Overview', summary: '컴포넌트보다 먼저 합의하는 것들', updatedAt: '2026-08-29' },
-      { to: '/foundations/design-token', label: 'Design Token', summary: '토큰의 층과 이름 규칙, 전체 목록', updatedAt: '2026-12-17' },
+      { to: '/foundations/design-token', label: 'Design Token', summary: '토큰의 층과 이름 규칙, 전체 목록', aliases: ['토큰', '디자인 토큰', 'token'], updatedAt: '2026-12-17' },
       {
         to: '/foundations/color',
         label: 'Color',
         summary: '역할 기반 시맨틱 색 토큰과 라이트, 다크 대응',
+        aliases: ['색', '색상', '컬러', 'colour'],
         updatedAt: '2026-12-17',
         children: [
-          { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', updatedAt: '2026-12-22' },
-          { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', updatedAt: '2026-12-17' },
+          { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', aliases: ['색 역할', '배경 층', '층'], updatedAt: '2026-12-22' },
+          { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', aliases: ['팔레트', '원시 색'], updatedAt: '2026-12-17' },
         ],
       },
-      { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', updatedAt: '2026-12-26' },
-      { to: '/foundations/spacing', label: 'Spacing', summary: '4px 기반 간격과 어드민 밀도 축', updatedAt: '2026-08-29' },
-      { to: '/foundations/layout', label: 'Layout', summary: '반응형 기준점, 콘텐츠 폭, Container Grid System', updatedAt: '2026-12-22' },
-      { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기, 스트로크, 사용 규칙', updatedAt: '2026-08-29' },
-      { to: '/foundations/state', label: 'State', summary: '상호작용 상태의 표현 규칙', updatedAt: '2026-08-29' },
-      { to: '/foundations/voice-and-tone', label: 'Voice and Tone', summary: '어드민이 사용자에게 말하는 방식', updatedAt: '2026-08-29' },
-      { to: '/foundations/writing', label: 'Writing', summary: '라벨, 문구, 오류 메시지 작성 규칙', updatedAt: '2026-12-26' },
+      { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', aliases: ['글자', '글꼴', '폰트', '타이포', '글자 크기', 'Text Style'], updatedAt: '2026-12-26' },
+      { to: '/foundations/spacing', label: 'Spacing', summary: '4px 기반 간격과 어드민 밀도 축', aliases: ['간격', '여백', '밀도', '패딩'], updatedAt: '2026-08-29' },
+      { to: '/foundations/layout', label: 'Layout', summary: '반응형 기준점, 콘텐츠 폭, Container Grid System', aliases: ['레이아웃', '반응형', '기준점', '격자', '그리드'], updatedAt: '2026-12-22' },
+      { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기, 스트로크, 사용 규칙', aliases: ['아이콘', 'icon'], updatedAt: '2026-08-29' },
+      { to: '/foundations/state', label: 'State', summary: '상호작용 상태의 표현 규칙', aliases: ['상태', '호버', '포커스'], updatedAt: '2026-08-29' },
+      { to: '/foundations/voice-and-tone', label: 'Voice and Tone', summary: '어드민이 사용자에게 말하는 방식', aliases: ['말투', '어조', '톤'], updatedAt: '2026-08-29' },
+      { to: '/foundations/writing', label: 'Writing', summary: '라벨, 문구, 오류 메시지 작성 규칙', aliases: ['문구', '표기', '글쓰기', 'UX 라이팅'], updatedAt: '2026-12-26' },
     ],
   },
   {
@@ -189,7 +192,7 @@ export const sections: NavSection[] = [
     id: 'updates',
     label: 'Updates',
     to: '/updates',
-    items: [{ to: '/updates', label: 'Overview', summary: '버전마다 바뀐 것', updatedAt: '2026-08-29' }],
+    items: [{ to: '/updates', label: 'Overview', summary: '버전마다 바뀐 것', aliases: ['업데이트', '변경 기록', '릴리스', '버전'], updatedAt: '2026-08-29' }],
   },
 ]
 

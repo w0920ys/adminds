@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  commandSections,
   filterCommandEntries,
   flattenCommandSections,
   groupCommandEntries,
@@ -112,3 +113,33 @@ describe('flattenCommandSections', () => {
   })
 })
 
+
+describe('commandSections', () => {
+  const entries: CommandEntry[] = [
+    { value: 'a', label: '주문 목록', group: '이동' },
+    { value: 'b', label: '정산', group: '도구', keywords: ['settlement'] },
+    { value: 'c', label: '주문 내보내기', group: '이동' },
+  ]
+
+  it('filter를 주지 않으면 지금의 포함 거르기와 같은 결과를 낸다', () => {
+    for (const query of ['', '주문', 'settle', '없는말']) {
+      const { filtered, sections } = commandSections(entries, query)
+      expect(filtered).toEqual(filterCommandEntries(entries, query))
+      expect(sections).toEqual(groupCommandEntries(filterCommandEntries(entries, query)))
+    }
+  })
+
+  it('filter를 주면 돌려준 순서와 group이 그대로 묶음이 된다', () => {
+    const { sections } = commandSections(entries, '주문', (all) => [
+      { ...all[2], group: '맞는 이름' },
+      { ...all[0], group: '이동' },
+    ])
+    expect(sections.map((section) => section.label)).toEqual(['맞는 이름', '이동'])
+    expect(sections[0].entries[0].value).toBe('c')
+  })
+
+  it('빈 질의에서도 filter가 불려 처음 목록을 정한다', () => {
+    const { filtered } = commandSections(entries, '', (all) => all.slice(0, 1))
+    expect(filtered.map((entry) => entry.value)).toEqual(['a'])
+  })
+})

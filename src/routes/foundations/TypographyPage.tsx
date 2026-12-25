@@ -271,45 +271,45 @@ export function TypographyPage() {
           통과하는 자리는 어디에도 없어, 실제로 쓰는 최소 크기는 
           <code className="text-body-3-regular font-mono">text-12</code>부터예요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">스타일</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">예시</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">크기</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">행간</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">자간</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">굵기</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">용도</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="글자 크기 단계">
+            <TableHeader>
+              <TableRow>
+                <TableHead>스타일</TableHead>
+                <TableHead>예시</TableHead>
+                <TableHead>크기</TableHead>
+                <TableHead>행간</TableHead>
+                <TableHead>자간</TableHead>
+                <TableHead>굵기</TableHead>
+                <TableHead>용도</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {scale.map((row) => (
-                <tr key={row.className}>
-                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                <TableRow key={row.className}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                     <code className="text-body-3-regular font-mono">{row.className}</code>
-                  </th>
-                  <td className="border-t px-3 py-2 whitespace-nowrap">
+                  </TableHead>
+                  <TableCell>
                     <span className={row.className}>{SPECIMEN}</span>
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
                     {row.fontSize}
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
                     {row.lineHeight}
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
                     {row.letterSpacing}
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
                     {row.weight}
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 text-caption-1-regular">{row.role}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground text-caption-1-regular whitespace-normal">{row.role}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
         <p className="text-muted-foreground text-body-2-regular">
           본문(16px) 대비 제목류 크기 비율은 소제목 1.125배부터 강조 숫자, 텍스트 대 3배까지
@@ -337,33 +337,33 @@ export function TypographyPage() {
           네 단계만 써요. 더 얇거나 더 두꺼운 단계는 본문 크기에서 차이가 거의 보이지 않으면서
           고를 것만 늘려요. 값은 실측한 <code className="text-body-3-regular font-mono">font-weight</code>이고, 순서도 그 값이 정해요.
         </p>
-        <Card variant="surface" padding="none" className="gap-0 overflow-x-auto py-0">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">스타일</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">예시</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">값</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">용도</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="굵기 단계">
+            <TableHeader>
+              <TableRow>
+                <TableHead>스타일</TableHead>
+                <TableHead>예시</TableHead>
+                <TableHead>값</TableHead>
+                <TableHead>용도</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {weights.map((row) => (
-                <tr key={row.className}>
-                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                <TableRow key={row.className}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                     <code className="text-body-3-regular font-mono">{row.className}</code>
-                  </th>
-                  <td className="border-t px-3 py-2 whitespace-nowrap">
+                  </TableHead>
+                  <TableCell>
                     <span className={`text-16 ${row.className}`}>{SPECIMEN}</span>
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
                     {row.fontWeight}
-                  </td>
-                  <td className="text-muted-foreground border-t px-3 py-2 text-caption-1-regular">{row.role}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground text-caption-1-regular whitespace-normal">{row.role}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Card>
       </DocSection>
 
