@@ -1,4 +1,6 @@
 import type { ComponentStatus } from '@/data/registry'
+import { useLocation } from 'react-router'
+import { findDoc } from '@/components/layout/nav-config'
 import { cn } from '@/lib/utils'
 
 /*
@@ -28,14 +30,20 @@ export function DocStatus({
   changedIn: string
   verified: boolean
 }) {
+  /*
+   * 마지막으로 바뀐 버전과 날짜를 이 한 줄에 함께 적는다. 날짜는 nav-config의
+   * updatedAt이다. 예전에는 날짜를 문서 끝에 따로 적어 두 표시가 같은 뜻인지 알 수 없었다.
+   */
+  const { pathname } = useLocation()
+  const updatedAt = findDoc(pathname)?.updatedAt
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className={cn('text-caption-1-semibold rounded px-2 py-0', STATUS_STYLE[status])}>
         {status}
       </span>
       <span className="text-muted-foreground text-caption-1-regular">
-        {addedIn}에 추가 · {changedIn}에서 마지막 변경
-        {verified ? ' · 검증 완료' : ' · 검증 필요'}
+        {addedIn}에 추가, {changedIn}에서 마지막 변경{updatedAt ? `(${updatedAt})` : ''},{' '}
+        {verified ? '검증 완료' : '검증 필요'}
       </span>
     </div>
   )

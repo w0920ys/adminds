@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import { findSection, sections } from '@/components/layout/nav-config'
 import { SearchDialog } from '@/components/layout/SearchDialog'
 import { currentRelease } from '@/data/releases'
+import { SITE_NAME, SITE_SUBTITLE } from '@/data/site'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
@@ -33,7 +34,9 @@ export function Gnb({ onMenuClick }: { onMenuClick: () => void }) {
           <span className="bg-primary text-primary-foreground grid size-6 place-items-center rounded-md">
             <Command size={14} strokeWidth={2.4} />
           </span>
-          <span className="text-body-2-semibold">서비스 대시보드</span>
+          <span className="text-body-2-semibold">{SITE_NAME}</span>
+          {/* 부제는 메뉴와 한 줄을 다투지 않는 넓은 화면에서만 보인다 */}
+          <span className="text-muted-foreground text-caption-1-regular hidden lg:inline">{SITE_SUBTITLE}</span>
           <span className="text-muted-foreground text-caption-1-regular">{currentRelease.version}</span>
         </Link>
 

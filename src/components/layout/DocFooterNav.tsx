@@ -15,11 +15,6 @@ export function DocFooterNav() {
 
   return (
     <footer className="mt-16 flex flex-col gap-4">
-      {doc && (
-        <time className="text-muted-foreground text-caption-1-regular" dateTime={doc.updatedAt}>
-          Last updated {doc.updatedAt}
-        </time>
-      )}
       {(prev || next) && (
         <nav className="grid gap-3 sm:grid-cols-2" aria-label="문서 이동">
           {prev ? (

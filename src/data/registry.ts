@@ -4017,12 +4017,12 @@ export const components: ComponentMeta[] = [
       {
         id: 'choose-over-scrollbar-none',
         title: '막대만 감출지 새로 그릴지 가른다',
-        body: 'src/styles/tokens.css의 scrollbar-none은 막대만 감추고 스크롤은 그대로 둔다. ScrollArea는 반대로 막대를 감추는 대신 Radix가 새로 그린 막대로 바꾼다 — 그 자리에 스크롤이 있다는 사실 자체를 보여야 하는지가 둘을 가른다.',
+        body: 'src/styles/tokens.css의 scrollbar-none은 막대만 감추고 스크롤은 그대로 둬요. ScrollArea는 반대로 막대를 감추는 대신 Radix가 새로 그린 막대로 바꿔요. 그 자리에 스크롤이 있다는 사실 자체를 보여야 하는지가 둘을 갈라요. 본문과 왼쪽 메뉴처럼 화면 높이를 채우는 화면 틀의 스크롤 면은 둘 다 scrollbar-none으로 같은 규칙을 써요. 끝이 화면 아래로 잘려 보여 더 있다는 것이 이미 드러나기 때문이에요. 기본 막대의 색은 tokens.css의 color-scheme이 테마에 맞추므로, 다크에서 색이 안 맞는 일은 없어요.',
         do: [
-          '막대가 안 보여도 그만인 자리(예: 페이지 전체를 감싸는 main)에는 scrollbar-none을 쓴다',
-          '작은 상자 안에서 더 있다는 것 자체를 알려야 하는 자리에는 ScrollArea를 쓴다',
+          '본문과 왼쪽 메뉴처럼 화면 틀을 이루는 스크롤 면에는 scrollbar-none을 써요',
+          '작은 상자 안에서 더 있다는 것 자체를 알려야 하는 자리에는 ScrollArea를 써요',
         ],
-        dont: ['다크 모드에서 기본 막대 색이 안 맞는다는 이유만으로 scrollbar-none을 골라 스크롤 신호 자체를 지우지 않는다'],
+        dont: ['화면 틀의 두 스크롤 면에 서로 다른 막대 규칙을 두지 않아요'],
       },
       {
         id: 'keyboard-focus-path',

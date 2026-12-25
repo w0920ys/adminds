@@ -4,6 +4,7 @@ import { flattenDocs, sections } from '@/components/layout/nav-config'
 import { patternStats } from '@/data/patterns'
 import { componentStats } from '@/data/registry'
 import { sectionRole } from '@/routes/get-started/section-roles'
+import { SITE_NAME, SITE_SUBTITLE } from '@/data/site'
 
 export function GetStartedOverview() {
   const components = componentStats()
@@ -11,8 +12,8 @@ export function GetStartedOverview() {
 
   return (
     <DocPage
-      title="어드민 디자인 시스템"
-      description="어드민 화면을 만들 때 쓰는 디자인 시스템이자, 그 시스템이 제대로 서 있는지 눈으로 확인하는 작업대입니다."
+      title={SITE_NAME}
+      description={`${SITE_SUBTITLE}이에요. 어드민 화면을 만드는 컴포넌트와 규칙이자, 그것이 제대로 서 있는지 눈으로 확인하는 작업대예요.`}
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-body-2-regular">

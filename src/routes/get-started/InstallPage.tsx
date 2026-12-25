@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { CopyValue } from '@/components/docs/CopyValue'
+import { CodeBlock } from '@/components/ui/code-block'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { categoryLabel, componentsByCategory } from '@/data/registry'
@@ -29,9 +29,7 @@ export function InstallPage() {
           저장소의 정체, 설치 명령 세 가지, 컴포넌트 40개 목록을 registry.ts에서 그대로
           생성합니다.
         </p>
-        <div className="max-w-full rounded-lg border p-4">
-          <CopyValue value="https://adminds.vercel.app/llms.txt" className="w-full font-mono text-caption-1-regular" />
-        </div>
+        <CodeBlock code="https://adminds.vercel.app/llms.txt" copyLabel="llms.txt 주소 복사" />
         <p className="text-muted-foreground text-body-2-regular">
           다른 프로젝트에 이 디자인 시스템을 들이려는 AI 에이전트에게는 위 주소를 그대로
           건네면 됩니다.
@@ -43,27 +41,19 @@ export function InstallPage() {
           먼저 의존성을 받습니다. 이것은 이 저장소의 스크립트가 아니라 npm 자체의 명령이라
           아래 목록에는 없습니다.
         </p>
-        <div className="rounded-lg border p-4">
-          {/* npm install은 npm 자체의 명령이지 package.json의 scripts가 아니다.
-              그래서 installCommands에 넣지 않는다 — 넣으면 테스트가 package.json에서
-              그 이름을 찾다가 실패한다. */}
-          <CopyValue value="npm install" className="font-mono text-body-2-regular" />
-        </div>
+        {/* npm install은 npm 자체의 명령이지 package.json의 scripts가 아니다.
+            그래서 installCommands에 넣지 않는다 — 넣으면 테스트가 package.json에서
+            그 이름을 찾다가 실패한다. */}
+        <CodeBlock code="npm install" copyLabel="npm install 복사" />
         <p className="text-muted-foreground text-body-2-regular">
           그다음 아래 명령 중 필요한 것을 돌립니다. 이름은 <code className="text-body-3-regular font-mono">npm run</code>{' '}
           뒤에 그대로 붙입니다.
         </p>
-        <div className="divide-y rounded-lg border">
+        <div className="flex flex-col gap-5">
           {installCommands.map((command) => (
-            <div
-              key={command.script}
-              className="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-baseline sm:gap-4"
-            >
-              <CopyValue
-                value={`npm run ${command.script}`}
-                className="w-full shrink-0 font-mono text-body-2-regular sm:w-48"
-              />
-              <span className="text-muted-foreground text-body-2-regular">{command.note}</span>
+            <div key={command.script} className="flex flex-col gap-2">
+              <p className="text-muted-foreground text-body-2-regular">{command.note}</p>
+              <CodeBlock code={`npm run ${command.script}`} copyLabel={`npm run ${command.script} 복사`} />
             </div>
           ))}
         </div>
@@ -96,19 +86,11 @@ export function InstallPage() {
           이 저장소는 문서 사이트인 동시에 shadcn 레지스트리입니다. 받는 범위에 따라 명령이
           셋으로 갈립니다.
         </p>
-        <div className="divide-y rounded-lg border">
-          <div className="flex flex-col gap-1.5 p-4">
-            <span className="text-muted-foreground text-caption-1-regular">컴포넌트 하나만 — 아래 Components 목록의 이름을 그대로 넣습니다</span>
-            <CopyValue value="npx shadcn@latest add https://adminds.vercel.app/r/button.json" className="w-full font-mono text-caption-1-regular" />
-          </div>
-          <div className="flex flex-col gap-1.5 p-4">
-            <span className="text-muted-foreground text-caption-1-regular">토큰만</span>
-            <CopyValue value="npx shadcn@latest add https://adminds.vercel.app/r/tokens.json" className="w-full font-mono text-caption-1-regular" />
-          </div>
-          <div className="flex flex-col gap-1.5 p-4">
-            <span className="text-muted-foreground text-caption-1-regular">토큰과 컴포넌트 전부</span>
-            <CopyValue value="npx shadcn@latest add https://adminds.vercel.app/r/adminds.json" className="w-full font-mono text-caption-1-regular" />
-          </div>
+        <div className="flex flex-col gap-4">
+          {/* 컴포넌트 하나만 받을 때는 button 자리에 아래 Components 목록의 이름을 넣는다 */}
+          <CodeBlock title="컴포넌트 하나만" code="npx shadcn@latest add https://adminds.vercel.app/r/button.json" />
+          <CodeBlock title="토큰만" code="npx shadcn@latest add https://adminds.vercel.app/r/tokens.json" />
+          <CodeBlock title="토큰과 컴포넌트 전부" code="npx shadcn@latest add https://adminds.vercel.app/r/adminds.json" />
         </div>
         <p className="text-muted-foreground text-body-2-regular">
           받는 쪽에는 Tailwind v4가 있어야 하고, 위 import 순서와 함께{' '}

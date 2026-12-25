@@ -130,7 +130,7 @@ export function Lnb({ open, onClose }: { open: boolean; onClose: () => void }) {
            * 화면에서 서랍이 과하게 넓어지지 않게 하고, md 이상은 정적
            * 사이드바라 원래 값(w-60)으로 되돌린다.
            */
-          'bg-surface fixed inset-y-0 right-0 z-drawer flex w-full flex-col overflow-y-auto border-l p-3 transition-transform',
+          'bg-surface scrollbar-none fixed inset-y-0 right-0 z-drawer flex w-full flex-col overflow-y-auto border-l p-3 transition-transform',
           'sm:w-80 md:static md:h-full md:w-60 md:shrink-0 md:translate-x-0',
           open ? 'translate-x-0' : 'translate-x-full',
         )}

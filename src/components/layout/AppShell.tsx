@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { DocFooterNav } from '@/components/layout/DocFooterNav'
+import { documentDescription, documentTitle } from '@/components/layout/document-head'
 import { Gnb } from '@/components/layout/Gnb'
 import { Lnb } from '@/components/layout/Lnb'
 import { SiteFooter } from '@/components/layout/SiteFooter'
-import { TableOfContents } from '@/components/layout/TableOfContents'
+import { TableOfContents, TocProvider } from '@/components/layout/TableOfContents'
 import { ToastProvider, ToastViewport } from '@/components/ui/toast'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { scrollRoot } from '@/lib/scroll'
@@ -47,6 +48,18 @@ export function AppShell() {
     return () => window.removeEventListener('scroll', keepDocumentStill)
   }, [])
 
+  /* 문서마다 탭 제목과 설명 메타 태그를 바꾼다. 링크 미리보기와 방문 기록에서 문서를 가르려는 것이다 */
+  useEffect(() => {
+    document.title = documentTitle(pathname)
+    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (!description) {
+      description = document.createElement('meta')
+      description.name = 'description'
+      document.head.appendChild(description)
+    }
+    description.content = documentDescription(pathname)
+  }, [pathname])
+
   useEffect(() => {
     /*
      * 다른 문서로 옮겨도 앞 문서에서 내려간 만큼이 남아 중간에서 시작한다.
@@ -74,14 +87,16 @@ export function AppShell() {
               * main이 담는 상자가 되면 그 여지가 사라진다(재보니 812로 돌아온다).
               */}
             <main className="scrollbar-none relative min-w-0 flex-1 overflow-y-auto px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12">
-              <div className="mx-auto flex max-w-6xl gap-10">
-                <div className="min-w-0 flex-1">
-                  <Outlet />
-                  <DocFooterNav />
-                  <SiteFooter />
+              <TocProvider>
+                <div className="mx-auto flex max-w-6xl gap-10">
+                  <div className="min-w-0 flex-1">
+                    <Outlet />
+                    <DocFooterNav />
+                    <SiteFooter />
+                  </div>
+                  <TableOfContents />
                 </div>
-                <TableOfContents />
-              </div>
+              </TocProvider>
             </main>
           </div>
           <ToastViewport />

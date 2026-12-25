@@ -43,7 +43,7 @@ export const sections: NavSection[] = [
     to: '/',
     items: [
       { to: '/', label: 'Overview', summary: '이 디자인 시스템이 무엇이고 어디서부터 읽는가', updatedAt: '2026-08-29' },
-      { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', updatedAt: '2026-08-29' },
+      { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', updatedAt: '2026-12-26' },
       { to: '/get-started/principles', label: 'Principles', summary: '판단이 갈릴 때 기대는 원칙', updatedAt: '2026-08-29' },
     ],
   },
@@ -70,7 +70,7 @@ export const sections: NavSection[] = [
       { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기·스트로크·사용 규칙', updatedAt: '2026-08-29' },
       { to: '/foundations/state', label: 'State', summary: '상호작용 상태의 표현 규칙', updatedAt: '2026-08-29' },
       { to: '/foundations/voice-and-tone', label: 'Voice and Tone', summary: '어드민이 사용자에게 말하는 방식', updatedAt: '2026-08-29' },
-      { to: '/foundations/writing', label: 'Writing', summary: '라벨·문구·오류 메시지 작성 규칙', updatedAt: '2026-08-29' },
+      { to: '/foundations/writing', label: 'Writing', summary: '라벨·문구·오류 메시지 작성 규칙', updatedAt: '2026-12-26' },
     ],
   },
   {

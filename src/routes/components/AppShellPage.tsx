@@ -152,7 +152,7 @@ function AppShellDemo({
        * 줄바뀜된다(MetricCard의 값 줄바꿈과 같은 종류의 함정). 이 슬롯을
        * 채우는 쪽이 직접 막아야 한다.
        */
-      brand={<span className="whitespace-nowrap">먹었지</span>}
+      brand={<span className="whitespace-nowrap">adminds</span>}
       nav={nav}
       activeId={activeId}
       onNavigate={setActiveId}

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { assignHeadingIds } from '@/lib/heading-id'
 import { readHash, scrollRoot, scrollToHeading } from '@/lib/scroll'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/utils'
 
 type Heading = {
@@ -11,7 +12,16 @@ type Heading = {
   level: 2 | 3
 }
 
-export function TableOfContents() {
+type TocState = { headings: Heading[]; active: string | null }
+
+const TocContext = createContext<TocState>({ headings: [], active: null })
+
+/*
+ * 목차는 두 곳에 선다. 넓은 화면(xl 이상)에서는 본문 오른쪽에 붙고, 그보다 좁으면
+ * 본문 폭을 지키려고 문서 머리 아래 접는 목차가 된다. 둘이 같은 절 목록과 지금
+ * 위치를 쓰도록 수집은 여기 한 곳에서 하고 두 목차는 그것을 읽기만 한다.
+ */
+export function TocProvider({ children }: { children: ReactNode }) {
   /*
    * search도 함께 본다. 탭으로 나뉜 문서는 지금 탭을 ?tab=으로 주소에 남기고,
    * 보이지 않는 탭의 절은 DOM에 없다. 탭이 바뀌면 주소가 바뀌므로 그때 다시
@@ -130,13 +140,40 @@ export function TableOfContents() {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, [pathname, search])
 
+  return <TocContext.Provider value={{ headings, active }}>{children}</TocContext.Provider>
+}
+
+/** 목차 항목 하나. 누르면 그 절로 굴리고 주소 끝을 그 절로 바꾼다 */
+function TocLink({ heading, active, onNavigate }: { heading: Heading; active: boolean; onNavigate?: () => void }) {
+  return (
+    <a
+      href={`#${heading.id}`}
+      aria-current={active ? 'location' : undefined}
+      onClick={(event) => {
+        event.preventDefault()
+        scrollToHeading(heading.id)
+        /* 라우터가 이 항목의 state에 자기 장부를 넣어 둔다. null로 덮으면 지워진다 */
+        history.replaceState(history.state, '', `#${heading.id}`)
+        onNavigate?.()
+      }}
+      className={cn(
+        'text-label-2-medium block border-l py-1.5',
+        heading.level === 3 ? 'pl-6' : 'pl-3',
+        active ? 'border-foreground text-foreground' : 'text-muted-foreground hover:text-foreground',
+      )}
+    >
+      {heading.text}
+    </a>
+  )
+}
+
+/** 넓은 화면(xl 이상)에서 본문 오른쪽에 붙는 목차 */
+export function TableOfContents() {
+  const { headings, active } = useContext(TocContext)
   if (headings.length < 2) return null
 
   return (
-    <nav
-      aria-label="이 문서의 목차"
-      className="sticky top-8 hidden h-fit w-56 shrink-0 self-start xl:block"
-    >
+    <nav aria-label="이 문서의 목차" className="sticky top-8 hidden h-fit w-56 shrink-0 self-start xl:block">
       {/*
         * 목차 항목은 메뉴 항목과 같은 Label 2 Medium(text-14)이고, 목록 이름은
         * 메뉴 묶음 이름과 같은 Caption 1 Regular다. 본문과 같은 크기면 오른쪽
@@ -146,28 +183,38 @@ export function TableOfContents() {
       <ul className="flex flex-col gap-1">
         {headings.map((heading) => (
           <li key={heading.id}>
-            <a
-              href={`#${heading.id}`}
-              aria-current={active === heading.id ? 'location' : undefined}
-              onClick={(event) => {
-                event.preventDefault()
-                scrollToHeading(heading.id)
-                /* 라우터가 이 항목의 state에 자기 장부를 넣어 둔다. null로 덮으면 지워진다 */
-                history.replaceState(history.state, '', `#${heading.id}`)
-              }}
-              className={cn(
-                'text-label-2-medium block border-l py-1.5',
-                heading.level === 3 ? 'pl-6' : 'pl-3',
-                active === heading.id
-                  ? 'border-foreground text-foreground'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {heading.text}
-            </a>
+            <TocLink heading={heading} active={active === heading.id} />
           </li>
         ))}
       </ul>
     </nav>
+  )
+}
+
+/*
+ * xl보다 좁은 화면에서 문서 머리 아래에 서는 접는 목차. 1024 폭에서 오른쪽 목차를
+ * 띄우면 본문이 한 줄 길이(max-w-2xl)보다도 좁아져, 목차 폭을 줄여 붙이는 대신
+ * 본문 폭을 지키고 필요할 때 펼치게 한다. 처음에는 접혀 있고, 항목을 누르면 접힌다.
+ */
+export function InlineTableOfContents() {
+  const { headings, active } = useContext(TocContext)
+  const [open, setOpen] = useState(false)
+  if (headings.length < 2) return null
+
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg border px-4 xl:hidden">
+      <CollapsibleTrigger className="text-label-2-medium">Contents</CollapsibleTrigger>
+      <CollapsibleContent>
+        <nav aria-label="이 문서의 목차">
+          <ul className="flex flex-col gap-1 pb-2">
+            {headings.map((heading) => (
+              <li key={heading.id}>
+                <TocLink heading={heading} active={active === heading.id} onNavigate={() => setOpen(false)} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }

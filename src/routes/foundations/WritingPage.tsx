@@ -147,23 +147,20 @@ export function WritingPage() {
 
       <DocSection title="Language">
         <p className="text-muted-foreground text-body-2-regular">
-          구조를 가리키는 이름은 영문으로, 설명은 한국어로 씁니다.
+          이 문서 사이트의 화면 글은 두 언어를 나눠 써요. 구조를 가리키는 이름은 영어로, 읽는 문장과
+          라벨은 한국어로 써요.
         </p>
-        <ul className="text-muted-foreground flex list-disc flex-col gap-1.5 pl-5 text-caption-1-regular">
+        <ul className="text-muted-foreground flex list-disc flex-col gap-1.5 pl-5 text-body-3-regular">
+          <li>영어로 두는 것: 절 제목, 문서 이름, 컴포넌트 이름, 속성 이름과 값, 코드 식별자</li>
           <li>
-            영문으로 두는 것 — 섹션 제목, 페이지 이름, 버튼과 배지 같은 UI 라벨, 속성 이름,
-            코드 식별자
+            한국어로 쓰는 것: 설명문, 표 안의 서술, 지침의 규칙 문장, 상태 줄과 안내 같은 라벨.
+            마지막 변경 날짜도 한국어 문장으로 적어요.
           </li>
-          <li>한국어로 두는 것 — 설명문, 표 안의 서술, 지침의 규칙 문장</li>
+          <li>이미 영어로 굳은 용어는 그대로 두고, 그 용어를 살린 채 나머지를 한국어로 풀어요.</li>
           <li>
-            방향이나 순서를 가리키는 낱말과 제품 자체의 이름은 예외로 한국어를 유지합니다.
-            UI 라벨이라도 영어로 옮기면 어순이 어색해집니다.
+            표의 머리 행은 언어를 섞지 않아요. 열 이름 하나라도 영어면 머리 행 전체를 영어로,
+            모든 열 이름이 한국어면 머리 행을 한국어로 둬요.
           </li>
-          <li>
-            표의 헤더 행은 언어를 섞지 않습니다. 열 이름 중 하나라도 영문이면 헤더 행 전체를
-            영문으로, 모든 열 이름이 한국어면 헤더 행을 한국어로 둡니다.
-          </li>
-          <li>이미 영문으로 굳은 용어는 그대로 둡니다. 그 용어를 살린 채 나머지를 한국어로 풉니다.</li>
         </ul>
       </DocSection>
 

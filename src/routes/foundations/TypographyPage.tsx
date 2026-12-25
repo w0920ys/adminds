@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { ExampleFrame } from '@/components/docs/ExampleFrame'
-import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
@@ -91,53 +89,6 @@ type WeightRow = {
   role: string
   fontWeight: string
   value: number
-}
-
-type CopyState = 'idle' | 'copied' | 'failed'
-
-/**
- * 여러 줄 값은 CopyValue처럼 값 옆에 아이콘을 붙일 수 없다.
- * 이 페이지의 폰트 스택 하나에만 쓰므로 여기에 둔다.
- */
-function CopyStackButton({ value }: { value: string }) {
-  const [state, setState] = useState<CopyState>('idle')
-
-  useEffect(() => {
-    if (state === 'idle') return
-    const timer = setTimeout(() => setState('idle'), 2000)
-    return () => clearTimeout(timer)
-  }, [state])
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value)
-      setState('copied')
-    } catch {
-      /* 클립보드를 쓸 수 없는 환경이 있다. 조용히 넘기지 않고 실패를 보여준다 */
-      setState('failed')
-    }
-  }
-
-  return (
-    <>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={copy}
-        disabled={!value}
-        aria-label="폰트 스택 복사"
-      >
-        {state === 'copied' && <Check className="text-success" aria-hidden />}
-        {state === 'failed' && <X className="text-destructive" aria-hidden />}
-        {state === 'idle' && <Copy aria-hidden />}
-        복사
-      </Button>
-      <span aria-live="polite" className="sr-only">
-        {state === 'copied' ? '복사했습니다' : state === 'failed' ? '복사하지 못했습니다' : ''}
-      </span>
-    </>
-  )
 }
 
 /*
@@ -265,23 +216,9 @@ export function TypographyPage() {
           아래 값은 지금 이 화면의 <code className="text-body-3-regular font-mono">body</code>에서 실측한 것입니다. 문서에 옮겨 적은 값이
           아니라 브라우저가 실제로 적용한 스택이라 코드에 그대로 붙여 넣어도 어긋나지 않습니다.
         </p>
-        <div className="flex flex-col gap-2 rounded-lg border p-4">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-caption-1-semibold text-muted-foreground">
-              FONT STACK
-            </span>
-            <CopyStackButton value={declaration} />
-          </div>
-          <textarea
-            readOnly
-            rows={4}
-            spellCheck={false}
-            value={declaration}
-            aria-label="폰트 스택 선언"
-            onFocus={(event) => event.currentTarget.select()}
-            className="bg-surface-raised w-full resize-y rounded-md border p-3 font-mono text-caption-1-regular leading-relaxed"
-          />
-        </div>
+        {declaration && (
+          <CodeBlock code={declaration} title="font-family" wrap copyLabel="폰트 스택 복사" />
+        )}
         <p className="text-muted-foreground text-body-2-regular">
           코드, 명령, 토큰 이름처럼 글자 폭이 같아야 하는 글은 등폭 글꼴 토큰 <code className="text-body-3-regular font-mono">--font-mono</code>를
           써요. 클래스는 <code className="text-body-3-regular font-mono">font-mono</code>예요. 값은 Tailwind 기본 스택과 같지만 tokens.css에

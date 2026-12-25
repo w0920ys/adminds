@@ -51,11 +51,11 @@ export function CopyValue({ value, className }: { value: string; className?: str
       {state === 'copied' && <Check size={12} className="text-success shrink-0" aria-hidden />}
       {state === 'failed' && <X size={12} className="text-destructive shrink-0" aria-hidden />}
       {state === 'idle' && (
-        <Copy
-          size={12}
-          className="text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100"
-          aria-hidden
-        />
+        /*
+         * 복사 아이콘은 늘 보인다. 마우스를 올려야 뜨면 터치 화면에서는 누르면
+         * 복사된다는 것을 끝내 알 수 없다. 값보다 약한 muted 색으로 둬 읽기를 막지 않는다.
+         */
+        <Copy size={12} className="text-muted-foreground shrink-0" aria-hidden />
       )}
     </button>
   )

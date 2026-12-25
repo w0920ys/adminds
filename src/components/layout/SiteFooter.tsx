@@ -2,6 +2,7 @@ import { Command } from 'lucide-react'
 import { Link } from 'react-router'
 import { sections } from '@/components/layout/nav-config'
 import { PageviewCounter } from '@/components/layout/PageviewCounter'
+import { SITE_NAME, SITE_SUBTITLE } from '@/data/site'
 
 const LINKEDIN = 'https://www.linkedin.com/in/yoon-sunwoo-649956204/'
 const EMAIL = 'designyoonyoon@gmail.com'
@@ -18,7 +19,8 @@ export function SiteFooter() {
           <span className="bg-primary text-primary-foreground grid size-6 place-items-center rounded-md">
             <Command size={14} strokeWidth={2.4} />
           </span>
-          <span className="text-body-2-semibold">서비스 대시보드</span>
+          <span className="text-body-2-semibold">{SITE_NAME}</span>
+          <span className="text-muted-foreground text-caption-1-regular">{SITE_SUBTITLE}</span>
         </Link>
         <p className="text-muted-foreground text-caption-1-regular">
           © {new Date().getFullYear()} sunwooyoon. All rights reserved.

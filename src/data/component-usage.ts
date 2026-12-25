@@ -89,7 +89,7 @@ export const componentUsage: Record<string, string> = {
   { id: 'members', label: '회원 관리' },
 ]
 
-<AppShell brand="서비스 이름" nav={nav} activeId="orders">
+<AppShell brand="adminds" nav={nav} activeId="orders">
   본문
 </AppShell>`,
   breadcrumb: `<Breadcrumb>
