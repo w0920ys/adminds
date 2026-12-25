@@ -32,12 +32,12 @@ export function DocPage({
   return (
     <article className="flex flex-col gap-16 md:gap-20">
       <header className="flex flex-col gap-4">
-        <h1 className="text-32 font-bold tracking-tight">{title}</h1>
+        <h1 className="text-display-1-semibold">{title}</h1>
         {/*
-          * 문서 설명은 text-18(18px)로 본문(16px)보다 커야 하므로 docProse의
+          * 문서 설명은 Body 1 Regular(text-18)로 본문(Body 2, text-16)보다 커야 하므로 docProse의
           * 크기 클래스는 받지 않고, 한 줄 길이(max-w-2xl)만 본문과 같게 맞춘다.
           */}
-        {description && <p className="text-muted-foreground max-w-2xl text-18">{description}</p>}
+        {description && <p className="text-muted-foreground text-body-1-regular max-w-2xl">{description}</p>}
         {meta}
       </header>
       {children}
@@ -58,7 +58,7 @@ export function DocSection({ title, children }: { title: string; children: React
   return (
     <section className="flex flex-col gap-6 [&>p]:max-w-2xl">
       <div className="group flex items-center">
-        <h2 className="text-22 font-semibold tracking-tight">{title}</h2>
+        <h2 className="text-heading-1-semibold">{title}</h2>
         <HeadingAnchor />
       </div>
       {children}

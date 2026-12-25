@@ -106,12 +106,12 @@ function DemoContent({ label, compact = false }: { label: string; compact?: bool
        * 보이는 이 데모 헤딩을 h2로 두면 Playground·Properties·Usage·Cases에
        * 찍힌 인스턴스 수만큼 "대시보드"가 목차에 반복해서 끼어든다.
        */}
-      <div className="text-18 font-semibold">{label}</div>
+      <div className="text-heading-2-semibold">{label}</div>
       {compact ? (
-        <p className="text-muted-foreground text-14">{label} 화면의 본문이 이 안에서 스크롤된다.</p>
+        <p className="text-muted-foreground text-body-3-regular">{label} 화면의 본문이 이 안에서 스크롤된다.</p>
       ) : (
         Array.from({ length: 6 }).map((_, i) => (
-          <p key={i} className="text-muted-foreground text-14">
+          <p key={i} className="text-muted-foreground text-body-3-regular">
             {label} 화면의 본문 {i + 1}번째 문단이다. 사이드바에서 다른 항목을 눌러도 이 영역만
             스크롤되고 사이드바는 그대로 남는다.
           </p>

@@ -68,8 +68,8 @@ export function ChartRadial({
   return (
     <Card className="w-full">
       <CardHeader className="gap-2">
-        <CardTitle className="text-16">{title}</CardTitle>
-        <CardDescription className="text-14">{description}</CardDescription>
+        <CardTitle className="text-body-2-semibold">{title}</CardTitle>
+        <CardDescription className="text-body-3-regular">{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} className="mx-auto aspect-square w-full max-h-64">
@@ -127,7 +127,7 @@ export function ChartRadial({
                     if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
                       return (
                         <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
-                          <tspan x={viewBox.cx} y={(viewBox.cy || 0) - 16} className="fill-foreground text-24 font-bold">
+                          <tspan x={viewBox.cx} y={(viewBox.cy || 0) - 16} className="fill-foreground text-display-2-semibold">
                             {total.toLocaleString()}
                           </tspan>
                           {totalLabel && (
@@ -148,7 +148,7 @@ export function ChartRadial({
         {showLegend && (
           <div className="flex items-center justify-center gap-4 pt-3">
             {legendItems.map((item) => (
-              <div key={item.key} className="flex items-center gap-1.5 text-12 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground">
+              <div key={item.key} className="flex items-center gap-1.5 text-caption-1-regular [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground">
                 <div className="h-2 w-2 shrink-0 rounded-sm" style={{ backgroundColor: item.color }} />
                 {item.label}
               </div>

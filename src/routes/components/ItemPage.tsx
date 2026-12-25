@@ -107,7 +107,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <ItemTitle>2026년 8월 26일 가입</ItemTitle>
             </ItemContent>
           </Item>
-          <p className="text-muted-foreground text-12">hover:bg-transparent로 껐다 — 눌러도 아무 일도 없다</p>
+          <p className="text-muted-foreground text-caption-1-regular">hover:bg-transparent로 껐다 — 눌러도 아무 일도 없다</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -116,7 +116,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <ItemTitle>2026년 8월 26일 가입</ItemTitle>
             </ItemContent>
           </Item>
-          <p className="text-muted-foreground text-12">기본 hover가 그대로 남아 누를 수 있는 것처럼 보인다</p>
+          <p className="text-muted-foreground text-caption-1-regular">기본 hover가 그대로 남아 누를 수 있는 것처럼 보인다</p>
         </div>
       )
 
@@ -162,7 +162,7 @@ function renderExample(exampleId: string): ReactNode {
               <ItemDescription>홍길동님이 댓글을 남겼습니다</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <span className="text-muted-foreground text-12">3분 전</span>
+              <span className="text-muted-foreground text-caption-1-regular">3분 전</span>
             </ItemActions>
           </Item>
           <ItemSeparator />
@@ -175,7 +175,7 @@ function renderExample(exampleId: string): ReactNode {
               <ItemDescription>알 수 없는 기기에서 로그인이 감지됐습니다</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <span className="text-muted-foreground text-12">1시간 전</span>
+              <span className="text-muted-foreground text-caption-1-regular">1시간 전</span>
             </ItemActions>
           </Item>
         </ItemGroup>

@@ -22,7 +22,7 @@ function MenubarTrigger({
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
       className={cn(
-        'flex cursor-default items-center rounded-sm px-3 py-1.5 text-16 outline-none select-none',
+        'flex cursor-default items-center rounded-sm px-3 py-1.5 text-label-2-medium outline-none select-none',
         'hover:bg-accent hover:text-accent-foreground',
         'focus:bg-accent focus:text-accent-foreground',
         'data-[state=open]:bg-accent data-[state=open]:text-accent-foreground',
@@ -67,7 +67,7 @@ function MenubarItem({
       data-slot="menubar-item"
       data-destructive={destructive ? '' : undefined}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-16 outline-none select-none',
+        'relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-label-2-medium outline-none select-none',
         'focus:bg-accent focus:text-accent-foreground',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         'data-[destructive]:text-destructive data-[destructive]:focus:bg-destructive/10 data-[destructive]:focus:text-destructive',
@@ -96,7 +96,7 @@ function MenubarCheckboxItem({
       data-slot="menubar-checkbox-item"
       checked={checked}
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-16 outline-none select-none',
+        'relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-label-2-medium outline-none select-none',
         'focus:bg-accent focus:text-accent-foreground',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,

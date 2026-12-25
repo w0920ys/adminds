@@ -130,13 +130,13 @@ export function ChartFunnel({
   return (
     <Card className="w-full">
       <CardHeader className="gap-2">
-        <CardTitle className="text-16">{title}</CardTitle>
-        <CardDescription className="text-14">{description}</CardDescription>
+        <CardTitle className="text-body-2-semibold">{title}</CardTitle>
+        <CardDescription className="text-body-3-regular">{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <div className="text-14">
+        <div className="text-body-3-regular">
           <span className="text-muted-foreground">전체 전환율 </span>
-          <span className="text-foreground font-semibold tabular-nums">{formatPercent(overallPct)}</span>
+          <span className="text-foreground text-body-3-semibold tabular-nums">{formatPercent(overallPct)}</span>
           <span className="text-muted-foreground">
             {' '}
             ({data[0]?.[categoryKey]} → {data[data.length - 1]?.[categoryKey]})
@@ -152,7 +152,7 @@ export function ChartFunnel({
               {data.map((d) => (
                 <Cell key={String(d[categoryKey])} fill={d.fill} />
               ))}
-              <LabelList position="right" dataKey={categoryKey} className="fill-foreground text-12 font-medium" />
+              <LabelList position="right" dataKey={categoryKey} className="fill-foreground text-caption-1-regular" />
               {/*
                * dataKey 기반 formatter는 값만 받고 인덱스를 안 줘서 "직전 단계
                * 대비"를 계산할 수 없다 — content 렌더 함수로 바꿔 index를
@@ -190,7 +190,7 @@ export function ChartFunnel({
                       textAnchor="middle"
                       dominantBaseline="middle"
                       style={{ fill: labelFills[index] ?? LABEL_ON_FACE }}
-                      className="text-12 font-semibold"
+                      className="text-caption-1-semibold"
                     >
                       {label}
                     </text>

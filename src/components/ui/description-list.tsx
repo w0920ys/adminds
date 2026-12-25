@@ -76,7 +76,7 @@ function DescriptionTerm({ className, ...props }: React.ComponentProps<'dt'>) {
     <dt
       data-slot="description-term"
       className={cn(
-        'text-muted-foreground text-16',
+        'text-muted-foreground text-body-2-regular',
         layout === 'horizontal' && 'w-32 shrink-0',
         className,
       )}
@@ -105,7 +105,7 @@ function DescriptionDetail({ className, ...props }: React.ComponentProps<'dd'>) 
   return (
     <dd
       data-slot="description-detail"
-      className={cn('text-16', layout === 'horizontal' && 'min-w-20 flex-1', className)}
+      className={cn('text-body-2-regular', layout === 'horizontal' && 'min-w-20 flex-1', className)}
       {...props}
     />
   )

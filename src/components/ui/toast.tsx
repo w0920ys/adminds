@@ -41,7 +41,7 @@ function ToastViewport({
  * 다른 내용 위에 뜨므로 바탕이 비치면 안 된다.
  */
 const toastVariants = cva(
-  'bg-popover text-popover-foreground pointer-events-auto relative flex w-full items-start gap-3 rounded-md border p-4 text-16 shadow-md',
+  'bg-popover text-popover-foreground pointer-events-auto relative flex w-full items-start gap-3 rounded-md border p-4 text-body-2-regular shadow-md',
   {
     variants: {
       variant: {
@@ -73,7 +73,7 @@ function ToastTitle({ className, ...props }: React.ComponentProps<typeof ToastPr
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={cn('flex-1 text-16', className)}
+      className={cn('flex-1 text-body-2-regular', className)}
       {...props}
     />
   )
@@ -84,7 +84,7 @@ function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastP
     <ToastPrimitive.Action
       data-slot="toast-action"
       className={cn(
-        'shrink-0 rounded-xs text-16 font-medium underline underline-offset-4 outline-none',
+        'shrink-0 rounded-xs text-label-1-medium underline underline-offset-4 outline-none',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
         className,
       )}

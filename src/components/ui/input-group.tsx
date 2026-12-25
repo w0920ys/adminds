@@ -49,7 +49,7 @@ function InputGroupInput({ className, ...props }: Omit<React.ComponentProps<'inp
     <input
       data-slot="input-group-control"
       className={cn(
-        'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground min-w-0 flex-1 border-0 bg-transparent p-0 text-16 shadow-none outline-none',
+        'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground min-w-0 flex-1 border-0 bg-transparent p-0 text-body-2-regular shadow-none outline-none',
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ function InputGroupAddon({
 }
 
 function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
-  return <span data-slot="input-group-text" className={cn('text-muted-foreground text-14', className)} {...props} />
+  return <span data-slot="input-group-text" className={cn('text-muted-foreground text-body-3-regular', className)} {...props} />
 }
 
 /*
@@ -95,7 +95,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
  * 안과 위아래 여백이 남는다.
  */
 const inputGroupButtonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm text-14 font-medium whitespace-nowrap outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-ring/50 focus-visible:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm text-label-2-medium whitespace-nowrap outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-ring/50 focus-visible:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {

@@ -121,7 +121,7 @@ function SheetTitle({ className, ...props }: React.ComponentProps<typeof DialogP
   return (
     <DialogPrimitive.Title
       data-slot="sheet-title"
-      className={cn('text-20 font-semibold', className)}
+      className={cn('text-heading-1-semibold', className)}
       {...props}
     />
   )
@@ -134,7 +134,7 @@ function SheetDescription({
   return (
     <DialogPrimitive.Description
       data-slot="sheet-description"
-      className={cn('text-muted-foreground text-16', className)}
+      className={cn('text-muted-foreground text-body-2-regular', className)}
       {...props}
     />
   )

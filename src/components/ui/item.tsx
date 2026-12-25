@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
  * 끈다.
  */
 const itemVariants = cva(
-  'group/item relative flex items-center rounded-md border border-transparent text-16 outline-none transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
+  'group/item relative flex items-center rounded-md border border-transparent text-body-2-regular outline-none transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
   {
     variants: {
       variant: {
@@ -97,12 +97,12 @@ function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 function ItemTitle({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="item-title" className={cn('truncate font-medium', className)} {...props} />
+  return <div data-slot="item-title" className={cn('text-body-2-semibold truncate', className)} {...props} />
 }
 
 function ItemDescription({ className, ...props }: React.ComponentProps<'p'>) {
   return (
-    <p data-slot="item-description" className={cn('text-muted-foreground truncate text-14', className)} {...props} />
+    <p data-slot="item-description" className={cn('text-muted-foreground truncate text-body-3-regular', className)} {...props} />
   )
 }
 

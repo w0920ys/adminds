@@ -13,7 +13,7 @@ function renderSeparator(options: RenderOptions) {
 
   if (orientation === 'vertical') {
     return (
-      <div className="flex h-24 items-center gap-4 text-16">
+      <div className="flex h-24 items-center gap-4 text-body-2-regular">
         <span>메뉴 A</span>
         <Separator orientation="vertical" />
         <span>메뉴 B</span>
@@ -22,7 +22,7 @@ function renderSeparator(options: RenderOptions) {
   }
 
   return (
-    <div className="flex w-64 flex-col gap-4 text-16">
+    <div className="flex w-64 flex-col gap-4 text-body-2-regular">
       <span>위 구획</span>
       <Separator orientation="horizontal" />
       <span>아래 구획</span>
@@ -42,14 +42,14 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
   switch (guidelineId) {
     case 'meaningful-vs-decorative':
       return kind === 'do' ? (
-        <div className="bg-surface flex items-center gap-3 rounded-md border p-3 text-16">
+        <div className="bg-surface flex items-center gap-3 rounded-md border p-3 text-body-2-regular">
           <span>복사</span>
           <span>붙여넣기</span>
           <Separator orientation="vertical" decorative={false} className="h-4" />
           <span className="text-destructive">삭제</span>
         </div>
       ) : (
-        <div className="bg-surface flex flex-col gap-3 rounded-md border p-4 text-16">
+        <div className="bg-surface flex flex-col gap-3 rounded-md border p-4 text-body-2-regular">
           <p>기본 정보</p>
           <Separator decorative={false} />
           <p>결제 정보</p>
@@ -58,40 +58,40 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
 
     case 'no-line-when-spacing-suffices':
       return kind === 'do' ? (
-        <div className="flex w-56 flex-col gap-6 text-16">
+        <div className="flex w-56 flex-col gap-6 text-body-2-regular">
           <div className="flex flex-col gap-1">
-            <p className="font-medium">일반</p>
-            <p className="text-muted-foreground text-12">계정 정보를 관리합니다</p>
+            <p className="text-body-2-semibold">일반</p>
+            <p className="text-muted-foreground text-caption-1-regular">계정 정보를 관리합니다</p>
           </div>
           <div className="flex flex-col gap-1">
-            <p className="font-medium">보안</p>
-            <p className="text-muted-foreground text-12">비밀번호와 인증을 관리합니다</p>
+            <p className="text-body-2-semibold">보안</p>
+            <p className="text-muted-foreground text-caption-1-regular">비밀번호와 인증을 관리합니다</p>
           </div>
         </div>
       ) : (
-        <div className="flex w-56 flex-col gap-6 text-16">
+        <div className="flex w-56 flex-col gap-6 text-body-2-regular">
           <div className="flex flex-col gap-1">
-            <p className="font-medium">일반</p>
-            <p className="text-muted-foreground text-12">계정 정보를 관리합니다</p>
+            <p className="text-body-2-semibold">일반</p>
+            <p className="text-muted-foreground text-caption-1-regular">계정 정보를 관리합니다</p>
           </div>
           <Separator />
           <div className="flex flex-col gap-1">
-            <p className="font-medium">보안</p>
-            <p className="text-muted-foreground text-12">비밀번호와 인증을 관리합니다</p>
+            <p className="text-body-2-semibold">보안</p>
+            <p className="text-muted-foreground text-caption-1-regular">비밀번호와 인증을 관리합니다</p>
           </div>
         </div>
       )
 
     case 'not-between-every-item':
       return kind === 'do' ? (
-        <div className="bg-surface flex w-48 flex-col rounded-md border p-1 text-16">
+        <div className="bg-surface flex w-48 flex-col rounded-md border p-1 text-body-2-regular">
           <span className="rounded px-2 py-1.5">복사</span>
           <span className="rounded px-2 py-1.5">붙여넣기</span>
           <Separator className="my-1" />
           <span className="rounded px-2 py-1.5 text-destructive">삭제</span>
         </div>
       ) : (
-        <div className="bg-surface flex w-48 flex-col rounded-md border p-1 text-16">
+        <div className="bg-surface flex w-48 flex-col rounded-md border p-1 text-body-2-regular">
           <span className="rounded px-2 py-1.5">복사</span>
           <Separator className="my-1" />
           <span className="rounded px-2 py-1.5">붙여넣기</span>
@@ -109,22 +109,22 @@ function renderExample(exampleId: string): ReactNode {
   switch (exampleId) {
     case 'card-section':
       return (
-        <div className="bg-surface flex w-64 flex-col gap-3 rounded-md border p-4 text-16">
+        <div className="bg-surface flex w-64 flex-col gap-3 rounded-md border p-4 text-body-2-regular">
           <div>
-            <p className="font-medium">일반</p>
-            <p className="text-muted-foreground text-12">계정 정보를 관리합니다</p>
+            <p className="text-body-2-semibold">일반</p>
+            <p className="text-muted-foreground text-caption-1-regular">계정 정보를 관리합니다</p>
           </div>
           <Separator />
           <div>
-            <p className="font-medium">보안</p>
-            <p className="text-muted-foreground text-12">비밀번호와 인증을 관리합니다</p>
+            <p className="text-body-2-semibold">보안</p>
+            <p className="text-muted-foreground text-caption-1-regular">비밀번호와 인증을 관리합니다</p>
           </div>
         </div>
       )
 
     case 'menu-group':
       return (
-        <div className="bg-surface flex w-48 flex-col rounded-md border p-1 text-16">
+        <div className="bg-surface flex w-48 flex-col rounded-md border p-1 text-body-2-regular">
           <span className="rounded px-2 py-1.5">복사</span>
           <span className="rounded px-2 py-1.5">붙여넣기</span>
           <Separator className="my-1" />
@@ -134,7 +134,7 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'toolbar-group':
       return (
-        <div className="bg-surface flex items-center gap-2 rounded-md border p-2 text-16">
+        <div className="bg-surface flex items-center gap-2 rounded-md border p-2 text-body-2-regular">
           <span>실행 취소</span>
           <span>다시 실행</span>
           <Separator orientation="vertical" className="h-4" />
@@ -146,16 +146,16 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'form-section':
       return (
-        <div className="flex w-64 flex-col gap-4 text-16">
+        <div className="flex w-64 flex-col gap-4 text-body-2-regular">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="sep-ex-name" className="text-16 font-medium">
+            <label htmlFor="sep-ex-name" className="text-label-1-medium">
               이름
             </label>
             <Input id="sep-ex-name" />
           </div>
           <Separator />
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="sep-ex-email" className="text-16 font-medium">
+            <label htmlFor="sep-ex-email" className="text-label-1-medium">
               이메일
             </label>
             <Input id="sep-ex-email" type="email" />
@@ -165,7 +165,7 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'vertical-height':
       return (
-        <div className="flex h-16 items-center gap-4 text-16">
+        <div className="flex h-16 items-center gap-4 text-body-2-regular">
           <span>메뉴 A</span>
           <Separator orientation="vertical" />
           <span>메뉴 B</span>
@@ -174,7 +174,7 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'spacing-sufficient':
       return (
-        <div className="flex w-56 flex-col gap-6 text-16">
+        <div className="flex w-56 flex-col gap-6 text-body-2-regular">
           <p>주문 20260824-001</p>
           <p>주문 20260823-014</p>
         </div>
@@ -182,7 +182,7 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'asymmetric-margin':
       return (
-        <div className="bg-surface flex items-center gap-3 rounded-md border py-2 pr-4 pl-2 text-16">
+        <div className="bg-surface flex items-center gap-3 rounded-md border py-2 pr-4 pl-2 text-body-2-regular">
           <span>실행 취소</span>
           <Separator orientation="vertical" className="h-4" />
           <span>다시 실행</span>

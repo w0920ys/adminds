@@ -216,8 +216,12 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
                   )}
                   style={{ top: item.labelY, [item.side]: GUTTER }}
                 >
-                  <strong className="block text-12 font-medium">{item.part.label}</strong>
-                  {item.part.optional && <span className="text-12">(Optional)</span>}
+                  <strong className="block text-caption-1-regular">
+                    {item.part.label}
+                  </strong>
+                  {item.part.optional && (
+                    <span className="text-caption-1-regular">(Optional)</span>
+                  )}
                 </div>
               ))}
             </div>
@@ -230,7 +234,8 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
               <span
                 key={item.index}
                 className={cn(
-                  'absolute grid size-5 place-items-center rounded-full text-12 font-bold',
+                  'absolute grid size-5 place-items-center rounded-full',
+                  'text-caption-1-semibold',
                   active === item.index
                     ? 'bg-annotation text-background'
                     : 'bg-annotation-muted text-background',
@@ -261,7 +266,8 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
               >
                 <span
                   className={cn(
-                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-12 font-bold',
+                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full',
+                    'text-caption-1-semibold',
                     isActive
                       ? 'bg-annotation text-background'
                       : 'bg-muted text-neutral-on-tint',
@@ -270,13 +276,19 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
                   {index + 1}
                 </span>
                 <span>
-                  <strong className="text-16">
+                  <strong className="text-body-2-semibold">
                     {part.label}
                     {part.optional && (
-                      <span className="text-muted-foreground font-normal"> (Optional)</span>
+                      <span className="text-muted-foreground text-body-2-regular"> (Optional)</span>
                     )}
                   </strong>
-                  <span className="text-muted-foreground block text-12">{part.note}</span>
+                  {/*
+                    * 부위 설명은 읽어야 하는 설명 문장이라 한 줄 라벨의 Caption 1이
+                    * 아니라 Body 3 Regular로 둔다.
+                    */}
+                  <span className="text-muted-foreground block text-body-3-regular mt-0.5">
+                    {part.note}
+                  </span>
                 </span>
               </button>
             </li>

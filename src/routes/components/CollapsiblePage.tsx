@@ -122,8 +122,8 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
     case 'dont-hide-important-content':
       return kind === 'do' ? (
         <div className="w-full max-w-64 rounded-lg border p-4">
-          <p className="text-16 font-medium">결제가 거부되었습니다</p>
-          <p className="text-muted-foreground mt-1 text-12">
+          <p className="text-label-1-medium">결제가 거부되었습니다</p>
+          <p className="text-muted-foreground mt-1 text-caption-1-regular">
             카드 한도를 초과했습니다. 다른 카드를 사용해 주세요.
           </p>
         </div>
@@ -143,10 +143,10 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <TableCell>배송 중</TableCell>
               <TableCell>
                 <Collapsible>
-                  <CollapsibleTrigger className="justify-start gap-1 py-0 text-12">
+                  <CollapsibleTrigger className="justify-start gap-1 py-0 text-caption-1-regular">
                     상세
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="text-12">결제 42,000원</CollapsibleContent>
+                  <CollapsibleContent className="text-caption-1-regular">결제 42,000원</CollapsibleContent>
                 </Collapsible>
               </TableCell>
             </TableRow>
@@ -154,9 +154,9 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         </Table>
       ) : (
         <div className="w-full max-w-80 rounded-md border">
-          <div className="text-muted-foreground flex items-center justify-between px-3 py-3 text-14">
+          <div className="text-muted-foreground flex items-center justify-between px-3 py-3 text-body-3-regular">
             <span>ORD-4821 · 배송 중</span>
-            <span className="text-12">행 전체가 눌린다</span>
+            <span className="text-caption-1-regular">행 전체가 눌린다</span>
           </div>
         </div>
       )
@@ -214,7 +214,7 @@ function renderExample(exampleId: string): ReactNode {
         <Collapsible className="w-full max-w-72">
           <CollapsibleTrigger>배포 로그 11줄</CollapsibleTrigger>
           <CollapsibleContent>
-            <pre className="bg-muted max-h-40 overflow-y-auto rounded-md p-3 font-mono text-12 whitespace-pre-wrap">
+            <pre className="bg-muted max-h-40 overflow-y-auto rounded-md p-3 font-mono text-caption-1-regular whitespace-pre-wrap">
               {DEPLOY_LOG}
             </pre>
           </CollapsibleContent>
@@ -238,10 +238,10 @@ function renderExample(exampleId: string): ReactNode {
                 <TableCell>{order.status}</TableCell>
                 <TableCell>
                   <Collapsible>
-                    <CollapsibleTrigger className="justify-start gap-1 py-0 text-12">
+                    <CollapsibleTrigger className="justify-start gap-1 py-0 text-caption-1-regular">
                       상세 보기
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="text-12">{order.detail}</CollapsibleContent>
+                    <CollapsibleContent className="text-caption-1-regular">{order.detail}</CollapsibleContent>
                   </Collapsible>
                 </TableCell>
               </TableRow>
@@ -255,7 +255,7 @@ function renderExample(exampleId: string): ReactNode {
         <Collapsible defaultOpen className="w-full max-w-72">
           <CollapsibleTrigger>배포 로그 11줄</CollapsibleTrigger>
           <CollapsibleContent>
-            <pre className="bg-muted max-h-40 overflow-y-auto rounded-md p-3 font-mono text-12 whitespace-pre-wrap">
+            <pre className="bg-muted max-h-40 overflow-y-auto rounded-md p-3 font-mono text-caption-1-regular whitespace-pre-wrap">
               {DEPLOY_LOG}
             </pre>
           </CollapsibleContent>

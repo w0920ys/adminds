@@ -54,14 +54,14 @@ function Field({
 }) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={htmlFor} className="text-16 font-medium">
+      <label htmlFor={htmlFor} className="text-label-1-medium">
         {label}
       </label>
       {children}
       {error ? (
-        <p className="text-destructive text-12">{error}</p>
+        <p className="text-destructive text-caption-1-regular">{error}</p>
       ) : (
-        help && <p className="text-muted-foreground text-12">{help}</p>
+        help && <p className="text-muted-foreground text-caption-1-regular">{help}</p>
       )}
     </div>
   )
@@ -167,7 +167,7 @@ function renderExample(exampleId: string): ReactNode {
           <Bounds className="w-40">
             <PasswordInput aria-label="비밀번호" defaultValue="a-very-long-password-1234" />
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-caption-1-regular">
             점선은 컨테이너 폭입니다. 값이 길어도 토글은 오른쪽 끝에 남습니다.
           </p>
         </div>

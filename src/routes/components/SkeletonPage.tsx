@@ -50,7 +50,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
 
     case 'not-for-brief-loads':
       return kind === 'do' ? (
-        <div className="flex items-center gap-2 text-16">
+        <div className="flex items-center gap-2 text-body-2-regular">
           <Avatar size="sm">
             <AvatarFallback>홍</AvatarFallback>
           </Avatar>
@@ -73,7 +73,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         <div className="flex w-48 flex-col gap-2">
           <div className="flex items-center gap-2">
             <Loader2 className="text-muted-foreground size-4 animate-spin" aria-hidden />
-            <span className="text-muted-foreground text-12">불러오는 중</span>
+            <span className="text-muted-foreground text-caption-1-regular">불러오는 중</span>
           </div>
           <Skeleton shape="text" />
         </div>
@@ -168,9 +168,9 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'shorter-or-longer-content':
       return (
-        <div className="flex flex-col gap-4 text-16">
+        <div className="flex flex-col gap-4 text-body-2-regular">
           <div className="flex flex-col gap-1">
-            <p className="text-muted-foreground text-12">짧은 경우</p>
+            <p className="text-muted-foreground text-caption-1-regular">짧은 경우</p>
             <div className="flex items-center gap-2">
               <Skeleton shape="text" className="w-32" />
               <span aria-hidden>→</span>
@@ -178,7 +178,7 @@ function renderExample(exampleId: string): ReactNode {
             </div>
           </div>
           <div className="flex flex-col gap-1">
-            <p className="text-muted-foreground text-12">긴 경우</p>
+            <p className="text-muted-foreground text-caption-1-regular">긴 경우</p>
             <div className="flex items-center gap-2">
               <Skeleton shape="text" className="w-32" />
               <span aria-hidden>→</span>
@@ -232,7 +232,7 @@ function renderExample(exampleId: string): ReactNode {
               key={surface.label}
               className={cn('flex flex-col gap-2 rounded-md border p-3', surface.className)}
             >
-              <p className="text-muted-foreground text-12">{surface.label}</p>
+              <p className="text-muted-foreground text-caption-1-regular">{surface.label}</p>
               <Skeleton shape="text" className="w-20" />
             </div>
           ))}

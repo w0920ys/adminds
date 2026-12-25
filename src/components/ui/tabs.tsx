@@ -86,7 +86,7 @@ function TabsTrigger({
          * 스스로 찌그러들어 넘치지 않으므로 오히려 스크롤이 필요한
          * 상황 자체가 생기지 않는다.
          */
-        'group text-muted-foreground relative inline-flex h-control-sm shrink-0 items-center justify-center gap-1.5 rounded-sm text-16 font-medium whitespace-nowrap outline-none transition',
+        'group text-muted-foreground relative inline-flex h-control-sm shrink-0 items-center justify-center gap-1.5 rounded-sm text-label-1-medium whitespace-nowrap outline-none transition',
         'hover:text-foreground',
         'data-[state=active]:text-foreground',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
@@ -119,7 +119,7 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
     <TabsPrimitive.Content
       data-slot="tabs-content"
       className={cn(
-        'pt-3 text-16 outline-none',
+        'pt-3 text-body-2-regular outline-none',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:rounded-sm',
         className,
       )}

@@ -18,24 +18,24 @@ function StructureList({ steps }: { steps: PatternStructureStep[] }) {
     <ol className="flex flex-col gap-2">
       {steps.map((step, index) => (
         <li key={step.slot} className="flex items-start gap-2.5 rounded-md p-2">
-          <span className="bg-muted text-neutral-on-tint mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-12 font-bold">
+          <span className="bg-muted text-neutral-on-tint mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-caption-1-semibold">
             {index + 1}
           </span>
           <span className="min-w-0">
-            <strong className="text-16">
+            <strong className="text-body-2-semibold">
               {step.slot}
               {step.optional && (
-                <span className="text-muted-foreground font-normal"> (Optional)</span>
+                <span className="text-muted-foreground text-body-2-regular"> (Optional)</span>
               )}
             </strong>
-            <span className="text-muted-foreground block text-12">{step.note}</span>
+            <span className="text-muted-foreground block text-caption-1-regular">{step.note}</span>
             {step.components && step.components.length > 0 && (
               <span className="mt-1.5 flex flex-wrap gap-1.5">
                 {step.components.map((id) => (
                   <Link
                     key={id}
                     to={`/components/${id}`}
-                    className="hover:bg-accent text-muted-foreground rounded border px-1.5 py-0.5 text-12"
+                    className="hover:bg-accent text-muted-foreground rounded border px-1.5 py-0.5 text-caption-1-regular"
                   >
                     {/* id가 registry에 실재하는지는 patterns.test.ts가 지킨다 */}
                     {getComponent(id)?.name ?? id}
@@ -106,8 +106,8 @@ export function PatternPage({
       <DocSection title="Example">
         <div className="flex flex-col gap-2">
           <div>
-            <strong className="text-16">{meta.example.title}</strong>
-            <p className="text-muted-foreground mt-1 text-12">{meta.example.note}</p>
+            <strong className="text-body-2-semibold">{meta.example.title}</strong>
+            <p className="text-muted-foreground mt-1 text-caption-1-regular">{meta.example.note}</p>
           </div>
           <ExampleFrame>{example}</ExampleFrame>
         </div>

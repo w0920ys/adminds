@@ -230,7 +230,7 @@ function TooltipContent({
            * 예외다. text-11(11px)을 쓰는 다른 컴포넌트 114곳은 이 결정과
            * 별개로 남아 있다 — 그쪽은 아직 검토 전이다.
            */
-          'bg-foreground text-background z-popover w-fit max-w-64 text-balance rounded-md px-3 py-1.5 text-14',
+          'bg-foreground text-background z-popover w-fit max-w-64 text-balance rounded-md px-3 py-1.5 text-body-3-regular',
           className,
         )}
         {...props}

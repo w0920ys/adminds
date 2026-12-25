@@ -63,7 +63,7 @@ function ButtonGroupText({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="button-group-text"
       className={cn(
-        'bg-muted flex items-center gap-2 rounded-md border px-3 text-14 font-medium',
+        'bg-muted flex items-center gap-2 rounded-md border px-3 text-label-2-medium',
         className,
       )}
       {...props}

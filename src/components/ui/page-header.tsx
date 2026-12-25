@@ -19,8 +19,8 @@ export function PageHeader({
   return (
     <div data-slot="page-header" className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex flex-col gap-1">
-        <h1 className="text-20 font-semibold tracking-tight">{title}</h1>
-        {description && <p className="text-muted-foreground text-14">{description}</p>}
+        <h1 className="text-heading-1-semibold">{title}</h1>
+        {description && <p className="text-muted-foreground text-body-3-regular">{description}</p>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>

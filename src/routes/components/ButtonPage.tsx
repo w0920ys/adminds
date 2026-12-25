@@ -35,6 +35,37 @@ function renderButton(options: RenderOptions) {
   )
 }
 
+/*
+ * Playground에서 고른 조합을 renderButton과 같은 규칙으로 JSX 문자열로 옮긴다.
+ * 기본값(variant default, size default)은 적지 않는다 — 받아 쓰는 쪽이
+ * 그대로 붙여 넣었을 때 군더더기가 없어야 해서다. hover와 focus는 사용자의
+ * 입력이 만드는 상태라 코드에는 나타나지 않고 default와 같은 코드가 나온다.
+ */
+function buttonCode(options: RenderOptions): string {
+  const { variant, size, layout, width, state } = options
+  const isIconOnly = layout === 'icon-only' || size === 'icon'
+  const isLoading = state === 'loading'
+  const isDisabled = state === 'disabled' || isLoading
+  const effectiveSize = isIconOnly ? 'icon' : size
+
+  const attrs: string[] = []
+  if (variant && variant !== 'default') attrs.push(`variant="${variant}"`)
+  if (effectiveSize && effectiveSize !== 'default') attrs.push(`size="${effectiveSize}"`)
+  if (isDisabled) attrs.push('disabled')
+  if (isIconOnly) attrs.push(`aria-label="${LABEL} 추가"`)
+  if (width === 'fill' && !isIconOnly) attrs.push('className="w-full"')
+
+  const children: string[] = []
+  if (isLoading) children.push('<Loader2 className="animate-spin" />')
+  if (!isLoading && (layout === 'icon-leading' || isIconOnly)) children.push('<Plus />')
+  if (!isIconOnly) children.push(isLoading ? '저장 중' : LABEL)
+  if (!isLoading && !isIconOnly && layout === 'icon-trailing') children.push('<ChevronRight />')
+
+  const open = attrs.length ? `<Button ${attrs.join(' ')}>` : '<Button>'
+  if (children.length === 1 && !children[0].startsWith('<')) return `${open}${children[0]}</Button>`
+  return [open, ...children.map((child) => `  ${child}`), '</Button>'].join('\n')
+}
+
 /* ------------------------------------------------------------------ *
  * 예시 조합
  *
@@ -47,7 +78,7 @@ function renderButton(options: RenderOptions) {
 function EditHeader({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h4 className="text-16 font-semibold">사용자 편집</h4>
+      <h4 className="text-body-2-semibold">사용자 편집</h4>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
     </div>
   )
@@ -57,7 +88,7 @@ function EditHeader({ children }: { children: ReactNode }) {
 function DeleteDialogFooter({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-16 font-semibold">사용자 3명 삭제</p>
+      <p className="text-body-2-semibold">사용자 3명 삭제</p>
       <div className="flex flex-wrap items-center justify-end gap-2">{children}</div>
     </div>
   )
@@ -103,7 +134,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
     case 'buttons-vs-links':
       return kind === 'do' ? (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-16">
+          <p className="text-body-2-regular">
             '홍길동'의 역할은{' '}
             <Button asChild variant="link" className="h-auto p-0 align-baseline">
               <a href="#role-settings">역할 설정</a>
@@ -114,9 +145,9 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         </div>
       ) : (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-16">'홍길동'의 역할은 아래에서 바꿉니다.</p>
+          <p className="text-body-2-regular">'홍길동'의 역할은 아래에서 바꿉니다.</p>
           <Button size="sm">역할 설정 열기</Button>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-body-3-regular">
             새 탭으로 열 수도, 주소를 복사할 수도 없습니다.
           </p>
         </div>
@@ -131,9 +162,9 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
 function UserRow({ name, role, lastSeen }: { name: string; role: string; lastSeen: string }) {
   return (
     <div className="flex h-row-compact items-center gap-3 px-3">
-      <span className="flex-1 truncate text-14">{name}</span>
-      <span className="text-muted-foreground hidden text-12 sm:inline">{role}</span>
-      <span className="text-muted-foreground hidden text-12 md:inline">{lastSeen}</span>
+      <span className="flex-1 truncate text-body-3-regular">{name}</span>
+      <span className="text-muted-foreground hidden text-caption-1-regular sm:inline">{role}</span>
+      <span className="text-muted-foreground hidden text-caption-1-regular md:inline">{lastSeen}</span>
       <Button variant="ghost" size="sm" aria-label={`'${name}' 편집`}>
         <Settings2 aria-hidden />
       </Button>
@@ -150,8 +181,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h4 className="text-16 font-semibold">사용자</h4>
-            <p className="text-muted-foreground mt-1 text-12">워크스페이스에 속한 사용자 24명</p>
+            <h4 className="text-body-2-semibold">사용자</h4>
+            <p className="text-muted-foreground mt-1 text-caption-1-regular">워크스페이스에 속한 사용자 24명</p>
           </div>
           <Button size="sm">
             <Plus aria-hidden />
@@ -172,8 +203,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <div className="flex flex-col gap-3">
           <div>
-            <p className="text-16 font-semibold">사용자 3명 삭제</p>
-            <p className="text-muted-foreground mt-1 text-12">
+            <p className="text-body-2-semibold">사용자 3명 삭제</p>
+            <p className="text-muted-foreground mt-1 text-body-3-regular">
               선택한 사용자 3명의 계정과 API 키가 지워집니다. 되돌릴 수 없습니다.
             </p>
           </div>
@@ -192,8 +223,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <div className="flex flex-col items-center gap-3 text-center">
           <div>
-            <p className="text-16 font-semibold">아직 초대한 사용자가 없습니다</p>
-            <p className="text-muted-foreground mt-1 text-12">
+            <p className="text-body-2-semibold">아직 초대한 사용자가 없습니다</p>
+            <p className="text-muted-foreground mt-1 text-body-3-regular">
               사용자를 초대하면 이 목록에 표시됩니다.
             </p>
           </div>
@@ -209,7 +240,7 @@ function renderExample(exampleId: string): ReactNode {
           <Bounds className="w-40">
             <Button size="sm">초대 메일 다시 보내기</Button>
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-body-3-regular">
             점선은 컨테이너 폭입니다. 라벨을 접지 않고 버튼이 넘어갑니다.
           </p>
         </div>
@@ -221,7 +252,7 @@ function renderExample(exampleId: string): ReactNode {
           <Button variant="outline" size="icon" aria-label="사용자 검색">
             <Search aria-hidden />
           </Button>
-          <code className="bg-muted rounded px-1.5 py-1 text-12">aria-label='사용자 검색'</code>
+          <code className="bg-muted rounded px-1.5 py-0.5 text-body-3-regular font-mono">aria-label='사용자 검색'</code>
         </div>
       )
 
@@ -232,7 +263,7 @@ function renderExample(exampleId: string): ReactNode {
             <Plus aria-hidden />
             사용자 추가
           </Button>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-caption-1-regular">
             사용자 추가는 워크스페이스 관리자만 할 수 있습니다.
           </p>
         </div>
@@ -245,7 +276,7 @@ function renderExample(exampleId: string): ReactNode {
             <Loader2 className="animate-spin" aria-hidden />
             저장 중
           </Button>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-body-3-regular">
             저장이 끝나면 라벨이 '저장'으로 돌아갑니다.
           </p>
         </div>
@@ -260,7 +291,7 @@ function renderExample(exampleId: string): ReactNode {
               사용자 추가
             </Button>
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-body-3-regular">
             폭이 좁으면 동작 하나를 가득 채웁니다.
           </p>
         </div>
@@ -288,6 +319,7 @@ export function ButtonPage() {
       }
       renderGuidelineExample={renderGuidelineExample}
       renderExample={renderExample}
+      renderCode={buttonCode}
     />
   )
 }

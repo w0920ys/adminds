@@ -206,7 +206,7 @@ function FieldLabel({ className, onClick, ...props }: React.ComponentProps<'labe
         focusControl(document.getElementById(id))
       }}
       className={cn(
-        'text-16 font-medium',
+        'text-label-1-medium',
         state === 'disabled' && 'text-muted-foreground',
         layout === 'horizontal' && 'col-start-1 row-start-1',
         className,
@@ -254,7 +254,7 @@ function FieldHelp({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       id={helpId}
       data-slot="field-help"
-      className={cn('text-muted-foreground text-12', layout === 'horizontal' && 'col-start-2 row-start-2', className)}
+      className={cn('text-muted-foreground text-caption-1-regular', layout === 'horizontal' && 'col-start-2 row-start-2', className)}
       {...props}
     />
   )
@@ -269,7 +269,7 @@ function FieldError({ className, ...props }: React.ComponentProps<'p'>) {
       id={errorId}
       data-slot="field-error"
       className={cn(
-        'text-destructive text-12',
+        'text-destructive text-caption-1-regular',
         layout === 'horizontal' && (hasHelp ? 'col-start-2 row-start-3' : 'col-start-2 row-start-2'),
         className,
       )}

@@ -89,7 +89,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <LayoutGrid aria-hidden />
             </ToggleGroupItem>
           </ToggleGroup>
-          <p className="text-muted-foreground text-12">같은 사용자 목록을 표로도, 카드로도 보인다</p>
+          <p className="text-muted-foreground text-caption-1-regular">같은 사용자 목록을 표로도, 카드로도 보인다</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -98,7 +98,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
             <ToggleGroupItem value="settings">설정</ToggleGroupItem>
             <ToggleGroupItem value="logs">로그</ToggleGroupItem>
           </ToggleGroup>
-          <p className="text-muted-foreground text-12">서로 다른 화면을 통째로 갈아 끼운다 — Tabs를 써야 한다</p>
+          <p className="text-muted-foreground text-caption-1-regular">서로 다른 화면을 통째로 갈아 끼운다 — Tabs를 써야 한다</p>
         </div>
       )
 
@@ -113,7 +113,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <LayoutGrid aria-hidden />
             </ToggleGroupItem>
           </ToggleGroup>
-          <p className="text-muted-foreground text-12">기본값을 정해 두어 값이 비는 순간이 없다</p>
+          <p className="text-muted-foreground text-caption-1-regular">기본값을 정해 두어 값이 비는 순간이 없다</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -125,7 +125,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <LayoutGrid aria-hidden />
             </ToggleGroupItem>
           </ToggleGroup>
-          <p className="text-muted-foreground text-12">기본값이 없어 처음부터 아무것도 켜져 있지 않다</p>
+          <p className="text-muted-foreground text-caption-1-regular">기본값이 없어 처음부터 아무것도 켜져 있지 않다</p>
         </div>
       )
 
@@ -140,7 +140,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <LayoutGrid aria-hidden />
             </ToggleGroupItem>
           </ToggleGroup>
-          <code className="bg-muted rounded px-1.5 py-1 text-12">aria-label='목록 보기'</code>
+          <code className="bg-muted rounded px-1.5 py-1 text-body-3-regular font-mono">aria-label='목록 보기'</code>
         </div>
       ) : (
         <ToggleGroup type="single" defaultValue="list" inert>
@@ -217,7 +217,7 @@ function renderExample(exampleId: string): ReactNode {
               <LayoutGrid aria-hidden />
             </ToggleGroupItem>
           </ToggleGroup>
-          <code className="bg-muted rounded px-1.5 py-1 text-12">aria-label='목록 보기'</code>
+          <code className="bg-muted rounded px-1.5 py-1 text-body-3-regular font-mono">aria-label='목록 보기'</code>
         </div>
       )
 
@@ -232,7 +232,7 @@ function renderExample(exampleId: string): ReactNode {
               <LayoutGrid aria-hidden />
             </ToggleGroupItem>
           </ToggleGroup>
-          <p className="text-muted-foreground text-12">켜진 항목을 다시 누르면 둘 다 꺼진 상태가 된다</p>
+          <p className="text-muted-foreground text-caption-1-regular">켜진 항목을 다시 누르면 둘 다 꺼진 상태가 된다</p>
         </div>
       )
 

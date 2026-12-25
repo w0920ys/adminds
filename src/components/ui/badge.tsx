@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
  * 위아래 패딩 없이도 이전 높이(패딩 4px + 줄 상자 16px)와 같다.
  */
 const badgeVariants = cva(
-  'inline-flex w-fit items-center gap-1 rounded px-2 py-0 text-12 font-bold whitespace-nowrap',
+  'inline-flex w-fit items-center gap-1 rounded px-2 py-0 text-caption-1-semibold whitespace-nowrap',
   {
     variants: {
       variant: {

@@ -98,7 +98,7 @@ function Table({
           className,
         )}
       >
-        <table data-slot="table" className="w-full caption-bottom text-14" {...props}>
+        <table data-slot="table" className="w-full caption-bottom text-body-3-regular" {...props}>
           {children}
         </table>
       </div>
@@ -217,7 +217,7 @@ function TableHead({
          * absolute로 이 th를 기준 삼아 누를 자리를 칸 전체로 넓힌다(비정렬
          * 열도 relative 자체는 부작용이 없어 조건 없이 둔다).
          */
-        'text-muted-foreground relative h-full px-3 text-left align-middle text-12 font-bold whitespace-nowrap',
+        'text-muted-foreground relative h-full px-3 text-left align-middle text-caption-1-semibold whitespace-nowrap',
         numeric && 'text-right',
         sticky && 'bg-surface-raised sticky left-0 z-sticky',
         CHECKBOX_IN_CELL,
@@ -293,7 +293,7 @@ function TableCell({
     <td
       data-slot="table-cell"
       className={cn(
-        'px-3 align-middle text-14 whitespace-nowrap',
+        'px-3 align-middle text-body-3-regular whitespace-nowrap',
         numeric && 'text-right tabular-nums',
         sticky && STICKY_CELL,
         CHECKBOX_IN_CELL,

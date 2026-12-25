@@ -89,7 +89,7 @@ function MiniList({ rows }: { rows: string[] }) {
   return (
     <div className="bg-surface w-72 divide-y overflow-hidden rounded-md border">
       {rows.map((row) => (
-        <div key={row} className="flex h-row-compact items-center px-3 text-14">
+        <div key={row} className="flex h-row-compact items-center px-3 text-body-3-regular">
           {row}
         </div>
       ))}
@@ -197,7 +197,7 @@ function renderExample(exampleId: string): ReactNode {
         <div className="flex w-72 flex-col gap-3">
           <div className="grid grid-cols-2 gap-2">
             {['프로젝트 A', '프로젝트 B'].map((name) => (
-              <div key={name} className="bg-surface rounded-md border p-3 text-16">
+              <div key={name} className="bg-surface rounded-md border p-3 text-body-2-regular">
                 {name}
               </div>
             ))}
@@ -278,7 +278,7 @@ function renderExample(exampleId: string): ReactNode {
             <PaginationContent>
               <PageButton page={1} current={12} />
               <PageButton page={2} current={12} />
-              <li aria-hidden className="text-muted-foreground px-1 text-16">
+              <li aria-hidden className="text-muted-foreground px-1 text-body-2-regular">
                 …
               </li>
               <PageButton page={24} current={12} />
@@ -294,7 +294,7 @@ function renderExample(exampleId: string): ReactNode {
     case 'no-results':
       return (
         <div className="flex w-72 flex-col items-center gap-1 rounded-md border border-dashed py-8">
-          <p className="text-muted-foreground text-16">표시할 항목이 없습니다</p>
+          <p className="text-muted-foreground text-body-2-regular">표시할 항목이 없습니다</p>
         </div>
       )
 
@@ -318,7 +318,7 @@ function renderExample(exampleId: string): ReactNode {
               </div>
             </Pagination>
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-caption-1-regular">
             점선은 컨테이너 폭입니다. 자리가 부족하면 다음 줄로 넘어갑니다.
           </p>
         </div>

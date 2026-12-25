@@ -54,4 +54,13 @@ describe('cn', () => {
     expect(cn('text-12', 'text-muted-foreground')).toBe('text-12 text-muted-foreground')
     expect(cn('text-11', 'text-14')).toBe('text-14')
   })
+
+  /* Text Style이 색 유틸과 함께 와도 둘 다 남고, 크기 유틸과 오면 하나만 남는다 */
+  it('Text Style은 색 유틸과 충돌하지 않는다', () => {
+    expect(cn('text-muted-foreground', 'text-caption-1-regular')).toBe(
+      'text-muted-foreground text-caption-1-regular',
+    )
+    expect(cn('text-body-3-regular', 'text-foreground')).toBe('text-body-3-regular text-foreground')
+    expect(cn('text-14', 'text-body-2-regular')).toBe('text-body-2-regular')
+  })
 })

@@ -221,7 +221,7 @@ export function PalettePage() {
       description="시맨틱 토큰이 가리키는 원시 색의 원본입니다. 채도를 낮춘 7개 색상 × 11단계를 oklch로 정의하고, Tailwind 기본 팔레트의 같은 이름을 이 값으로 덮어썼습니다."
     >
       <DocSection title="Overview">
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           개별 색상값이 어디서 왔는지 확인하는 곳입니다. 여기 있는 색은 원시 값이고 역할이
           없습니다. 컴포넌트는 이 값을 직접 쓰지 않고 시맨틱 토큰을 거칩니다 — 원시 값을 화면에
           직접 적으면 라이트·다크 전환과 브랜드 교체가 그 자리에서 멈춥니다. 역할 이름으로 색을
@@ -235,26 +235,26 @@ export function PalettePage() {
           </Link>
           에서 다룹니다.
         </p>
-        <p className="text-muted-foreground text-16">
-          색상은 일곱 갈래입니다. <code>neutral</code>은 면과 글자 전체를 맡고, 넷은 상태 토큰이
-          뜻하는 것과 하나씩 짝을 이룹니다 — <code>red</code>는 위험, <code>amber</code>는 경고,{' '}
-          <code>emerald</code>는 성공, <code>blue</code>는 안내입니다. <code>violet</code>은 문서
-          주석(<code>annotation</code>)의 옅은 면과 선을, <code>teal</code>은 상태 뜻이 없는 보조
+        <p className="text-muted-foreground text-body-2-regular">
+          색상은 일곱 갈래입니다. <code className="text-body-3-regular font-mono">neutral</code>은 면과 글자 전체를 맡고, 넷은 상태 토큰이
+          뜻하는 것과 하나씩 짝을 이룹니다 — <code className="text-body-3-regular font-mono">red</code>는 위험, <code className="text-body-3-regular font-mono">amber</code>는 경고,{' '}
+          <code className="text-body-3-regular font-mono">emerald</code>는 성공, <code className="text-body-3-regular font-mono">blue</code>는 안내입니다. <code className="text-body-3-regular font-mono">violet</code>은 문서
+          주석(<code className="text-body-3-regular font-mono">annotation</code>)의 옅은 면과 선을, <code className="text-body-3-regular font-mono">teal</code>은 상태 뜻이 없는 보조
           범주(차트 범주형 청록의 옅은 면 등)를 맡습니다. 갈래를 늘리면 늘어난 색이 무슨 뜻인지부터
           정해야 하므로, 새 색상은 새 뜻이 생길 때만 추가합니다.
         </p>
-        <p className="text-muted-foreground text-16">
-          <code>bg-red-50</code>·<code>text-blue-700</code> 같은 Tailwind 유틸리티는 Tailwind
-          기본값이 아니라 이 값을 씁니다. 원시 값은 <code>tokens.css</code>의 <code>:root</code>에{' '}
-          <code>--red-50</code> 같은 CSS 변수로도 들어 있어, Tailwind를 쓰지 않는 곳(블로그 도식
-          HTML 등)에서도 이 파일만 들이면 <code>var(--red-100)</code>처럼 가져다 씁니다. 이
-          일곱 색상 밖의 Tailwind 기본 색(<code>orange</code>·<code>sky</code> 등)은 덮어쓰지
+        <p className="text-muted-foreground text-body-2-regular">
+          <code className="text-body-3-regular font-mono">bg-red-50</code>·<code className="text-body-3-regular font-mono">text-blue-700</code> 같은 Tailwind 유틸리티는 Tailwind
+          기본값이 아니라 이 값을 씁니다. 원시 값은 <code className="text-body-3-regular font-mono">tokens.css</code>의 <code className="text-body-3-regular font-mono">:root</code>에{' '}
+          <code className="text-body-3-regular font-mono">--red-50</code> 같은 CSS 변수로도 들어 있어, Tailwind를 쓰지 않는 곳(블로그 도식
+          HTML 등)에서도 이 파일만 들이면 <code className="text-body-3-regular font-mono">var(--red-100)</code>처럼 가져다 씁니다. 이
+          일곱 색상 밖의 Tailwind 기본 색(<code className="text-body-3-regular font-mono">orange</code>·<code className="text-body-3-regular font-mono">sky</code> 등)은 덮어쓰지
           않았으므로 쓰지 않습니다.
         </p>
       </DocSection>
 
       <DocSection title="Scale">
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           세로는 단계, 가로는 색상입니다. 단계는 밝기 계층이고 숫자가 커질수록 어두워집니다.
           같은 단계는 색상이 달라도 oklch 명도(L)가 같아 색상을 바꿔 놓아도 화면의 명암 구조가
           흔들리지 않습니다. 채도(C)는 가장 진한 500·600에서도 0.10에 머물러 상태를 알리는 진한
@@ -264,14 +264,14 @@ export function PalettePage() {
           Tailwind가 실제로 내보내는 색과 어긋나지 않습니다.
         </p>
         <div ref={gridRef} className="overflow-x-auto rounded-lg border">
-          <table className="w-full text-left text-14">
+          <table className="w-full text-left text-body-3-regular">
             <thead>
-              <tr className="text-muted-foreground text-12 tracking-widest">
-                <th scope="col" className="px-3 py-2 font-bold">STEP</th>
+              <tr className="text-muted-foreground text-caption-1-regular">
+                <th scope="col" className="px-3 py-2 text-caption-1-semibold">STEP</th>
                 {PALETTE.map((column) => (
-                  <th key={column.hue} scope="col" className="px-3 py-2 font-bold">
+                  <th key={column.hue} scope="col" className="px-3 py-2 text-caption-1-semibold">
                     {column.hue.toUpperCase()}
-                    <span className="text-muted-foreground block font-normal tracking-normal">
+                    <span className="text-muted-foreground block text-caption-1-regular">
                       {column.note}
                     </span>
                   </th>
@@ -281,7 +281,7 @@ export function PalettePage() {
             <tbody>
               {STEPS.map((step, index) => (
                 <tr key={step}>
-                  <th scope="row" className="border-t px-3 py-2 font-medium">
+                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold">
                     {step}
                   </th>
                   {PALETTE.map((column) => {
@@ -299,7 +299,7 @@ export function PalettePage() {
                           {paletteHex[key] && (
                             <CopyValue
                               value={paletteHex[key]}
-                              className="text-muted-foreground text-12"
+                              className="text-muted-foreground text-caption-1-regular"
                             />
                           )}
                         </div>
@@ -314,39 +314,39 @@ export function PalettePage() {
       </DocSection>
 
       <DocSection title="Semantic mapping">
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           지금 테마의 시맨틱 토큰을 hex로 바꿔 위 팔레트와 비교하고, 가장 가까운 원시 색을 찾은
           결과입니다. 손으로 적은 대응표가 아니라 볼 때마다 다시 계산하는 값이라 토큰을 고치면
           이 표도 따라 바뀝니다. 차이가 0이면 그 원시 값을 그대로 쓴 것이고, 차이가 크면 팔레트
           밖에서 온 색이라는 뜻입니다. 알파가 섞인 토큰은 알파를 뺀 색으로 비교합니다.
         </p>
-        <p className="text-muted-foreground text-16">
-          상태색(<code>info</code>·<code>success</code>·<code>warning</code>·
-          <code>destructive</code>)과 <code>*-on-tint</code>는 이 팔레트보다 채도가 높은 자기
+        <p className="text-muted-foreground text-body-2-regular">
+          상태색(<code className="text-body-3-regular font-mono">info</code>·<code className="text-body-3-regular font-mono">success</code>·<code className="text-body-3-regular font-mono">warning</code>·
+          <code className="text-body-3-regular font-mono">destructive</code>)과 <code className="text-body-3-regular font-mono">*-on-tint</code>는 이 팔레트보다 채도가 높은 자기
           값을 그대로 씁니다 — 버튼·배지처럼 사건을 알리는 자리는 눈에 띄어야 해서 팔레트에 맞춰
-          낮추지 않았고, 그래서 차이가 크게 나옵니다. 반면 상태색의 옅은 면(<code>-subtle</code>)과
-          선(<code>-border</code>)은 이 팔레트를 가리킵니다. 라이트는 면 100 · 선 600, 다크는 면
-          950 · 선 400이고, <code>info</code>는 blue, <code>success</code>는 emerald,{' '}
-          <code>warning</code>은 amber, <code>destructive</code>는 red, <code>annotation</code>은
-          violet, <code>neutral</code>은 neutral에서 고릅니다. 이 둘은 차이가 0으로 나옵니다.
-          차트 순차형(<code>chart-seq-N</code>)도 blue 단계를 그대로 가리키고, 범주형(
-          <code>chart-N</code>)은 구별력을 위해 채도를 0.11로 둔 팔레트 밖의 색입니다.
+          낮추지 않았고, 그래서 차이가 크게 나옵니다. 반면 상태색의 옅은 면(<code className="text-body-3-regular font-mono">-subtle</code>)과
+          선(<code className="text-body-3-regular font-mono">-border</code>)은 이 팔레트를 가리킵니다. 라이트는 면 100 · 선 600, 다크는 면
+          950 · 선 400이고, <code className="text-body-3-regular font-mono">info</code>는 blue, <code className="text-body-3-regular font-mono">success</code>는 emerald,{' '}
+          <code className="text-body-3-regular font-mono">warning</code>은 amber, <code className="text-body-3-regular font-mono">destructive</code>는 red, <code className="text-body-3-regular font-mono">annotation</code>은
+          violet, <code className="text-body-3-regular font-mono">neutral</code>은 neutral에서 고릅니다. 이 둘은 차이가 0으로 나옵니다.
+          차트 순차형(<code className="text-body-3-regular font-mono">chart-seq-N</code>)도 blue 단계를 그대로 가리키고, 범주형(
+          <code className="text-body-3-regular font-mono">chart-N</code>)은 구별력을 위해 채도를 0.11로 둔 팔레트 밖의 색입니다.
         </p>
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           차이는 RGB 좌표 사이의 거리입니다. 사람이 느끼는 색 차이와 정확히 비례하지 않으므로
           두 값의 크기를 견주는 잣대로 쓰지 않고, 가장 가까운 원시 값을 찾는 실마리로만 씁니다.
           같은 이유로 차이가 0이 아닌 대응은 그 색이 팔레트의 어느 근처에서 왔는지 알려줄 뿐,
           그 원시 값으로 바꿔도 된다는 뜻은 아닙니다.
         </p>
         <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full text-left text-14">
+          <table className="w-full text-left text-body-3-regular">
             <thead>
-              <tr className="text-muted-foreground text-12 tracking-widest">
-                <th scope="col" className="px-3 py-2 font-bold">TOKEN</th>
-                <th scope="col" className="px-3 py-2 font-bold">HEX</th>
-                <th scope="col" className="px-3 py-2 font-bold">Nearest raw</th>
-                <th scope="col" className="px-3 py-2 font-bold">Raw HEX</th>
-                <th scope="col" className="px-3 py-2 font-bold">Diff</th>
+              <tr className="text-muted-foreground text-caption-1-regular">
+                <th scope="col" className="px-3 py-2 text-caption-1-semibold">TOKEN</th>
+                <th scope="col" className="px-3 py-2 text-caption-1-semibold">HEX</th>
+                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Nearest raw</th>
+                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Raw HEX</th>
+                <th scope="col" className="px-3 py-2 text-caption-1-semibold">Diff</th>
               </tr>
             </thead>
             <tbody>
@@ -355,7 +355,7 @@ export function PalettePage() {
                 const match = hex ? nearest(hex, paletteHex) : null
                 return (
                   <tr key={row.cssVar}>
-                    <th scope="row" className="border-t px-3 py-2 font-medium whitespace-nowrap">
+                    <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
                       <span className="flex items-center gap-2">
                         <span
                           className="size-4 shrink-0 rounded-sm border"
@@ -366,15 +366,15 @@ export function PalettePage() {
                       </span>
                     </th>
                     <td className="text-muted-foreground border-t px-1.5 py-1">
-                      {hex && <CopyValue value={hex} className="text-12" />}
+                      {hex && <CopyValue value={hex} className="text-caption-1-regular" />}
                     </td>
-                    <td className="text-muted-foreground border-t px-3 py-2 text-12">
+                    <td className="text-muted-foreground border-t px-3 py-2 text-caption-1-regular">
                       {match?.key}
                     </td>
                     <td className="text-muted-foreground border-t px-1.5 py-1">
-                      {match && <CopyValue value={match.hex} className="text-12" />}
+                      {match && <CopyValue value={match.hex} className="text-caption-1-regular" />}
                     </td>
-                    <td className="text-muted-foreground border-t px-3 py-2 text-12">
+                    <td className="text-muted-foreground border-t px-3 py-2 text-caption-1-regular">
                       {match ? Math.round(match.gap) : null}
                     </td>
                   </tr>
@@ -383,7 +383,7 @@ export function PalettePage() {
             </tbody>
           </table>
         </div>
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           이 표는 대응을 정하는 문서가 아니라 지금 상태를 비추는 거울입니다. 어떤 토큰의 차이가
           갑자기 커졌다면 팔레트 밖의 색이 들어온 것이므로, 그 색을 남길지 팔레트 단계로 되돌릴지
           정합니다.

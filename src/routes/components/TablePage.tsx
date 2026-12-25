@@ -230,7 +230,7 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <div className="flex flex-col gap-3">
           <div className="bg-surface flex items-center gap-3 rounded-md border px-3 py-2">
-            <span className="text-16">2건 선택됨</span>
+            <span className="text-body-2-regular">2건 선택됨</span>
             <Button variant="outline" size="sm">
               선택 삭제
             </Button>
@@ -404,7 +404,7 @@ function renderExample(exampleId: string): ReactNode {
               </TableBody>
             </Table>
           </Bounds>
-          <p className="text-muted-foreground text-12">
+          <p className="text-muted-foreground text-caption-1-regular">
             점선은 화면 폭입니다. 표 안에서 가로로 스크롤되고 첫 열은 고정됩니다.
           </p>
         </div>

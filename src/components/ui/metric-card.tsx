@@ -40,7 +40,7 @@ export function MetricCard({
     <Card variant={variant}>
       <CardContent className="flex flex-col gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="text-muted-foreground text-12 font-medium">{label}</span>
+          <span className="text-muted-foreground text-caption-1-regular">{label}</span>
           {hint && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -65,7 +65,7 @@ export function MetricCard({
            * 절대 줄바꿈되면 안 된다. 폭이 정말 부족하면 줄바꿈 대신 카드
            * 밖으로 넘치는 쪽을 택한다.
            */}
-          <span className="text-24 font-semibold tracking-tight tabular-nums whitespace-nowrap">
+          <span className="text-display-2-semibold tabular-nums whitespace-nowrap">
             {value}
           </span>
           {deltaPct != null && (

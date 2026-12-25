@@ -71,30 +71,30 @@ function Steps({ className, orientation = 'horizontal', size = 'default', ...pro
  */
 const stepSizes = {
   sm: {
-    indicator: 'size-6 text-12 [&>svg]:size-3.5',
-    label: 'text-14',
+    indicator: 'size-6 text-caption-1-regular [&>svg]:size-3.5',
+    label: 'text-label-2-medium',
     labelVertical: '',
-    description: 'text-12',
+    description: 'text-caption-1-regular',
     horizontal: 'gap-1',
     vertical: 'gap-x-2 gap-y-0 pb-6',
     connectorHorizontal: 'top-3 h-px',
     connectorVertical: 'top-6 left-3 w-px',
   },
   default: {
-    indicator: 'size-8 text-16 [&>svg]:size-4',
-    label: 'text-16',
+    indicator: 'size-8 text-label-1-medium [&>svg]:size-4',
+    label: 'text-label-1-medium',
     labelVertical: '',
-    description: 'text-12',
+    description: 'text-caption-1-regular',
     horizontal: 'gap-1.5',
     vertical: 'gap-x-3 gap-y-0.5 pb-8',
     connectorHorizontal: 'top-4 h-px',
     connectorVertical: 'top-8 left-4 w-px',
   },
   lg: {
-    indicator: 'size-10 text-18 [&>svg]:size-5',
-    label: 'text-18',
+    indicator: 'size-10 text-heading-2-semibold [&>svg]:size-5',
+    label: 'text-heading-2-semibold',
     labelVertical: 'self-center',
-    description: 'text-14',
+    description: 'text-body-3-regular',
     horizontal: 'gap-2',
     vertical: 'gap-x-4 gap-y-1 pb-10',
     connectorHorizontal: 'top-5 h-0.5 -translate-y-1/2',
@@ -114,7 +114,7 @@ const stepSizes = {
  * 배경 위에 얹어 어둡게 하고 text-white로 짝짓는다.
  */
 const stepIndicatorVariants = cva(
-  'bg-background relative z-10 flex shrink-0 items-center justify-center rounded-full font-medium',
+  'bg-background relative z-10 flex shrink-0 items-center justify-center rounded-full',
   {
     variants: {
       state: {
@@ -164,7 +164,6 @@ function StepLabel({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="step-label"
       className={cn(
-        'font-medium',
         stepSizes[size].label,
         orientation === 'vertical' && cn('col-start-2 row-start-1', stepSizes[size].labelVertical),
         className,

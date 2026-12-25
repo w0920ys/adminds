@@ -82,7 +82,7 @@ function FormExample() {
        */}
       <div className="flex items-center gap-2">
         <Checkbox id="form-pattern-notify" />
-        <label htmlFor="form-pattern-notify" className="text-16">
+        <label htmlFor="form-pattern-notify" className="text-body-2-regular">
           가입 안내 메일을 보냅니다
         </label>
       </div>
@@ -167,7 +167,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
             <Checkbox id="form-pattern-agree-do" />
-            <label htmlFor="form-pattern-agree-do" className="text-16">
+            <label htmlFor="form-pattern-agree-do" className="text-body-2-regular">
               가입 안내 메일을 보냅니다
             </label>
           </div>
@@ -179,7 +179,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
             <Switch id="form-pattern-agree-dont" />
-            <label htmlFor="form-pattern-agree-dont" className="text-16">
+            <label htmlFor="form-pattern-agree-dont" className="text-body-2-regular">
               가입 안내 메일을 보냅니다
             </label>
           </div>
@@ -294,7 +294,7 @@ function NarrowScreenCase() {
           </div>
         </form>
       </div>
-      <p className="text-muted-foreground text-12">
+      <p className="text-muted-foreground text-caption-1-regular">
         점선은 화면 폭입니다. 컨트롤은 한 열로 쌓이고 저장·취소가 가로폭을 채웁니다.
       </p>
     </div>

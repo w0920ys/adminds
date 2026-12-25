@@ -104,7 +104,7 @@ export function ColorPage() {
       description="색은 blue-500 같은 원시 이름이 아니라 primary·destructive 같은 역할 이름으로 씁니다. 역할로 쓰면 라이트·다크 전환과 브랜드 교체가 토큰 한 곳에서 끝납니다."
     >
       <DocSection title="Overview">
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           역할 이름으로 색을 쓰는 규칙을 정합니다. 개별 색상값의 원본은{' '}
           <Link to="/foundations/palette" className="underline underline-offset-2">
             Palette
@@ -114,7 +114,7 @@ export function ColorPage() {
             Color Role
           </Link>
           에서 다룹니다. 새 색이 필요하다고 느낄 때 먼저 이 문서에서 맞는 역할이 있는지 봅니다.
-          견본은 Color Role과 같은 분류(<code>classify</code>)로 묶어서, 두 문서가 같은 토큰을
+          견본은 Color Role과 같은 분류(<code className="text-body-3-regular font-mono">classify</code>)로 묶어서, 두 문서가 같은 토큰을
           다르게 부르지 않습니다.
         </p>
       </DocSection>
@@ -122,7 +122,7 @@ export function ColorPage() {
       {BRANCHES.map((branch) =>
         branch.id === 'doc' ? (
           <DocSection key={branch.id} title={branch.title}>
-            <p className="text-muted-foreground text-16">
+            <p className="text-muted-foreground text-body-2-regular">
               annotation 계열은 이 문서 사이트에서 주석을 그릴 때만 쓰는 문서 전용 갈래라 제품
               UI 역할이 아닙니다. 여기서는 견본으로 다루지 않고,{' '}
               <Link to="/foundations/color-role" className="underline underline-offset-2">
@@ -145,7 +145,7 @@ export function ColorPage() {
       )}
 
       <DocSection title="도식">
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           문서와 블로그의 개념 도식에 쓰는 색입니다. 상자는 선 없이 면으로만 구분하고, 면과
           글자색을 아래 세 짝에서 함께 가져옵니다. 파랑과 빨강의 글자는 같은 색상의 Palette
           800(다크 200)이고, 면 위 대비는 라이트 8.0~8.4:1, 다크 11.8~11.9:1로 모두 AAA(7:1
@@ -155,15 +155,15 @@ export function ColorPage() {
           {DIAGRAM.map((item) => (
             <div key={item.fill} className="flex flex-col gap-2">
               <div className={cn('flex h-20 items-center justify-center rounded-lg px-3', item.className)}>
-                <span className="text-14 font-semibold">{item.meaning}</span>
+                <span className="text-body-3-semibold">{item.meaning}</span>
               </div>
-              <div className="flex flex-col gap-0.5 px-1.5 text-12">
-                <code>{item.fill}</code>
+              <div className="flex flex-col gap-0.5 px-1.5 text-caption-1-regular">
+                <code className="text-body-3-regular font-mono">{item.fill}</code>
                 <span className="text-muted-foreground">
-                  글자 <code>{item.text.light}</code>
+                  글자 <code className="text-body-3-regular font-mono">{item.text.light}</code>
                   {item.text.dark !== item.text.light && (
                     <>
-                      , 다크 <code>{item.text.dark}</code>
+                      , 다크 <code className="text-body-3-regular font-mono">{item.text.dark}</code>
                     </>
                   )}
                 </span>
@@ -172,18 +172,18 @@ export function ColorPage() {
           ))}
         </div>
         <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full text-left text-14">
+          <table className="w-full text-left text-body-3-regular">
             <thead>
-              <tr className="text-muted-foreground text-12 tracking-widest">
-                <th scope="col" rowSpan={2} className="px-3 py-2 align-bottom font-bold">MEANING</th>
-                <th scope="colgroup" colSpan={2} className="border-l px-3 pt-2 font-bold">LIGHT</th>
-                <th scope="colgroup" colSpan={2} className="border-l px-3 pt-2 font-bold">DARK</th>
+              <tr className="text-muted-foreground text-caption-1-regular">
+                <th scope="col" rowSpan={2} className="px-3 py-2 align-bottom text-caption-1-semibold">MEANING</th>
+                <th scope="colgroup" colSpan={2} className="border-l px-3 pt-2 text-caption-1-semibold">LIGHT</th>
+                <th scope="colgroup" colSpan={2} className="border-l px-3 pt-2 text-caption-1-semibold">DARK</th>
               </tr>
-              <tr className="text-muted-foreground text-12">
-                <th scope="col" className="border-l px-3 pb-2 font-medium">면</th>
-                <th scope="col" className="px-3 pb-2 font-medium">글자</th>
-                <th scope="col" className="border-l px-3 pb-2 font-medium">면</th>
-                <th scope="col" className="px-3 pb-2 font-medium">글자</th>
+              <tr className="text-muted-foreground text-caption-1-regular">
+                <th scope="col" className="border-l px-3 pb-2 text-body-3-semibold">면</th>
+                <th scope="col" className="px-3 pb-2 text-body-3-semibold">글자</th>
+                <th scope="col" className="border-l px-3 pb-2 text-body-3-semibold">면</th>
+                <th scope="col" className="px-3 pb-2 text-body-3-semibold">글자</th>
               </tr>
             </thead>
             <tbody>
@@ -191,7 +191,7 @@ export function ColorPage() {
                 const hex = diagramHex[item.fill]
                 return (
                   <tr key={item.fill}>
-                    <th scope="row" className="border-t px-3 py-2 font-medium whitespace-nowrap">
+                    <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
                       {item.meaning}
                     </th>
                     {(['light', 'dark'] as const).map((theme) =>
@@ -200,7 +200,7 @@ export function ColorPage() {
                           key={`${theme}-${part}`}
                           className={cn('text-muted-foreground border-t px-1.5 py-1', index === 0 && 'border-l')}
                         >
-                          {hex?.[theme][part] && <CopyValue value={hex[theme][part]} className="text-12" />}
+                          {hex?.[theme][part] && <CopyValue value={hex[theme][part]} className="text-caption-1-regular" />}
                         </td>
                       )),
                     )}
@@ -210,27 +210,27 @@ export function ColorPage() {
             </tbody>
           </table>
         </div>
-        <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-5 text-16">
+        <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-5 text-body-2-regular">
           <li>한 장에 색상 계열은 기본 1, 최대 2입니다.</li>
           <li>강조는 한 장에 하나입니다. 면과 글자색을 같이 바꾸고, 글자는 면 위에서 7:1 이상입니다.</li>
           <li>상자 선은 쓰지 않습니다. 행 구분은 간격으로 합니다.</li>
           <li>
-            화살표는 흐름이 Z 순서를 벗어날 때만 쓰고, <code>--muted-foreground</code> 굵기 1.5로
+            화살표는 흐름이 Z 순서를 벗어날 때만 쓰고, <code className="text-body-3-regular font-mono">--muted-foreground</code> 굵기 1.5로
             그립니다.
           </li>
         </ul>
-        <p className="text-muted-foreground text-16">
-          노랑(<code>warning</code>)과 보라(<code>annotation</code>)는 개념 도식에 쓰지 않습니다.
-          보라는 화면 캡처 위 주석용입니다. <code>-border</code> 토큰은 강조 1개와 빈 칸 윤곽에만
+        <p className="text-muted-foreground text-body-2-regular">
+          노랑(<code className="text-body-3-regular font-mono">warning</code>)과 보라(<code className="text-body-3-regular font-mono">annotation</code>)는 개념 도식에 쓰지 않습니다.
+          보라는 화면 캡처 위 주석용입니다. <code className="text-body-3-regular font-mono">-border</code> 토큰은 강조 1개와 빈 칸 윤곽에만
           쓰는 선입니다.
         </p>
-        <p className="text-muted-foreground text-16">
-          기준 전체는 저장소의 <code>skills/adminds-diagram/SKILL.md</code>에 있습니다.
+        <p className="text-muted-foreground text-body-2-regular">
+          기준 전체는 저장소의 <code className="text-body-3-regular font-mono">skills/adminds-diagram/SKILL.md</code>에 있습니다.
         </p>
       </DocSection>
 
       <DocSection title="All tokens">
-        <p className="text-muted-foreground text-16">
+        <p className="text-muted-foreground text-body-2-regular">
           아래 값은 지금 적용된 테마에서 실측한 것입니다. 테마를 바꾸면 값도 바뀝니다.
         </p>
         <TokenTable rows={rows} />

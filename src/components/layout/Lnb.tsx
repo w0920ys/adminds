@@ -28,15 +28,16 @@ function LnbItem({
         className={({ isActive }) =>
           cn(
             /*
-             * h-control(36px) 대신 h-control-lg(40px) — Button의 lg
-             * 크기와 같은 높이다. LNB는 이 사이트에서 가장 자주
-             * 반복해 누르는 목록이라, 다른 컨트롤보다 한 단계 큰
-             * 터치·클릭 영역을 준다.
+             * 글자는 메뉴 항목의 Text Style(Label 2 Medium, text-14)이다. 본문과
+             * 같은 크기면 목록이 내용과 겨룬다. 지금 문서는 굵기가 아니라 면과
+             * 글자색으로 가른다. 높이는 손가락으로 누르는 좁은 화면에서
+             * h-control-lg를 지키고, 마우스로 누르는 md 이상에서는 글자에
+             * 맞춰 h-control로 한 단계 줄인다.
              */
-            'flex h-control-lg items-center gap-1.5 text-16',
+            'text-label-2-medium flex h-control-lg items-center gap-1.5 md:h-control',
             depth === 0 ? 'rounded-md px-2' : 'ml-2 border-l pl-3',
             isActive
-              ? 'bg-accent text-accent-foreground font-semibold'
+              ? 'bg-accent text-accent-foreground'
               : 'text-muted-foreground hover:bg-accent/60',
           )
         }
@@ -143,7 +144,7 @@ export function Lnb({ open, onClose }: { open: boolean; onClose: () => void }) {
          */}
         {view.kind === 'sections' ? (
           <div className="flex h-9 items-center px-2">
-            <p className="text-muted-foreground text-12 font-bold tracking-widest md:hidden">Sections</p>
+            <p className="text-muted-foreground text-caption-1-regular md:hidden">Sections</p>
             <button
               className="text-muted-foreground ml-auto md:hidden"
               onClick={onClose}
@@ -161,9 +162,11 @@ export function Lnb({ open, onClose }: { open: boolean; onClose: () => void }) {
             >
               <ChevronLeft size={18} />
             </button>
-            <p className="text-muted-foreground text-12 font-bold tracking-widest">
-              {browsedSection.label.toUpperCase()}
-            </p>
+            {/*
+              * 묶음 이름은 대문자로 바꾸지 않는다. 대문자 변환은 한글에 닿지 않고,
+              * 넓힌 자간과 함께 쓰면 영문 이름만 한 단계 더 튀어 보였다.
+              */}
+            <p className="text-muted-foreground text-caption-1-regular">{browsedSection.label}</p>
             <button
               className="text-muted-foreground ml-auto md:hidden"
               onClick={onClose}
@@ -187,10 +190,10 @@ export function Lnb({ open, onClose }: { open: boolean; onClose: () => void }) {
                 onClick={() => setView({ kind: 'section', sectionId: item.id })}
                 aria-current={item.id === routeSection.id ? 'page' : undefined}
                 className={cn(
-                  /* LnbItem과 같은 이유로 h-control-lg(40px) — Button lg와 같은 높이 */
-                  'flex h-control-lg items-center rounded-md px-2 text-left text-16',
+                  /* LnbItem과 같은 Text Style과 높이 */
+                  'text-label-2-medium flex h-control-lg items-center rounded-md px-2 text-left md:h-control',
                   item.id === routeSection.id
-                    ? 'bg-accent text-accent-foreground font-semibold'
+                    ? 'bg-accent text-accent-foreground'
                     : 'text-muted-foreground hover:bg-accent/60',
                 )}
               >
@@ -214,9 +217,7 @@ export function Lnb({ open, onClose }: { open: boolean; onClose: () => void }) {
             isGroup(item) ? (
               /* 묶음은 이동하지 않으므로 링크가 아니라 목록의 머리글이다 */
               <section key={item.label} className="mt-8 flex flex-col first:mt-0">
-                <h2 className="text-muted-foreground mb-2 px-2 text-12 font-bold tracking-widest">
-                  {item.label.toUpperCase()}
-                </h2>
+                <h2 className="text-muted-foreground text-caption-1-regular mb-2 px-2">{item.label}</h2>
                 {item.items.map((doc) => (
                   <LnbItem key={doc.to} doc={doc} depth={0} showDots={showDots} onClose={onClose} />
                 ))}

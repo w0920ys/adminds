@@ -109,7 +109,7 @@ function ScreenHeader() {
         </BreadcrumbList>
       </Breadcrumb>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h4 className="text-24 font-semibold tracking-tight">컴포넌트</h4>
+        <h4 className="text-heading-1-semibold">컴포넌트</h4>
         <Button size="sm">
           <Plus aria-hidden />
           컴포넌트 추가
@@ -202,7 +202,7 @@ function FilterRow({ filter, showCount = true }: { filter: ListFilter; showCount
     <div className="flex flex-wrap items-center gap-2">
       <SearchField value={filter.query} onChange={filter.setQuery} />
       <CategorySelect value={filter.category} onChange={filter.setCategory} />
-      {showCount && <p className="text-muted-foreground ml-auto text-16">{filter.rows.length}건</p>}
+      {showCount && <p className="text-muted-foreground ml-auto text-body-2-regular">{filter.rows.length}건</p>}
     </div>
   )
 }
@@ -257,7 +257,7 @@ function FilterRowExample({ showCount }: { showCount: boolean }) {
 function BulkBar({ count, onClear }: { count: number; onClear?: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <p className="text-16 font-medium">{count}건 선택됨</p>
+      <p className="text-label-1-medium">{count}건 선택됨</p>
       <div className="ml-auto flex items-center gap-2">
         <Button variant="outline" size="sm">
           상태 변경
@@ -283,7 +283,7 @@ function BulkBarStacked() {
     <div className="flex flex-col gap-2">
       <FilterRow filter={filter} />
       <div className="flex flex-wrap items-center gap-2 rounded-md border p-2">
-        <p className="text-16 font-medium">3건 선택됨</p>
+        <p className="text-label-1-medium">3건 선택됨</p>
         <div className="ml-auto flex items-center gap-2">
           <Button variant="outline" size="sm">
             상태 변경
@@ -298,7 +298,7 @@ function BulkBarStacked() {
 function ActionRow({ filled }: { filled: 1 | 2 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h4 className="text-24 font-semibold tracking-tight">컴포넌트</h4>
+      <h4 className="text-heading-1-semibold">컴포넌트</h4>
       <div className="flex items-center gap-2">
         <Button size="sm" variant={filled === 2 ? 'default' : 'outline'}>
           <Download aria-hidden />
@@ -424,7 +424,7 @@ function NarrowScreen() {
       <Bounds className="max-w-xs p-3">
         <ListScreen label="좁은 화면의 컴포넌트 목록" perPage={3} />
       </Bounds>
-      <p className="text-muted-foreground text-12">
+      <p className="text-muted-foreground text-caption-1-regular">
         점선은 화면 폭입니다. 필터 줄은 세로로 쌓이고, 표는 안에서 가로로 스크롤됩니다. 제목 줄은
         폭이 남는 동안 한 줄에 머뭅니다.
       </p>

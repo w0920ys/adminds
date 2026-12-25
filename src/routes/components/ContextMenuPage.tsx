@@ -19,7 +19,7 @@ function renderContextMenu(options: RenderOptions) {
     <ContextMenu>
       <ContextMenuTrigger
         disabled={disabled}
-        className="bg-surface text-muted-foreground flex h-24 w-56 items-center justify-center rounded-md border text-16"
+        className="bg-surface text-muted-foreground flex h-24 w-56 items-center justify-center rounded-md border text-body-2-regular"
       >
         여기를 우클릭
       </ContextMenuTrigger>
@@ -48,7 +48,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
       return kind === 'do' ? (
         <ContextMenu>
           <ContextMenuTrigger className="bg-surface flex h-row-compact w-64 items-center justify-between gap-3 rounded-md border px-3">
-            <span className="flex-1 truncate text-14">홍길동</span>
+            <span className="flex-1 truncate text-body-3-regular">홍길동</span>
             <Button variant="ghost" size="icon" aria-label="'홍길동' 더보기">
               <MoreHorizontal />
             </Button>
@@ -67,7 +67,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
       ) : (
         <ContextMenu>
           <ContextMenuTrigger className="bg-surface flex h-row-compact w-64 items-center rounded-md border px-3">
-            <span className="flex-1 truncate text-14">홍길동(우클릭 메뉴만 있음)</span>
+            <span className="flex-1 truncate text-body-3-regular">홍길동(우클릭 메뉴만 있음)</span>
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem>
@@ -92,8 +92,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <ContextMenu>
           <ContextMenuTrigger className="bg-surface flex h-row-compact w-72 items-center justify-between gap-3 rounded-md border px-3">
-            <span className="flex-1 truncate text-14">홍길동</span>
-            <span className="text-muted-foreground text-12">우클릭</span>
+            <span className="flex-1 truncate text-body-3-regular">홍길동</span>
+            <span className="text-muted-foreground text-caption-1-regular">우클릭</span>
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem>
@@ -117,8 +117,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <ContextMenu>
           <ContextMenuTrigger className="bg-surface flex w-64 flex-col gap-1 rounded-lg border p-4">
-            <strong className="text-16">2026년 3분기 보고서</strong>
-            <span className="text-muted-foreground text-12">카드 전체를 우클릭</span>
+            <strong className="text-body-2-semibold">2026년 3분기 보고서</strong>
+            <span className="text-muted-foreground text-caption-1-regular">카드 전체를 우클릭</span>
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem>
@@ -140,7 +140,7 @@ function renderExample(exampleId: string): ReactNode {
 
     case 'disabled-target':
       return (
-        <div className="bg-surface text-muted-foreground flex h-row-compact w-64 items-center rounded-md border px-3 text-14">
+        <div className="bg-surface text-muted-foreground flex h-row-compact w-64 items-center rounded-md border px-3 text-body-3-regular">
           시스템 계정(동작 없음, Context Menu 없음)
         </div>
       )
@@ -155,7 +155,7 @@ function AnatomyPreview() {
     <ContextMenu>
       <ContextMenuTrigger
         data-anatomy="trigger"
-        className="bg-surface text-muted-foreground flex h-24 w-56 items-center justify-center rounded-md border text-16"
+        className="bg-surface text-muted-foreground flex h-24 w-56 items-center justify-center rounded-md border text-body-2-regular"
       >
         여기를 우클릭
       </ContextMenuTrigger>

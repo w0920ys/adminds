@@ -36,7 +36,8 @@ function Side({
        */}
       <p
         className={cn(
-          'flex items-center gap-1.5 text-12 font-bold tracking-widest',
+          'flex items-center gap-1.5',
+          'text-caption-1-semibold',
           kind === 'do' ? 'text-success-on-tint' : 'text-destructive',
         )}
       >
@@ -49,7 +50,7 @@ function Side({
       {rules.length > 0 && (
         <ul className="flex flex-col gap-3">
           {rules.map((line) => (
-            <li key={line} className="text-16">
+            <li key={line} className="text-body-2-regular">
               {line}
             </li>
           ))}
@@ -70,10 +71,12 @@ export function GuidelineBlock({
     <section className="flex flex-col gap-4 md:gap-5">
       <div>
         <div className="group flex items-center">
-          <h3 className="text-18 font-semibold">{guideline.title}</h3>
+          <h3 className="text-heading-2-semibold">{guideline.title}</h3>
           <HeadingAnchor />
         </div>
-        <p className={cn('text-muted-foreground mt-2 text-16', docProse)}>{guideline.body}</p>
+        <p className={cn('text-muted-foreground mt-2', 'text-body-2-regular', docProse)}>
+          {guideline.body}
+        </p>
       </div>
 
       <div className="grid items-stretch gap-3 md:grid-cols-2 md:gap-4">

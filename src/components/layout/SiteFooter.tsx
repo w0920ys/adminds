@@ -18,9 +18,9 @@ export function SiteFooter() {
           <span className="bg-primary text-primary-foreground grid size-6 place-items-center rounded-md">
             <Command size={14} strokeWidth={2.4} />
           </span>
-          <span className="text-16 font-bold tracking-tight">서비스 대시보드</span>
+          <span className="text-body-2-semibold">서비스 대시보드</span>
         </Link>
-        <p className="text-muted-foreground text-12">
+        <p className="text-muted-foreground text-caption-1-regular">
           © {new Date().getFullYear()} sunwooyoon. All rights reserved.
         </p>
         <PageviewCounter />
@@ -28,28 +28,28 @@ export function SiteFooter() {
 
       <div className="flex gap-12">
         <nav aria-label="섹션 이동" className="flex flex-col gap-2">
-          <p className="text-muted-foreground text-12 font-bold tracking-widest">MENU</p>
+          <p className="text-muted-foreground text-caption-1-semibold">MENU</p>
           {sections.map((section) => (
             <Link
               key={section.id}
               to={section.to}
-              className="text-muted-foreground hover:text-foreground text-12"
+              className="text-muted-foreground hover:text-foreground text-caption-1-regular"
             >
               {section.label}
             </Link>
           ))}
         </nav>
         <nav aria-label="연락처" className="flex flex-col gap-2">
-          <p className="text-muted-foreground text-12 font-bold tracking-widest">CONTACT</p>
+          <p className="text-muted-foreground text-caption-1-semibold">CONTACT</p>
           <a
             href={LINKEDIN}
             target="_blank"
             rel="noreferrer"
-            className="text-muted-foreground hover:text-foreground text-12"
+            className="text-muted-foreground hover:text-foreground text-caption-1-regular"
           >
             LinkedIn
           </a>
-          <a href={`mailto:${EMAIL}`} className="text-muted-foreground hover:text-foreground text-12">
+          <a href={`mailto:${EMAIL}`} className="text-muted-foreground hover:text-foreground text-caption-1-regular">
             {EMAIL}
           </a>
         </nav>

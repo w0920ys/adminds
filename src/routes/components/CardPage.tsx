@@ -69,7 +69,7 @@ function renderCard(options: RenderOptions) {
           <CardDescription>이번 달 기준</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-32 font-bold">128 / 200</p>
+          <p className="text-display-1-semibold">128 / 200</p>
         </CardContent>
       </Card>
     )
@@ -89,13 +89,13 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         <Card variant="outlined" className="w-64">
           <CardContent className="flex flex-col gap-3">
             <div>
-              <p className="text-16 font-medium">일반</p>
-              <p className="text-muted-foreground text-12">계정 정보를 관리합니다</p>
+              <p className="text-label-1-medium">일반</p>
+              <p className="text-muted-foreground text-caption-1-regular">계정 정보를 관리합니다</p>
             </div>
             <Separator />
             <div>
-              <p className="text-16 font-medium">보안</p>
-              <p className="text-muted-foreground text-12">비밀번호와 인증을 관리합니다</p>
+              <p className="text-label-1-medium">보안</p>
+              <p className="text-muted-foreground text-caption-1-regular">비밀번호와 인증을 관리합니다</p>
             </div>
           </CardContent>
         </Card>
@@ -107,7 +107,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
                 <CardTitle>보안</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground text-12">비밀번호와 인증을 관리합니다</p>
+                <p className="text-muted-foreground text-caption-1-regular">비밀번호와 인증을 관리합니다</p>
               </CardContent>
             </Card>
           </CardContent>
@@ -119,12 +119,12 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         <Card variant="outlined" className="w-64">
           <CardHeader>
             <CardTitle>
-              <Button asChild variant="link" className="h-auto p-0 text-16 font-semibold">
+              <Button asChild variant="link" className="h-auto p-0 text-body-2-semibold">
                 <a href="#payment-method">결제 수단</a>
               </Button>
             </CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center justify-between text-16">
+          <CardContent className="flex items-center justify-between text-body-2-regular">
             <span>비자 ****1234</span>
             <Button size="sm" variant="outline">
               삭제
@@ -136,7 +136,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
           <CardHeader>
             <CardTitle>결제 수단</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center justify-between text-16">
+          <CardContent className="flex items-center justify-between text-body-2-regular">
             <span>비자 ****1234</span>
             <Button size="sm" variant="outline">
               삭제
@@ -216,8 +216,8 @@ function renderExample(exampleId: string): ReactNode {
             <CardTitle>이번 달 매출</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-1">
-            <p className="text-32 font-bold">₩12,480,000</p>
-            <p className="text-success-on-tint text-12">전월 대비 +8.2%</p>
+            <p className="text-display-1-semibold">₩12,480,000</p>
+            <p className="text-success-on-tint text-caption-1-regular">전월 대비 +8.2%</p>
           </CardContent>
         </Card>
       )
@@ -229,7 +229,7 @@ function renderExample(exampleId: string): ReactNode {
             <CardTitle>홍길동</CardTitle>
             <CardDescription>고객 상세</CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-3 text-16">
+          <CardContent className="flex flex-col gap-3 text-body-2-regular">
             <div className="flex justify-between">
               <span className="text-muted-foreground">이메일</span>
               <span>hong@example.com</span>
@@ -251,12 +251,12 @@ function renderExample(exampleId: string): ReactNode {
             <CardDescription>이메일과 문자로 알림을 받습니다</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <div className="flex items-center justify-between text-16">
+            <div className="flex items-center justify-between text-body-2-regular">
               <span>이메일 알림</span>
               <Switch defaultChecked />
             </div>
             <Separator />
-            <div className="flex items-center justify-between text-16">
+            <div className="flex items-center justify-between text-body-2-regular">
               <span>문자 알림</span>
               <Switch />
             </div>
@@ -308,7 +308,7 @@ function renderExample(exampleId: string): ReactNode {
           <CardHeader>
             <CardTitle>변경 이력</CardTitle>
           </CardHeader>
-          <CardContent className="text-muted-foreground flex flex-col gap-2 text-16">
+          <CardContent className="text-muted-foreground flex flex-col gap-2 text-body-2-regular">
             <p>2026-08-24 워크스페이스 이름을 바꿨습니다.</p>
             <p>2026-08-20 결제 수단을 등록했습니다.</p>
             <p>2026-08-15 팀원 3명을 초대했습니다.</p>
@@ -334,14 +334,14 @@ function renderExample(exampleId: string): ReactNode {
               <CardTitle>간단 요약</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-16">활성 사용자 128명</p>
+              <p className="text-body-2-regular">활성 사용자 128명</p>
             </CardContent>
           </Card>
           <Card variant="outlined" className="flex-1">
             <CardHeader>
               <CardTitle>상세 요약</CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-col gap-2 text-16">
+            <CardContent className="flex flex-col gap-2 text-body-2-regular">
               <p>활성 사용자 128명</p>
               <p>이번 주 신규 12명</p>
               <p>이탈 2명</p>
@@ -390,7 +390,7 @@ function AnatomyPreview() {
         </CardAction>
       </CardHeader>
       <CardContent data-anatomy="content">
-        <p className="text-32 font-bold">128 / 200</p>
+        <p className="text-display-1-semibold">128 / 200</p>
       </CardContent>
       <CardFooter data-anatomy="footer">
         <Button size="sm">한도 늘리기</Button>

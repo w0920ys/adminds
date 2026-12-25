@@ -60,7 +60,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
             </TooltipTrigger>
             <TooltipContent>권한이 없습니다</TooltipContent>
           </Tooltip>
-          <p className="text-muted-foreground text-12">권한이 없어 승인할 수 없습니다</p>
+          <p className="text-muted-foreground text-caption-1-regular">권한이 없어 승인할 수 없습니다</p>
         </div>
       ) : (
         <Tooltip>
@@ -131,7 +131,7 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Tooltip>
           <TooltipTrigger asChild>
-            <span className="block w-32 truncate text-16">워크스페이스 전체 관리 권한을 가진 최고 관리자</span>
+            <span className="block w-32 truncate text-body-2-regular">워크스페이스 전체 관리 권한을 가진 최고 관리자</span>
           </TooltipTrigger>
           <TooltipContent>워크스페이스 전체 관리 권한을 가진 최고 관리자</TooltipContent>
         </Tooltip>
@@ -150,14 +150,14 @@ function renderExample(exampleId: string): ReactNode {
             </TooltipTrigger>
             <TooltipContent side="right">필수 항목을 먼저 채우세요</TooltipContent>
           </Tooltip>
-          <p className="text-muted-foreground text-12">필수 항목을 먼저 채워야 게시할 수 있습니다</p>
+          <p className="text-muted-foreground text-caption-1-regular">필수 항목을 먼저 채워야 게시할 수 있습니다</p>
         </div>
       )
 
     case 'table-header':
       return (
         <div className="bg-surface flex items-center gap-1 rounded-md border px-3 py-2">
-          <span className="text-12 font-medium">전환율</span>
+          <span className="text-caption-1-regular">전환율</span>
           <Tooltip>
             <TooltipTrigger asChild>
               <button type="button" aria-label="전환율 설명" className="text-muted-foreground">
@@ -348,14 +348,14 @@ function PlacementSection() {
   const [stage, setStage] = useState<HTMLDivElement | null>(null)
   return (
     <>
-      <p className="text-muted-foreground text-16">
+      <p className="text-muted-foreground text-body-2-regular">
         위치는 말풍선이 트리거의 어느 쪽에 뜨는지, 정렬은 그쪽에서 어디에 맞추는지예요. placement에{' '}
         <span className="whitespace-nowrap">'left-center'</span>,{' '}
         <span className="whitespace-nowrap">'right-bottom'</span>처럼 위치와 정렬을 한 이름으로 줘요. 위아래에 뜨면 정렬을 left,
         center, right로, 좌우에 뜨면 top, center, bottom으로 읽어요. 꼬리는 정렬과 상관없이 늘 트리거
         가운데를 가리키고, 정렬에 따라 말풍선의 가운데, 앞쪽, 뒤쪽에 붙어요.
       </p>
-      <p className="text-muted-foreground text-16">
+      <p className="text-muted-foreground text-body-2-regular">
         placement는 Radix의 side와 align으로 풀려요. 앞 단어가 side, 뒤 단어가 align이고, left와 top은
         start, right와 bottom은 end, center는 center예요. side와 align을 직접 줘도 되고, 둘 다 주면
         placement가 우선해요.
@@ -364,7 +364,7 @@ function PlacementSection() {
         <div ref={setStage} data-slot="tooltip-placement-stage" className="flex transform-gpu flex-col gap-6">
           {PLACEMENT_GROUPS.map((group) => (
             <div key={group.side} className="flex flex-col gap-2">
-              <span className="text-muted-foreground text-12 font-medium">{group.side}</span>
+              <span className="text-muted-foreground text-caption-1-regular">{group.side}</span>
               <div className="grid gap-3 sm:grid-cols-3">
                 {group.items.map((item) => (
                   <div key={item.placement} className={cn('bg-surface flex h-36 rounded-md border', group.cell)}>
@@ -376,7 +376,7 @@ function PlacementSection() {
                           </Button>
                         </TooltipTrigger>
                         <TooltipContent placement={item.placement} container={stage} avoidCollisions={false}>
-                          <span className="block font-medium">{item.placement}</span>
+                          <span className="block text-body-3-semibold">{item.placement}</span>
                           <span className="block">{item.label}</span>
                         </TooltipContent>
                       </Tooltip>
@@ -388,7 +388,7 @@ function PlacementSection() {
           ))}
         </div>
       </ExampleFrame>
-      <ol className="text-muted-foreground flex max-w-2xl list-decimal flex-col gap-2 pl-6 text-16">
+      <ol className="text-muted-foreground flex max-w-2xl list-decimal flex-col gap-2 pl-6 text-body-2-regular">
         {PLACEMENT_RULES.map((rule) => (
           <li key={rule}>{rule}</li>
         ))}
@@ -406,7 +406,7 @@ function TailSection() {
   const [stage, setStage] = useState<HTMLDivElement | null>(null)
   return (
     <>
-      <p className="text-muted-foreground text-16">
+      <p className="text-muted-foreground text-body-2-regular">
         꼬리는 몸통과 같은 색으로 이어 붙여 둘 사이에 선이나 그림자가 없어요. 기본은 꼬리를 보여요.
         아이콘 버튼처럼 작은 트리거가 여럿 붙어 있을 때 어느 것을 설명하는지 꼬리가 짚어 줘요. 가리킬
         대상이 바로 아래 하나뿐이라 헷갈릴 일이 없을 때는 숨겨도 돼요. 꼬리를 숨기면 말풍선 모서리가
@@ -416,8 +416,8 @@ function TailSection() {
         {TAIL_EXAMPLES.map((example) => (
           <div key={example.id} className="flex min-w-0 flex-col gap-3">
             <div>
-              <strong className="text-16">{example.title}</strong>
-              <p className="text-muted-foreground mt-2 text-16">{example.note}</p>
+              <strong className="text-body-2-semibold">{example.title}</strong>
+              <p className="text-muted-foreground mt-2 text-body-2-regular">{example.note}</p>
             </div>
             <ExampleFrame>
               <div className="flex h-28 items-end justify-center pb-2">

@@ -40,8 +40,8 @@ export function ChartPie({
   return (
     <Card className="w-full">
       <CardHeader className="gap-2">
-        <CardTitle className="text-16">{title}</CardTitle>
-        <CardDescription className="text-14">{description}</CardDescription>
+        <CardTitle className="text-body-2-semibold">{title}</CardTitle>
+        <CardDescription className="text-body-3-regular">{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} className="mx-auto aspect-square max-h-64">
