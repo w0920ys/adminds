@@ -103,12 +103,12 @@ const TEXT_STYLES: { figma: string; code: string; size: string; weight: string; 
   { figma: 'Heading 1/Semibold', code: 'text-heading-1-semibold', size: 'text-20', weight: 'semibold', where: 'Page Header, Dialog, 문서 절 제목' },
   { figma: 'Heading 2/Semibold', code: 'text-heading-2-semibold', size: 'text-18', weight: 'semibold', where: 'Card 제목, 문서 소절 제목' },
   { figma: 'Body 1/Regular', code: 'text-body-1-regular', size: 'text-18', weight: 'regular', where: '문서 첫 설명' },
-  { figma: 'Body 2/Regular', code: 'text-body-2-regular', size: 'text-16', weight: 'regular', where: '본문, 입력 값' },
+  { figma: 'Body 2/Regular', code: 'text-body-2-regular', size: 'text-16', weight: 'regular', where: '본문, 입력 값(default, lg 크기)' },
   { figma: 'Body 2/Semibold', code: 'text-body-2-semibold', size: 'text-16', weight: 'semibold', where: '본문 안 강조' },
-  { figma: 'Body 3/Regular', code: 'text-body-3-regular', size: 'text-14', weight: 'regular', where: '설명 문장, 표 칸, Tooltip, 인라인 코드 크기' },
+  { figma: 'Body 3/Regular', code: 'text-body-3-regular', size: 'text-14', weight: 'regular', where: '설명 문장, 표 칸, Tooltip, 인라인 코드 크기, sm 입력 값' },
   { figma: 'Body 3/Semibold', code: 'text-body-3-semibold', size: 'text-14', weight: 'semibold', where: '표 칸 안 강조' },
-  { figma: 'Label 1/Medium', code: 'text-label-1-medium', size: 'text-16', weight: 'medium', where: 'Button, Field 라벨, Tabs' },
-  { figma: 'Label 2/Medium', code: 'text-label-2-medium', size: 'text-14', weight: 'medium', where: '메뉴 항목(상단 메뉴, 왼쪽 메뉴, 목차)' },
+  { figma: 'Label 1/Medium', code: 'text-label-1-medium', size: 'text-16', weight: 'medium', where: 'Button(default, lg 크기), Field 라벨, Tabs' },
+  { figma: 'Label 2/Medium', code: 'text-label-2-medium', size: 'text-14', weight: 'medium', where: 'Button sm, 메뉴 항목(상단 메뉴, 왼쪽 메뉴, 목차)' },
   { figma: 'Caption 1/Regular', code: 'text-caption-1-regular', size: 'text-12', weight: 'regular', where: '도움말, 상태 표시, 옵션 이름, 메뉴 묶음 이름' },
   { figma: 'Caption 1/Semibold', code: 'text-caption-1-semibold', size: 'text-12', weight: 'semibold', where: '표 머리, Badge' },
 ]
@@ -324,6 +324,9 @@ export function TypographyPage() {
           컨트롤 텍스트예요. 문단의 행간(28px)을 그대로 쓰고, 컨트롤의 높이는{' '}
           <code className="text-body-3-regular font-mono">--spacing-control-*</code> 토큰이 따로 잡으므로 행간이 컨트롤 쪽으로 새지 않아요.
           표 셀은 조밀 모드 전용인 <code className="text-body-3-regular font-mono">text-14</code>를 따로 써요.
+          컨트롤도 sm 크기(높이 32px)에서는 <code className="text-body-3-regular font-mono">text-14</code>로 내려가요. Button sm은
+          text-label-2-medium, 입력칸 sm은 text-body-3-regular예요. 32px 높이에 16px 글자를 두면 위아래 여백이 8px로 줄어
+          빽빽해 보여서예요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
           크기는 열두 단계 모두 Tailwind 기본값이 아니라 이 프로젝트가 새로 정의한 값이에요.

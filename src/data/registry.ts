@@ -168,7 +168,7 @@ export const components: ComponentMeta[] = [
     anatomy: [
       { part: 'container', label: 'Container', note: '높이는 size 토큰, 모서리는 radius-md' },
       { part: 'prefix-icon', label: 'Prefix Icon', note: '아이콘 size-4, 라벨과 gap-2(sm은 gap-1.5)', optional: true },
-      { part: 'label', label: 'Label', note: 'text-label-1-medium' },
+      { part: 'label', label: 'Label', note: 'text-label-1-medium. sm은 text-label-2-medium' },
       { part: 'suffix-icon', label: 'Suffix Icon', note: '아이콘 size-4, 라벨과 gap-2(sm은 gap-1.5)', optional: true },
     ],
     properties: [
@@ -189,12 +189,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         title: 'Size',
-        description: '주변 컨트롤의 밀도에 맞춰요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
+        description: '주변 컨트롤의 밀도에 맞춰요. 높이와 글자 크기를 함께 정해요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
         display: 'row',
         options: [
-          { value: 'sm', note: '표 행, 필터 줄' },
-          { value: 'default', note: '기본' },
-          { value: 'lg', note: '빈 상태나 온보딩의 단독 동작' },
+          { value: 'sm', note: '표 행, 필터 줄. 글자 14px' },
+          { value: 'default', note: '기본. 글자 16px' },
+          { value: 'lg', note: '빈 상태나 온보딩의 단독 동작. 글자 16px' },
           { value: 'icon', note: '아이콘만 있는 정사각 버튼' },
         ],
       },
@@ -1176,16 +1176,20 @@ export const components: ComponentMeta[] = [
       {
         part: 'value',
         label: 'Value',
-        note: 'single은 고른 항목의 문구, multiple은 항목마다 지우기 버튼이 붙은 Badge. 비었으면 자리표시자',
+        note: 'single은 고른 항목의 문구, multiple은 항목마다 지우기 버튼이 붙은 Badge. 비었으면 자리표시자. 글자는 text-body-2-regular, sm은 text-body-3-regular',
       },
     ],
     properties: [
       {
         name: 'size',
         title: 'Size',
-        description: '트리거의 높이를 정해요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
+        description: '트리거의 높이를 정해요. sm은 글자도 14px로 작아져요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
         display: 'row',
-        options: [{ value: 'sm' }, { value: 'default' }, { value: 'lg' }],
+        options: [
+          { value: 'sm', note: '글자 14px' },
+          { value: 'default', note: '글자 16px' },
+          { value: 'lg', note: '글자 16px' },
+        ],
       },
       {
         name: 'state',
@@ -1307,16 +1311,20 @@ export const components: ComponentMeta[] = [
       {
         part: 'value',
         label: 'Value',
-        note: 'single은 \'YYYY-MM-DD\', range는 시작과 끝을 \'–\'로 이은 값. 비었으면 자리표시자',
+        note: 'single은 \'YYYY-MM-DD\', range는 시작과 끝을 \'–\'로 이은 값. 비었으면 자리표시자. 글자는 text-body-2-regular, sm은 text-body-3-regular',
       },
     ],
     properties: [
       {
         name: 'size',
         title: 'Size',
-        description: '트리거의 높이와 달력 날짜 칸의 크기를 함께 정해요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
+        description: '트리거의 높이와 달력 날짜 칸의 크기를 함께 정해요. sm은 트리거 글자도 14px로 작아져요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
         display: 'row',
-        options: [{ value: 'sm' }, { value: 'default' }, { value: 'lg' }],
+        options: [
+          { value: 'sm', note: '글자 14px' },
+          { value: 'default', note: '글자 16px' },
+          { value: 'lg', note: '글자 16px' },
+        ],
       },
       {
         name: 'state',
@@ -1698,7 +1706,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'value',
         label: 'Value',
-        note: '사용자가 입력한 값. text-body-2-regular. 비어 있으면 이 자리에 자리표시자가 대신 보여요',
+        note: '사용자가 입력한 값. text-body-2-regular, sm은 text-body-3-regular. 비어 있으면 이 자리에 자리표시자가 대신 보여요',
       },
       {
         part: 'prefix-icon',
@@ -1717,9 +1725,13 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         title: 'Size',
-        description: '입력 칸의 높이를 정해요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
+        description: '입력 칸의 높이를 정해요. sm은 글자도 14px로 작아져요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
         display: 'row',
-        options: [{ value: 'sm' }, { value: 'default' }, { value: 'lg' }],
+        options: [
+          { value: 'sm', note: '글자 14px' },
+          { value: 'default', note: '글자 16px' },
+          { value: 'lg', note: '글자 16px' },
+        ],
       },
       {
         name: 'state',
@@ -1822,7 +1834,7 @@ export const components: ComponentMeta[] = [
         label: 'Container',
         note: 'Input과 같은 테두리, 배경, radius. 포커스 고리는 focus-within으로 컨테이너에 떠요',
       },
-      { part: 'input', label: 'Input', note: '테두리 없이 배경이 투명해요. 남는 폭을 모두 차지해요' },
+      { part: 'input', label: 'Input', note: '테두리 없이 배경이 투명해요. 남는 폭을 모두 차지해요. 글자는 text-body-2-regular, sm 묶음에서는 text-body-3-regular' },
       {
         part: 'addon',
         label: 'Addon',
@@ -1834,10 +1846,10 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         title: 'Size',
-        description: '같은 줄에 놓이는 컨트롤과 높이를 맞춰요. Input과 같은 control 토큰을 써요.',
+        description: '같은 줄에 놓이는 컨트롤과 높이를 맞춰요. Input과 같은 control 토큰을 써요. 안쪽 입력 값도 Input처럼 sm에서는 14px로 작아져요.',
         display: 'row',
         options: [
-          { value: 'sm', note: '표 위 필터 줄' },
+          { value: 'sm', note: '표 위 필터 줄. 글자 14px' },
           { value: 'default', note: '기본' },
           { value: 'lg', note: '화면 위쪽 넓은 검색창' },
         ],
@@ -1911,7 +1923,7 @@ export const components: ComponentMeta[] = [
     ],
     anatomy: [
       { part: 'container', label: 'Container', note: 'Input과 같은 테두리, 배경, 높이, radius를 져요. 오른쪽에 토글 자리(pr-9)를 비워 둬요' },
-      { part: 'value', label: 'Value', note: '기본은 가린 점으로 보이고, 토글을 누르면 입력한 글자 그대로 보여요' },
+      { part: 'value', label: 'Value', note: '기본은 가린 점으로 보이고, 토글을 누르면 입력한 글자 그대로 보여요. 글자는 Input과 같이 text-body-2-regular, sm은 text-body-3-regular예요' },
       {
         part: 'toggle',
         label: 'Toggle',
@@ -1930,9 +1942,13 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         title: 'Size',
-        description: '입력 칸의 높이를 정해요. Input과 같은 control 토큰을 써요.',
+        description: '입력 칸의 높이를 정해요. Input과 같은 control 토큰을 써요. sm은 글자도 14px로 작아져요.',
         display: 'row',
-        options: [{ value: 'sm' }, { value: 'default' }, { value: 'lg' }],
+        options: [
+          { value: 'sm', note: '글자 14px' },
+          { value: 'default', note: '글자 16px' },
+          { value: 'lg', note: '글자 16px' },
+        ],
       },
       {
         name: 'state',
@@ -2124,16 +2140,20 @@ export const components: ComponentMeta[] = [
       {
         part: 'value',
         label: 'Value',
-        note: '선택된 항목의 문구. 아직 고르지 않았으면 이 자리에 자리표시자가 대신 보여요',
+        note: '선택된 항목의 문구. text-body-2-regular, sm은 text-body-3-regular. 아직 고르지 않았으면 이 자리에 자리표시자가 대신 보여요',
       },
     ],
     properties: [
       {
         name: 'size',
         title: 'Size',
-        description: '트리거의 높이를 정해요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
+        description: '트리거의 높이를 정해요. sm은 글자도 14px로 작아져요. 같은 줄에 놓이는 컨트롤끼리는 크기를 맞춰요.',
         display: 'row',
-        options: [{ value: 'sm' }, { value: 'default' }, { value: 'lg' }],
+        options: [
+          { value: 'sm', note: '글자 14px' },
+          { value: 'default', note: '글자 16px' },
+          { value: 'lg', note: '글자 16px' },
+        ],
       },
       {
         name: 'state',
