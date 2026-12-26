@@ -233,6 +233,8 @@ export function AppShell({
     revealActiveNavItem(sidebarNavRef.current)
   }, [activeId])
 
+  const mainId = React.useId()
+
   if (layout === 'header') {
     return (
       <HeaderLayout
@@ -248,6 +250,7 @@ export function AppShell({
         actions={actions}
         aside={aside}
         sidebarNavRef={sidebarNavRef}
+        mainId={mainId}
         className={className}
       >
         {children}
@@ -276,6 +279,7 @@ export function AppShell({
         data-slot="app-shell"
         className={cn('bg-canvas text-foreground flex flex-col md:h-svh md:flex-row', className)}
       >
+        <SkipToMain targetId={mainId} />
         <aside data-slot="app-shell-sidebar" className="bg-card hidden min-w-0 shrink-0 flex-col md:flex md:w-56">
           <div className="text-body-2-semibold flex h-14 items-center gap-2 px-4">{brand}</div>
           {nav.length > 0 && (
@@ -332,7 +336,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main data-slot="app-shell-main" className="min-h-0 min-w-0 flex-1 md:overflow-y-auto">
+        <main id={mainId} tabIndex={-1} data-slot="app-shell-main" className="min-h-0 min-w-0 flex-1 outline-none md:overflow-y-auto">
           {children}
         </main>
       </div>
@@ -353,6 +357,30 @@ export function AppShell({
  * bg-card로 얹고, 면의 밝기가 가르므로 위 바 아래 선과 메뉴 오른쪽 선은 두지 않는다.
  * 화면 틀의 스크롤 면(왼쪽 메뉴, 본문)은 막대를 감춘다(scrollbar-none).
  */
+/*
+ * 본문으로 건너뛰기. 셸의 첫 번째 포커스 자리라 Tab을 처음 누르면 화면 왼쪽 위에 떠오르고,
+ * 누르면 메뉴를 지나치지 않고 본문(main)으로 포커스를 옮긴다(WCAG 2.4.1). 메뉴가 스무 개를
+ * 넘는 어드민에서는 이것이 없으면 화면마다 Tab을 스무 번 넘게 눌러야 본문에 닿는다.
+ *
+ * 주소의 #을 바꾸지 않고 포커스만 옮긴다. 해시로 화면을 고르는 앱에서 href대로 이동하면
+ * 화면이 바뀌어 버린다. href는 새 탭으로 열거나 스크립트가 없을 때를 위해 남겨 둔다.
+ */
+function SkipToMain({ targetId }: { targetId: string }) {
+  return (
+    <a
+      href={`#${targetId}`}
+      data-slot="app-shell-skip-link"
+      onClick={(event) => {
+        event.preventDefault()
+        document.getElementById(targetId)?.focus()
+      }}
+      className="bg-background text-foreground text-label-2-medium ring-ring/50 z-popover sr-only rounded-md shadow-popover ring-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-3 focus:py-2"
+    >
+      본문으로 건너뛰기
+    </a>
+  )
+}
+
 function HeaderLayout({
   brand,
   nav,
@@ -366,6 +394,7 @@ function HeaderLayout({
   actions,
   aside,
   sidebarNavRef,
+  mainId,
   className,
   children,
 }: {
@@ -381,6 +410,7 @@ function HeaderLayout({
   actions?: React.ReactNode
   aside?: React.ReactNode
   sidebarNavRef: React.RefObject<HTMLElement | null>
+  mainId: string
   className?: string
   children: React.ReactNode
 }) {
@@ -392,6 +422,7 @@ function HeaderLayout({
         data-layout="header"
         className={cn('bg-canvas text-foreground flex h-svh flex-col', className)}
       >
+        <SkipToMain targetId={mainId} />
         <header data-slot="app-shell-header" className="bg-card flex h-14 shrink-0 items-center gap-2 px-4 md:px-6">
           <div className="text-body-2-semibold flex min-w-0 items-center gap-2">{brand}</div>
           {topNav && topNav.length > 0 && (
@@ -452,8 +483,10 @@ function HeaderLayout({
            * 잘리지 않고 문서에 스크롤 여지를 만든다.
            */}
           <main
+            id={mainId}
+            tabIndex={-1}
             data-slot="app-shell-main"
-            className="scrollbar-none relative min-h-0 min-w-0 flex-1 overflow-y-auto"
+            className="scrollbar-none relative min-h-0 min-w-0 flex-1 overflow-y-auto outline-none"
           >
             <div
               data-slot="app-shell-page"

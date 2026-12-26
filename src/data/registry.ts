@@ -2622,6 +2622,7 @@ export const components: ComponentMeta[] = [
     accessibility: [
       '지금 항목은 aria-current="page"로, 묶음의 열림은 aria-expanded로 알려요.',
       '좁은 화면의 메뉴는 Sheet 안에 세로 목록으로 둬요.',
+      'Tab을 처음 누르면 왼쪽 위에 본문으로 건너뛰기 링크가 떠요. 누르면 메뉴를 지나치지 않고 본문(main)으로 포커스가 옮겨가요. 주소의 #은 바꾸지 않아요.',
     ],
     related: [
       { id: 'sheet', why: '좁은 화면의 메뉴 서랍' },
@@ -4360,7 +4361,7 @@ export const components: ComponentMeta[] = [
       {
         part: 'container',
         label: 'Container',
-        note: 'variant가 배경, 테두리를, size가 안쪽 여백과 항목 사이 간격을 정해요. hover는 기본으로 켜져 있어요',
+        note: 'variant가 배경, 테두리를, size가 안쪽 여백과 항목 사이 간격을 정해요. hover는 기본으로 켜져 있어요. asChild로 button을 그려도 글자는 왼쪽에 서요',
       },
       {
         part: 'media',
