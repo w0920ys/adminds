@@ -5512,11 +5512,11 @@ export const components: ComponentMeta[] = [
       { id: 'empty-state', why: '보일 내용이 없을 때' },
     ],
     anatomy: [
-      { part: 'icon', label: 'Icon', note: 'size-4 아이콘에 p-1 여백. Title(text-body-2-semibold)과 시각적으로 비슷한 무게로 맞춘 크기예요. variant가 정하는 색을 그대로 물려받아요' },
-      { part: 'title', label: 'Title', note: 'text-body-2-semibold' },
-      { part: 'body', label: 'Body', note: 'text-muted-foreground / text-body-2-regular', optional: true },
-      { part: 'action', label: 'Action', note: 'Button을 그대로 재사용해요', optional: true },
-      { part: 'dismiss', label: 'Dismiss', note: '닫기 버튼. size-4 아이콘', optional: true },
+      { part: 'icon', label: 'Icon', note: '첫 자식 아이콘. size-4 아이콘에 p-1 여백을 둔 24px 칸이에요. variant가 정하는 색을 그대로 물려받아요' },
+      { part: 'title', label: 'Title', note: 'text-body-3-semibold. Alert가 내용 칸에 넣어 아이콘 오른쪽에 세로로 쌓아요' },
+      { part: 'body', label: 'Body', note: 'AlertDescription. text-muted-foreground / text-body-3-regular. div라 번호 목록이나 점 목록도 담고, 목록 줄 사이는 2px이에요', optional: true },
+      { part: 'action', label: 'Action', note: 'AlertAction 안의 Button. 오른쪽 끝에 서고, 칸이 좁으면 내용 아래 줄 오른쪽으로 내려가요', optional: true },
+      { part: 'dismiss', label: 'Dismiss', note: 'AlertAction 안의 닫기 버튼. size-4 아이콘', optional: true },
     ],
     properties: [
       {
@@ -5539,7 +5539,7 @@ export const components: ComponentMeta[] = [
         options: [
           { value: 'title-only', note: '제목만으로 뜻이 통할 때' },
           { value: 'with-body', note: '기본. 제목 아래에 설명을 더해요' },
-          { value: 'with-action', note: '사용자가 바로 할 수 있는 일이 있을 때' },
+          { value: 'with-action', note: '사용자가 바로 할 수 있는 일이 있을 때. AlertAction으로 오른쪽 끝에 둬요' },
         ],
       },
     ],
@@ -5561,8 +5561,8 @@ export const components: ComponentMeta[] = [
       {
         id: 'include-action-when-actionable',
         title: 'Include action when actionable',
-        body: '사용자가 할 수 있는 일이 있으면 동작을 둬요. 문제를 알리기만 하고 다음 걸음을 두지 않으면 사용자가 스스로 찾아야 해요.',
-        do: ['해결할 수 있는 문제면 동작 버튼을 함께 둬요'],
+        body: '사용자가 할 수 있는 일이 있으면 동작을 둬요. 문제를 알리기만 하고 다음 걸음을 두지 않으면 사용자가 스스로 찾아야 해요. 동작은 AlertAction에 넣어요. Alert 안 어디에 적든 오른쪽 끝으로 가요.',
+        do: ['해결할 수 있는 문제면 동작 버튼을 AlertAction에 넣어 함께 둬요'],
         dont: ['사용자가 할 수 있는 일이 있는데 동작 없이 알리기만 하지 않아요'],
       },
       {
@@ -5588,6 +5588,11 @@ export const components: ComponentMeta[] = [
     ],
     cases: [
       { id: 'long-body', title: '본문이 긴 경우', note: '줄바꿈되고 제목과 왼쪽 정렬을 맞춰요' },
+      {
+        id: 'list-body',
+        title: '설명에 목록이 든 경우',
+        note: 'AlertDescription 안에 ol이나 ul을 그대로 둬요. 번호와 점이 서고 줄 사이는 14px 글자에 맞춰 좁아요',
+      },
       {
         id: 'multiple-actions',
         title: '동작이 둘 이상인 경우',

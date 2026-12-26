@@ -2944,7 +2944,7 @@ export const componentApi: Record<string, ComponentApi> = {
     }
   },
   "alert": {
-    "importLine": "import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'",
+    "importLine": "import { Alert, AlertTitle, AlertDescription, AlertAction } from '@/components/ui/alert'",
     "component": "Alert",
     "props": [
       {
@@ -2972,7 +2972,8 @@ export const componentApi: Record<string, ComponentApi> = {
         "live": "'off' | 'assertive' | 'polite'"
       },
       "AlertTitle": {},
-      "AlertDescription": {}
+      "AlertDescription": {},
+      "AlertAction": {}
     },
     "defaults": {
       "Alert": {
