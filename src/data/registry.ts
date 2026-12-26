@@ -3617,6 +3617,13 @@ export const components: ComponentMeta[] = [
         dont: ['문구 없이 색이 있는 점만으로 상태를 나타내지 않아요'],
       },
       {
+        id: 'status-color',
+        title: 'Status color',
+        body: '한 제품 안에서 같은 뜻의 상태는 같은 색으로 써요. 운영자가 처리할 일이 남은 상태(검수 대기, 미해결, 보류)는 warning, 다른 쪽을 기다리며 흘러가는 상태(결제대기, 확인 중, 진행 중)는 info, 끝난 상태는 success, 실패는 destructive, 시작 전이거나 기록만 남는 상태(배치 전, 만료, 환불됨)는 neutral이에요. 화면마다 색을 따로 고르면 같은 미해결이 어느 화면에서는 붉고 어느 화면에서는 노래져요.',
+        do: ['처리할 일이 남은 상태를 화면이 달라도 warning으로 둬요'],
+        dont: ['한 화면은 미해결을 warning, 다른 화면은 오류 접수를 destructive로 둬 같은 처리 대기를 다른 색으로 보여요'],
+      },
+      {
         id: 'no-hover',
         title: 'No hover',
         body: 'Badge는 누를 수 있는 요소가 아니므로 hover 효과를 넣지 않아요. 커서나 hover 효과가 있으면 사용자가 누를 수 있다고 착각해요.',
@@ -5670,6 +5677,13 @@ export const components: ComponentMeta[] = [
         dont: ["'정말 실행하시겠습니까'처럼 대상 없이 묻지 않아요"],
       },
       {
+        id: 'action-matches-trigger',
+        title: 'Action label',
+        body: '실행 버튼은 이 대화상자를 연 버튼과 같은 이름으로 써요. 누른 것은 이용권 지급인데 확인에서 지급하기를 누르면 같은 일인지 한 번 더 따져야 해요. 끝난 뒤의 Toast도 같은 행동을 같은 말로 알려요. 여럿에 거는 동작이면 제목에 개수를 적어요.',
+        do: ["'이용권 지급'을 눌러 열었으면 실행 버튼도 '이용권 지급'으로 적어요"],
+        dont: ["'이용권 지급'을 눌러 열었는데 실행 버튼은 '지급하기'로 적어요"],
+      },
+      {
         id: 'not-for-reversible',
         title: 'Not for reversible actions',
         body: '되돌릴 수 있는 동작에는 쓰지 않아요. 되돌릴 수 있으면 묻지 말고 실행한 뒤 Toast에 되돌리기를 둬요. 묻는 단계와 되돌리는 단계를 둘 다 두면 확인이 소음이 돼요.',
@@ -6506,6 +6520,13 @@ export const components: ComponentMeta[] = [
         body: '사용자가 놓치면 안 되는 것에는 Toast를 쓰지 않아요. 잠깐 보이고 사라지므로 놓치면 다시 확인할 방법이 없어요.',
         do: ['반드시 확인해야 하는 오류나 안내는 화면에 계속 남는 Alert를 써요'],
         dont: ["'저장하지 못했습니다'처럼 다음 행동이 필요한 실패를 Toast 하나로 끝내지 않아요"],
+      },
+      {
+        id: 'same-words',
+        title: 'Same action, same words',
+        body: '결과는 무엇을 어떻게 했는지 한 문장으로 알려요. 같은 행동은 화면이 달라도 같은 말로 쓰고, 개수의 단위는 그 표가 쓰는 단위(개, 건)와 같게 써요. 끝에 덧붙이는 안내도 화면마다 같은 문장으로 둬요.',
+        do: ["'12건을 해결 처리했습니다'처럼 표의 단위로 적어요"],
+        dont: ["표는 건으로 세는데 Toast는 '12개를 해결했습니다'로 적어요"],
       },
       {
         id: 'action-only-for-undo',
