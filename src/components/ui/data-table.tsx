@@ -13,6 +13,7 @@ import {
 import { Pagination, PaginationContent, PaginationInfo, PaginationItem } from '@/components/ui/pagination'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { stickySide } from '@/lib/table'
 import { cn } from '@/lib/utils'
 import {
   formatCount,
@@ -206,7 +207,7 @@ export function DataTable<T>({
    * 375px에서 최대 50.1px, 1440px에서 최대 88.9px이었다.
    * 40px 안에서 16px 체크박스를 가운데 두므로 보이는 모습은 px-3일 때와 같다.
    */
-  const stickySelect = selectable && columns.some((column) => column.sticky)
+  const stickySelect = selectable && columns.some((column) => stickySide(column.sticky) === 'start')
   const selectCellClassName = 'w-0 min-w-control-lg px-0 text-center'
   const stickyColumnOffset = selectable ? 'left-control-lg' : undefined
 
@@ -288,8 +289,8 @@ export function DataTable<T>({
                   <TableHead
                     key={column.id}
                     numeric={column.numeric}
-                    sticky={column.sticky}
-                    className={column.sticky ? stickyColumnOffset : undefined}
+                    sticky={stickySide(column.sticky)}
+                    className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                   >
                     {column.header}
                   </TableHead>
@@ -299,8 +300,8 @@ export function DataTable<T>({
                 <TableHead
                   key={column.id}
                   numeric={column.numeric}
-                  sticky={column.sticky}
-                  className={column.sticky ? stickyColumnOffset : undefined}
+                  sticky={stickySide(column.sticky)}
+                  className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                   sortable
                   sortDirection={currentSort?.columnId === column.id ? currentSort.direction : false}
                   onClick={() => commitSort(nextSortState(currentSort, column.id))}
@@ -325,8 +326,8 @@ export function DataTable<T>({
                   {columns.map((column) => (
                     <TableCell
                       key={column.id}
-                      sticky={column.sticky}
-                      className={column.sticky ? stickyColumnOffset : undefined}
+                      sticky={stickySide(column.sticky)}
+                      className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                     >
                       <Skeleton />
                     </TableCell>
@@ -420,8 +421,8 @@ export function DataTable<T>({
                     key={column.id}
                     id={index === 0 ? labelId : undefined}
                     numeric={column.numeric}
-                    sticky={column.sticky}
-                    className={column.sticky ? stickyColumnOffset : undefined}
+                    sticky={stickySide(column.sticky)}
+                    className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                   >
                     {column.cell(row)}
                   </TableCell>

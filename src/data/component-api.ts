@@ -2472,12 +2472,12 @@ export const componentApi: Record<string, ComponentApi> = {
       },
       "TableHead": {
         "numeric": "boolean",
-        "sticky": "boolean",
+        "sticky": "boolean | 'start' | 'end'",
         "sortable": "boolean"
       },
       "TableCell": {
         "numeric": "boolean",
-        "sticky": "boolean"
+        "sticky": "boolean | 'start' | 'end'"
       }
     },
     "defaults": {

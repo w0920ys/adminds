@@ -177,8 +177,11 @@ export function buildComponentApi(): string {
             continue
           }
           const type = typeText(checker.getTypeOfSymbolAtLocation(property, declaration))
-          /* Playground 코드에 넣을 수 있는 것은 정해진 문자열 값, boolean, number뿐이라 그것만 남긴다 */
-          if (/^'[^']*'( \| '[^']*')*$/.test(type) || type === 'boolean' || type === 'number') partTypes[property.name] = type
+          /*
+           * Playground 코드에 넣을 수 있는 것은 정해진 문자열 값, boolean, number뿐이라 그것만 남긴다.
+           * Table 고정 칸의 sticky처럼 boolean에 문자열 값 몇 개를 더한 것도 같은 부류로 본다.
+           */
+          if (/^(boolean \| )?'[^']*'( \| '[^']*')*$/.test(type) || type === 'boolean' || type === 'number') partTypes[property.name] = type
           props.push({
             name: property.name,
             type,

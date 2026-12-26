@@ -118,6 +118,12 @@
    */
   color-scheme: light;
   --radius: 0.5rem;
+  /*
+   * 고정 칸 안쪽 가장자리의 그림자. 그 뒤로 가려진 열이 있다는 신호다.
+   * 왼쪽 고정 칸의 오른쪽에 떨어지는 방향으로 적고, 오른쪽 고정 칸은 뒤집어 쓴다.
+   * 세기는 --shadow-popover와 같은 검정 12%다.
+   */
+  --sticky-edge: inset 10px 0 8px -8px oklch(0 0 0 / 0.12);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -275,6 +281,11 @@
 
 .dark {
   color-scheme: dark;
+  /*
+   * 다크 바탕은 거의 검정이라 라이트와 같은 12%로는 그림자가 보이지 않는다.
+   * 같은 모양에 농도만 올려 card 위에서도 가장자리가 읽히게 한다.
+   */
+  --sticky-edge: inset 10px 0 8px -8px oklch(0 0 0 / 0.6);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --canvas: oklch(0.145 0 0);
@@ -424,6 +435,7 @@
 
   --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 0.04);
   --shadow-popover: 0 8px 24px -6px oklch(0 0 0 / 0.12);
+  --shadow-sticky-edge: var(--sticky-edge);
 
   /*
    * 열두 단계(text-11~text-48) 전부의 크기와 줄 간격을 Tailwind 기본값 대신 새로

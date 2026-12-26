@@ -16,7 +16,11 @@ export type DataTableColumn<T> = {
    */
   sortValue?: (row: T) => string | number | null
   numeric?: boolean
-  sticky?: boolean
+  /**
+   * 열을 고정한다. true나 'start'는 왼쪽, 'end'는 오른쪽이다.
+   * 'end'는 관리 버튼처럼 행마다 늘 보여야 하는 마지막 열 하나에 쓴다.
+   */
+  sticky?: boolean | 'start' | 'end'
 }
 
 /**
