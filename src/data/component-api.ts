@@ -2219,7 +2219,7 @@ export const componentApi: Record<string, ComponentApi> = {
       {
         "name": "variant",
         "type": "'outlined' | 'elevated' | 'surface'",
-        "default": "'outlined'",
+        "default": "'surface'",
         "description": "모양 갈래예요. 값마다 쓰는 자리는 Design 탭의 Properties에 있어요."
       }
     ],
@@ -2233,7 +2233,7 @@ export const componentApi: Record<string, ComponentApi> = {
     "defaults": {
       "MetricCard": {
         "higherIsBetter": "true",
-        "variant": "'outlined'"
+        "variant": "'surface'"
       }
     }
   },

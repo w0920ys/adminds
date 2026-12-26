@@ -4467,11 +4467,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         title: 'Variant',
-        description: '타일을 Card의 어느 variant로 그릴지 정해요. 놓인 바탕에 맞춰 골라요.',
+        description: '타일을 Card의 어느 variant로 그릴지 정해요. 놓인 바탕에 맞춰 골라요. 기본은 canvas 바탕 위의 surface이고, 흰 면 위에서는 outlined를 넘겨요.',
         display: 'row',
         options: [
-          { value: 'outlined', note: '기본. 흰 면 위에 놓일 때' },
-          { value: 'surface', note: 'App Shell 본문처럼 canvas 바탕 위에 바로 놓일 때' },
+          { value: 'surface', note: '기본. App Shell 본문처럼 canvas 바탕 위에 바로 놓일 때' },
+          { value: 'outlined', note: '흰 면이나 다른 Card 안에 놓일 때' },
         ],
       },
       {
@@ -4512,12 +4512,12 @@ export const components: ComponentMeta[] = [
       },
     ],
     usage: [
-      { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 MetricCard를 grid로 나란히 두어 핵심 지표를 한눈에 봐요' },
+      { id: 'dashboard-grid', title: '대시보드 KPI 그리드', note: '여러 MetricCard를 canvas 바탕 위에 grid로 나란히 두어 핵심 지표를 한눈에 봐요' },
       { id: 'with-hint', title: '설명이 필요한 지표', note: '지표 이름만으로 뜻이 짐작되지 않을 때 hint로 보충해요' },
       {
         id: 'on-canvas',
         title: 'canvas 바탕 위의 요약 타일',
-        note: 'App Shell 본문에 바로 놓이면 variant를 surface로 넘겨 다른 구획처럼 테두리 없는 흰 면으로 보여요. 흰 면 위에서는 outlined를 그대로 써요',
+        note: 'App Shell 본문에 바로 놓이면 기본값 그대로 다른 구획처럼 테두리 없는 흰 면(surface)으로 보여요. 흰 면이나 다른 Card 안에서는 variant를 outlined로 넘겨요',
       },
     ],
     cases: [
