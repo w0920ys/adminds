@@ -15,6 +15,12 @@ describe('화면 일관성 규칙', () => {
     expect(list?.structure.map((slot) => slot.slot)).toContain('표 위 줄')
   })
 
+  it('List 패턴이 거르기는 조회 조건 묶음 하나로, 정렬은 표 머리로 한다고 적는다', () => {
+    const panel = patterns.find((pattern) => pattern.id === 'list')?.guidelines.find((item) => item.id === 'query-panel-layout')
+    expect(panel?.body).toContain('거르기는 이 묶음 하나로 해요')
+    expect(panel?.body).toContain('정렬은 Data Table 머리로 해요')
+  })
+
   it('Alert Dialog, Badge, Toast가 이름, 색, 문구 규칙을 갖는다', () => {
     const byId = (id: string) => components.find((component) => component.id === id)
     expect(guidelineIds(byId('alert-dialog'))).toContain('action-matches-trigger')
