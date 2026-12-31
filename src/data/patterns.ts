@@ -63,7 +63,7 @@ export const patterns: PatternMeta[] = [
     aliases: ['목록', '리스트', '목록 화면', '테이블 화면'],
     status: 'draft',
     addedIn: 'v0.11.0',
-    changedIn: 'v0.13.0',
+    changedIn: 'v0.33.0',
     purpose:
       '여러 항목을 한 화면에서 훑고 걸러 하나를 고르는 화면이에요. 어드민에서 가장 자주 열려요.',
     structure: [

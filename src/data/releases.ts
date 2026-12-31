@@ -29,6 +29,31 @@ export type Release = {
 /** 최신 버전이 배열의 맨 앞이다. */
 export const releases: Release[] = [
   {
+    version: 'v0.33.0',
+    publishedAt: '2026-12-31',
+    title: '고정 열 그림자, sm 컨트롤 14px, Alert 새 구조, 목록 화면 규칙을 더했어요',
+    purpose: '어드민 화면에 adminds를 입혀 보며 찾은 어색한 곳을 컴포넌트와 지침에서 고치고, 문서 사이트를 App Shell 틀과 해요체로 다시 세웠어요.',
+    changes: [
+      { target: 'Components / Table', type: 'New', note: "sticky에 'end'를 더해 관리 열을 오른쪽에 고정하고, 가려진 열이 있으면 고정 열 가장자리에 그림자를 둬요." },
+      { target: 'Tokens', type: 'New', note: '고정 열 그림자 토큰 --shadow-sticky-edge를 더했어요.' },
+      { target: 'Components / Data Table', type: 'Fixed', note: '빈 결과와 오류에서는 바닥 줄을 숨기고, 한 쪽뿐이면 페이지 버튼 없이 건수만 보여요.' },
+      { target: 'Components / Button', type: 'Updated', note: 'sm 크기의 Button, Input, Input Group, Password Input, Select, Date Picker, Combobox 글자가 14px Text Style로 바뀌어요. 높이는 그대로예요.' },
+      { target: 'Components / Metric Card', type: 'Updated', note: 'variant 기본값이 outlined에서 surface로 바뀌어요. 흰 면이나 Card 안에서는 outlined를 넘겨요.' },
+      { target: 'Components / Alert', type: 'Updated', note: '글자를 14px로 내리고 아이콘과 내용을 스스로 묶어요. AlertDescription은 div라 목록을 담아요.' },
+      { target: 'Components / Alert', type: 'New', note: 'AlertAction을 더했어요. 동작과 닫기 버튼이 오른쪽 끝에 서요.' },
+      { target: 'Components / App Shell', type: 'New', note: '본문으로 건너뛰기 링크를 두고, 위 바와 왼쪽 메뉴를 쓰는 layout="header"를 더했어요.' },
+      { target: 'Components / Item', type: 'Fixed', note: 'button으로 그려도 제목이 왼쪽에 서요.' },
+      { target: 'Components / Command', type: 'New', note: 'filter, renderItem 속성을 더했어요.' },
+      { target: 'Patterns / List', type: 'Updated', note: '표 위 개수 줄, 조회 조건 묶음, sm 제목 줄 버튼 규칙과 정렬은 표 머리로 한다는 문장을 더했어요.' },
+      { target: 'Components / Badge', type: 'Updated', note: '상태 색 규칙을 더하고, Alert Dialog와 Toast에도 같은 역할을 같은 말로 쓰는 규칙을 적었어요.' },
+      { target: 'Docs', type: 'Updated', note: '사이트 틀을 App Shell로 세우고, 문서 글을 해요체로 맞추고, 검색을 이름 우선으로 바꿨어요.' },
+      { target: 'Docs', type: 'New', note: '컴포넌트 문서에 When to use, Accessibility, Related 고정 절을 두었어요.' },
+    ],
+    requests: [],
+    reviewItems: [],
+    impact: ['Foundations', 'Components', 'Patterns'],
+  },
+  {
     version: 'v0.32.0',
     publishedAt: '2026-12-26',
     title: 'Text Style 13개를 들이고 컴포넌트 문서를 Design과 Web 탭으로 나눴어요',

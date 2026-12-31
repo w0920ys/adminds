@@ -147,7 +147,7 @@ export const components: ComponentMeta[] = [
     category: 'actions',
     status: 'stable',
     addedIn: 'v0.2.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '사용자가 즉시 실행할 수 있는 동작을 나타내요. 페이지 이동은 링크를 써요.',
     whenToUse: [
       '저장, 삭제, 내보내기처럼 누르면 그 자리에서 무언가를 실행할 때 써요.',
@@ -1141,7 +1141,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '많은 항목 중에서 검색해 하나 이상을 고르게 해요. Popover 위에 세우고 트리거는 Select와 같은 모양이에요. 항목이 열 개 이하면 Select로 충분해요.',
     /*
      * Search·List·Item·Empty message는 열린 표면 안에서만 존재하고
@@ -1277,7 +1277,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.10.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose:
       '달력에서 날짜 하나 또는 기간을 고르게 해요. Popover 위에 Calendar를 놓고, 트리거는 Select와 같은 모양이에요.',
     /*
@@ -1683,7 +1683,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.7.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '사용자가 한 줄짜리 값을 직접 입력하도록 해요. 여러 값 중 고르게 할 때는 Select를, 여러 줄이 필요하면 Textarea를 써요.',
     whenToUse: [
       '검색 상자, 폼 한 줄, 금액처럼 한 줄짜리 값을 직접 입력할 때 써요.',
@@ -1811,7 +1811,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.25.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose:
       'Input에 아이콘, 버튼, 짧은 텍스트를 붙여 하나의 입력처럼 보이게 묶어요. 검색 아이콘, 단위, 지우기 버튼처럼 입력과 한 몸으로 움직여야 하는 것에 써요.',
     whenToUse: [
@@ -1904,7 +1904,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.29.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose:
       '비밀번호를 가린 채 입력받고, 오른쪽 눈 아이콘으로 입력한 값을 잠깐 펼쳐 확인하게 해요. 로그인, 비밀번호 재설정, 비밀번호 변경에 써요. 가리기만 하면 될 때는 Input에 type="password"를 줘요.',
     whenToUse: [
@@ -2114,7 +2114,7 @@ export const components: ComponentMeta[] = [
     category: 'inputs',
     status: 'stable',
     addedIn: 'v0.7.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '여러 값 중 하나를 고르게 해요. 선택지가 둘셋뿐이면 Radio를, 동작을 실행하는 자리에는 Dropdown Menu를 써요.',
     whenToUse: [
       '선택지가 여럿인 값 하나를 고를 때 써요.',
@@ -2610,7 +2610,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '사이드바 내비게이션과 컨텐츠 영역을 갖는 반응형 레이아웃 셸이에요. md 이상은 고정 사이드바, 그 아래는 상단 바와 햄버거 버튼으로 여는 Sheet 메뉴로 바뀌어요. 메뉴는 평평한 목록으로도, 접고 펴는 묶음으로도 써요. 위 바에 큰 갈래를 두고 오른쪽에 목차 자리를 두는 header 배치도 있어요.',
     whenToUse: [
       '사이드바 내비와 본문으로 어드민 화면 전체를 감쌀 때 써요.',
@@ -2830,7 +2830,7 @@ export const components: ComponentMeta[] = [
     category: 'navigation',
     status: 'stable',
     addedIn: 'v0.12.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose:
       '검색해서 곧장 실행해요. 값을 골라 폼에 담으면 Combobox고, 어딘가로 가거나 동작을 실행하면 Command예요. cmdk 없이 Dialog와 이 저장소의 순수 함수만으로 세웠어요.',
     whenToUse: [
@@ -4003,7 +4003,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.13.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose:
       '여러 행을 훑어보고 골라 한꺼번에 다루는 어드민 표예요. 정렬, 페이지 나눔, 선택을 한 벌로 갖춰 목록 화면마다 그 셋을 다시 짜지 않게 해요. 세 상태 모두 비제어가 기본이고, 이름이 같은 prop을 주면 그때부터 부모가 쥐어요.',
     whenToUse: [
@@ -4347,7 +4347,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.24.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose:
       'media, title, description, actions 조합이 행마다 달라지는 목록 한 칸을 만들어요. 열이 고정된 데이터는 Table을, 폼 입력을 보여야 하면 Field를 대신 써요.',
     whenToUse: [
@@ -4454,7 +4454,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.21.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '라벨 + 큰 숫자 + 증감을 한 타일로 보여요. 대시보드 어디에나 반복되는 KPI 조합을 Card로 매번 손으로 짜지 않도록 승격한 것이에요.',
     whenToUse: [
       '대시보드에서 라벨, 큰 숫자, 증감을 한 타일로 보일 때 써요.',
@@ -4865,7 +4865,7 @@ export const components: ComponentMeta[] = [
     category: 'data-display',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '어드민의 중심 화면이에요. 여러 행의 데이터를 칸으로 나누어 보이고, 정렬 가능한 열은 이름을 누르는 단추로, 지금 방향은 aria-sort로 드러내요. 다음 방향을 고르는 일은 호출하는 쪽의 몫이에요.',
     whenToUse: [
       '여러 행의 데이터를 칸으로 나눠 보일 때 써요.',
@@ -5501,7 +5501,7 @@ export const components: ComponentMeta[] = [
     category: 'feedback',
     status: 'stable',
     addedIn: 'v0.8.0',
-    changedIn: 'v0.32.0',
+    changedIn: 'v0.33.0',
     purpose: '화면에 머무르는 알림을 보여요. 잠깐 나타났다 사라져도 되면 Toast를 써요.',
     whenToUse: [
       '화면에 머물러야 하는 알림에 써요. 할 수 있는 일이 있으면 동작을 둬요.',
