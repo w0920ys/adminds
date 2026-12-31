@@ -3,6 +3,12 @@ import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
+/*
+ * 글자는 size를 따른다. default와 lg는 text-label-1-medium(16px), sm은
+ * text-label-2-medium(14px)이다. sm은 높이가 32px(--spacing-control-sm)라
+ * 16px 글자를 두면 위아래 여백이 8px로 줄어 빽빽하고, 밀도가 높은 어드민
+ * 화면이 sm 버튼마다 글자를 14px로 덮어 쓰던 것을 여기서 정한다.
+ */
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-label-1-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
@@ -19,7 +25,7 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-control px-4 py-2 has-[>svg]:px-3',
-        sm: 'h-control-sm rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
+        sm: 'h-control-sm rounded-md gap-1.5 px-3 has-[>svg]:px-2.5 text-label-2-medium',
         lg: 'h-control-lg rounded-md px-6 has-[>svg]:px-4',
         icon: 'size-control',
       },

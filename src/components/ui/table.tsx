@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { ChevronUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { stickySide, tableFadeMask, tableScrollEdges, type StickySide } from '@/lib/table'
 
 type TableDensity = 'default' | 'compact'
 
@@ -29,6 +30,14 @@ const TableDensityContext = React.createContext<TableDensity>('default')
  * 대신, 스크롤 가능한 방향의 표 자체를 mask-image로 페이드시킨다 —
  * 배경색을 새로 칠하는 게 아니라 표 픽셀 자체가 옅어지므로 어떤 카드
  * 배경 위에서도 이질감 없이 맞는다.
+ *
+ * 그 쪽에 고정 칸이 있으면 페이드 대신 고정 칸의 안쪽 가장자리 그림자가 숨은
+ * 열을 알린다. 페이드를 그대로 두면 고정 칸 자체가 지워져 그 안의 버튼과
+ * 글자가 흐려진다. 고정 칸은 표 위에 떠서 다른 칸을 덮는 면이라, 떠 있는 면에
+ * 그림자를 쓰는 규칙(--shadow-*)과도 맞는다. 그림자는 그 뒤로 실제로 가려진
+ * 열이 있을 때만 보이고, 끝까지 굴러 가려진 열이 없어지면 사라진다. 규칙은
+ * lib/table.ts의 tableScrollEdges가 정하고, 스크롤 그릇의 data-hidden-start,
+ * data-hidden-end로 칸에 알린다.
  */
 function Table({
   className,
@@ -38,16 +47,33 @@ function Table({
   ...props
 }: React.ComponentProps<'table'> & { density?: TableDensity; label: string }) {
   const scrollRef = React.useRef<HTMLDivElement>(null)
-  const [fade, setFade] = React.useState<{ left: boolean; right: boolean }>({ left: false, right: false })
+  const [edges, setEdges] = React.useState(() =>
+    tableScrollEdges({ scrollLeft: 0, clientWidth: 0, scrollWidth: 0, stickyStart: false, stickyEnd: false }),
+  )
   const [viewportWidth, setViewportWidth] = React.useState<number | null>(null)
 
   const updateFade = React.useCallback(() => {
     const el = scrollRef.current
     if (!el) return
-    setFade({
-      left: el.scrollLeft > 1,
-      right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+    /*
+     * 고정 칸이 있는지는 그려진 칸에서 읽는다. 칸은 TableHead와 TableCell이
+     * 저마다 정하므로 Table이 props로 미리 알 길이 없다.
+     */
+    const next = tableScrollEdges({
+      scrollLeft: el.scrollLeft,
+      clientWidth: el.clientWidth,
+      scrollWidth: el.scrollWidth,
+      stickyStart: el.querySelector('[data-sticky=start]') !== null,
+      stickyEnd: el.querySelector('[data-sticky=end]') !== null,
     })
+    setEdges((prev) =>
+      prev.hiddenStart === next.hiddenStart &&
+      prev.hiddenEnd === next.hiddenEnd &&
+      prev.fadeStart === next.fadeStart &&
+      prev.fadeEnd === next.fadeEnd
+        ? prev
+        : next,
+    )
     setViewportWidth(el.clientWidth)
   }, [])
 
@@ -61,9 +87,7 @@ function Table({
   }, [updateFade, children])
 
   const FADE_PX = 20
-  const maskImage = fade.left || fade.right
-    ? `linear-gradient(to right, ${fade.left ? 'transparent, black ' + FADE_PX + 'px' : 'black'}, black calc(100% - ${fade.right ? FADE_PX : 0}px), ${fade.right ? 'transparent' : 'black'})`
-    : undefined
+  const maskImage = tableFadeMask(edges, FADE_PX)
 
   /*
    * --table-viewport-width는 스크롤 그릇에서 눈에 보이는 폭(clientWidth)이다.
@@ -86,6 +110,8 @@ function Table({
         role="region"
         aria-label={label}
         tabIndex={0}
+        data-hidden-start={edges.hiddenStart ? '' : undefined}
+        data-hidden-end={edges.hiddenEnd ? '' : undefined}
         onScroll={updateFade}
         style={style}
         className={cn(
@@ -173,13 +199,50 @@ const STICKY_CELL = cn(
    * 아무도 알려 주지 않으면 background다. 다크에서 표가 card 위에 놓였을 때
    * background로 칠하면 고정 칸만 한 단계 어둡게 끊겼다.
    */
-  'bg-(--table-surface,var(--color-background)) sticky left-0 z-sticky',
+  'bg-(--table-surface,var(--color-background)) sticky z-sticky',
   'group-hover:bg-linear-to-r group-hover:from-muted/50 group-hover:to-muted/50',
   'group-data-[state=selected]:bg-accent group-data-[state=selected]:bg-none',
 )
 
 /*
- * sticky는 첫 열을 고정할 때만 켠다. 배경은 group-hover·
+ * 숨은 열 신호. 고정 칸 바깥에 붙인 띠(::after)에 --shadow-sticky-edge를 그린다.
+ *
+ * 그림자를 칸 자체에 주지 않는 이유: 칸마다 위아래 끝에서 그림자가 옅어져 행
+ * 경계마다 끊긴 점선처럼 보인다. 칸 높이를 꽉 채운 띠에 inset 그림자를 주면
+ * 위아래로는 번지지 않고 안쪽 가장자리 한 줄로만 이어진다.
+ *
+ * 토큰은 왼쪽 고정 칸의 오른쪽에 떨어지는 방향 하나로 정했다. 오른쪽 고정 칸은
+ * 띠를 칸 왼쪽에 붙이고 좌우로 뒤집어(-scale-x-100) 같은 토큰을 쓴다.
+ *
+ * 경계에 선 칸에서만 보인다. 선택 칸과 첫 열이 함께 고정된 표에서 선택 칸의
+ * 그림자가 첫 열 위에 떨어지면 안 되므로, 바로 뒤에도 왼쪽 고정 칸이 있으면
+ * 띠를 감춘다. 오른쪽은 바로 앞에 오른쪽 고정 칸이 있으면 감춘다.
+ */
+const STICKY_EDGE = cn(
+  'after:pointer-events-none after:absolute after:inset-y-0 after:w-4 after:opacity-0 after:transition-opacity',
+  'after:[box-shadow:var(--shadow-sticky-edge)]',
+)
+const STICKY_SIDE: Record<StickySide, string> = {
+  start: cn(
+    'left-0',
+    STICKY_EDGE,
+    'after:left-full',
+    'in-[[data-hidden-start]]:after:opacity-100',
+    '[&:has(+[data-sticky=start])]:after:hidden',
+  ),
+  end: cn(
+    'right-0',
+    STICKY_EDGE,
+    'after:right-full after:-scale-x-100',
+    'in-[[data-hidden-end]]:after:opacity-100',
+    '[[data-sticky=end]+&]:after:hidden',
+  ),
+}
+
+/*
+ * sticky는 열을 고정할 때만 켠다. true나 'start'는 왼쪽(첫 열), 'end'는
+ * 오른쪽(마지막 열)이다. 오른쪽 고정은 행마다 쓰는 버튼처럼 늘 보여야 하는
+ * 마지막 열 하나에 쓴다. 배경은 group-hover·
  * group-data-[state=selected]로 부모 행의 배경을 그대로 따라간다 —
  * 그렇지 않으면 스크롤로 다른 칸이 밑을 지나갈 때 고정된 칸만 색이
  * 어긋난다.
@@ -195,16 +258,18 @@ function TableHead({
   ...props
 }: React.ComponentProps<'th'> & {
   numeric?: boolean
-  sticky?: boolean
+  sticky?: boolean | 'start' | 'end'
   sortable?: boolean
   sortDirection?: 'asc' | 'desc' | false
 }) {
   const ariaSort = sortDirection === false ? 'none' : sortDirection === 'asc' ? 'ascending' : 'descending'
+  const side = stickySide(sticky)
 
   return (
     <th
       scope="col"
       data-slot="table-head"
+      data-sticky={side}
       /*
        * aria-sort는 정렬 가능한 열에만 싣는다. 정렬 가능하지 않은 열에
        * 'none'을 실으면 보조 기술에 정렬할 수 있다고 말하는 것이 된다.
@@ -219,7 +284,7 @@ function TableHead({
          */
         'text-muted-foreground relative h-full px-3 text-left align-middle text-caption-1-semibold whitespace-nowrap',
         numeric && 'text-right',
-        sticky && 'bg-surface-raised sticky left-0 z-sticky',
+        side && cn('bg-surface-raised sticky z-sticky', STICKY_SIDE[side]),
         CHECKBOX_IN_CELL,
         className,
       )}
@@ -288,14 +353,16 @@ function TableCell({
   numeric,
   sticky,
   ...props
-}: React.ComponentProps<'td'> & { numeric?: boolean; sticky?: boolean }) {
+}: React.ComponentProps<'td'> & { numeric?: boolean; sticky?: boolean | 'start' | 'end' }) {
+  const side = stickySide(sticky)
   return (
     <td
       data-slot="table-cell"
+      data-sticky={side}
       className={cn(
         'px-3 align-middle text-body-3-regular whitespace-nowrap',
         numeric && 'text-right tabular-nums',
-        sticky && STICKY_CELL,
+        side && cn(STICKY_CELL, STICKY_SIDE[side]),
         CHECKBOX_IN_CELL,
         className,
       )}

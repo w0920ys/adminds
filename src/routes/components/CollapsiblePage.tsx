@@ -156,7 +156,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         <div className="w-full max-w-80 rounded-md border">
           <div className="text-muted-foreground flex items-center justify-between px-3 py-3 text-body-3-regular">
             <span>ORD-4821 · 배송 중</span>
-            <span className="text-caption-1-regular">행 전체가 눌린다</span>
+            <span className="text-caption-1-regular">행 전체가 눌려요</span>
           </div>
         </div>
       )
@@ -328,7 +328,7 @@ function AnatomyPreview() {
 
 export function CollapsiblePage() {
   const meta = getComponent('collapsible')
-  if (!meta) return <Placeholder title="Collapsible 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Collapsible 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

@@ -7,6 +7,7 @@ import { ExampleList } from '@/components/docs/ExampleList'
 import { GuidelineBlock } from '@/components/docs/GuidelineBlock'
 import type { PatternMeta, PatternStructureStep } from '@/data/patterns'
 import { getComponent } from '@/data/registry'
+import { LinkedText } from '@/components/docs/LinkedText'
 
 /**
  * 자리를 순서대로 늘어놓는다. Anatomy처럼 지시선을 긋지 않는 이유는
@@ -28,14 +29,16 @@ function StructureList({ steps }: { steps: PatternStructureStep[] }) {
                 <span className="text-muted-foreground text-body-2-regular"> (Optional)</span>
               )}
             </strong>
-            <span className="text-muted-foreground block text-caption-1-regular">{step.note}</span>
+            <span className="text-muted-foreground block text-caption-1-regular">
+              <LinkedText text={step.note} />
+            </span>
             {step.components && step.components.length > 0 && (
               <span className="mt-1.5 flex flex-wrap gap-1.5">
                 {step.components.map((id) => (
                   <Link
                     key={id}
                     to={`/components/${id}`}
-                    className="hover:bg-accent text-muted-foreground rounded border px-1.5 py-0.5 text-caption-1-regular"
+                    className="hover:bg-muted text-muted-foreground rounded border px-1.5 py-0.5 text-caption-1-regular"
                   >
                     {/* id가 registry에 실재하는지는 patterns.test.ts가 지킨다 */}
                     {getComponent(id)?.name ?? id}
@@ -82,16 +85,32 @@ export function PatternPage({
         />
       }
     >
-      {/* 빈 절은 그리지 않는다. ComponentPage와 같은 규칙이다 */}
+      {/*
+        * 절 순서는 컴포넌트 문서와 같은 규칙이다. 생김새(Structure, 그 바로 뒤 Example)가 먼저,
+        * 규칙(Guidelines), 실제 화면(Cases), 문서 고유 절 순이다. 화면 예시를 Structure 바로
+        * 뒤에 두어 어떻게 생겼는지를 규칙보다 먼저 보인다. 빈 절은 그리지 않는다.
+        */}
       {meta.structure.length > 0 && (
         <DocSection title="Structure">
           <StructureList steps={meta.structure} />
         </DocSection>
       )}
 
+      <DocSection title="Example">
+        <div className="flex flex-col gap-2">
+          <div>
+            <strong className="text-body-2-semibold">{meta.example.title}</strong>
+            <p className="text-muted-foreground mt-1 text-caption-1-regular">
+              <LinkedText text={meta.example.note} />
+            </p>
+          </div>
+          <ExampleFrame>{example}</ExampleFrame>
+        </div>
+      </DocSection>
+
       {meta.guidelines.length > 0 && (
         <DocSection title="Guidelines">
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-10 md:gap-12">
             {meta.guidelines.map((guideline) => (
               <GuidelineBlock
                 key={guideline.id}
@@ -102,16 +121,6 @@ export function PatternPage({
           </div>
         </DocSection>
       )}
-
-      <DocSection title="Example">
-        <div className="flex flex-col gap-2">
-          <div>
-            <strong className="text-body-2-semibold">{meta.example.title}</strong>
-            <p className="text-muted-foreground mt-1 text-caption-1-regular">{meta.example.note}</p>
-          </div>
-          <ExampleFrame>{example}</ExampleFrame>
-        </div>
-      </DocSection>
 
       {meta.cases.length > 0 && (
         <DocSection title="Cases">

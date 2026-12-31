@@ -225,7 +225,7 @@ function AnatomyPreview() {
 
 export function MenubarPage() {
   const meta = getComponent('menubar')
-  if (!meta) return <Placeholder title="Menubar 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Menubar 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

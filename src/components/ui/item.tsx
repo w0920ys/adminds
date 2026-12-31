@@ -11,9 +11,12 @@ import { cn } from '@/lib/utils'
  * 쓴다. hover는 TableRow와 같은 생각이다 — 항상 켜 두고, 눌러도 아무
  * 일도 없는 순수 표시 전용 행에서만 쓰는 쪽이 hover:bg-transparent로
  * 끈다.
+ *
+ * text-left를 base에 둔다. asChild로 button을 그리면 브라우저 기본값이 가운데 정렬이라
+ * 고르는 목록(카테고리, 설정 항목)을 button 행으로 만들 때 제목이 가운데로 몰렸다.
  */
 const itemVariants = cva(
-  'group/item relative flex items-center rounded-md border border-transparent text-body-2-regular outline-none transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
+  'group/item relative flex items-center rounded-md border border-transparent text-left text-body-2-regular outline-none transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2',
   {
     variants: {
       variant: {

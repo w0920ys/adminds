@@ -114,7 +114,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function CodeBlockPage() {
   const meta = getComponent('code-block')
-  if (!meta) return <Placeholder title="Code Block 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Code Block 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

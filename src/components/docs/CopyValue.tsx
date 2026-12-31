@@ -40,22 +40,22 @@ export function CopyValue({ value, className }: { value: string; className?: str
       onClick={copy}
       aria-label={label}
       className={cn(
-        'group hover:bg-accent flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left',
+        'group hover:bg-muted flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left',
         className,
       )}
     >
       <span className="truncate">{value}</span>
       <span aria-live="polite" className="sr-only">
-        {state === 'copied' ? '복사했습니다' : state === 'failed' ? '복사하지 못했습니다' : ''}
+        {state === 'copied' ? '복사했어요' : state === 'failed' ? '복사하지 못했어요' : ''}
       </span>
       {state === 'copied' && <Check size={12} className="text-success shrink-0" aria-hidden />}
       {state === 'failed' && <X size={12} className="text-destructive shrink-0" aria-hidden />}
       {state === 'idle' && (
-        <Copy
-          size={12}
-          className="text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100"
-          aria-hidden
-        />
+        /*
+         * 복사 아이콘은 늘 보인다. 마우스를 올려야 뜨면 터치 화면에서는 누르면
+         * 복사된다는 것을 끝내 알 수 없다. 값보다 약한 muted 색으로 둬 읽기를 막지 않는다.
+         */
+        <Copy size={12} className="text-muted-foreground shrink-0" aria-hidden />
       )}
     </button>
   )

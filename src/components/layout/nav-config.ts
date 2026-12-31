@@ -7,6 +7,8 @@ export type DocLink = {
   updatedAt: string
   /** LNB에서 이 항목 아래 들여쓰기로 놓이는 하위 문서. 순서에서는 부모 바로 뒤에 온다 */
   children?: DocLink[]
+  /** 검색에서 이 문서를 부르는 다른 이름. 사람이 실제로 치는 한글 낱말과 명령을 적는다 */
+  aliases?: string[]
 }
 
 /**
@@ -42,9 +44,9 @@ export const sections: NavSection[] = [
     label: 'Get started',
     to: '/',
     items: [
-      { to: '/', label: 'Overview', summary: '이 디자인 시스템이 무엇이고 어디서부터 읽는가', updatedAt: '2026-08-29' },
-      { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', updatedAt: '2026-08-29' },
-      { to: '/get-started/principles', label: 'Principles', summary: '판단이 갈릴 때 기대는 원칙', updatedAt: '2026-08-29' },
+      { to: '/', label: 'Overview', summary: '이 디자인 시스템의 소개와 읽는 순서', updatedAt: '2026-08-29' },
+      { to: '/get-started/install', label: 'Install', summary: '설치, 컴포넌트 목록, AI 에이전트에게 보여주는 법', aliases: ['설치', '시작', '시작하기', '받기', 'npx', 'npm', 'shadcn', 'install', 'llms.txt'], updatedAt: '2026-12-26' },
+      { to: '/get-started/principles', label: 'Principles', summary: '판단이 갈릴 때 기대는 원칙', aliases: ['원칙'], updatedAt: '2026-08-29' },
     ],
   },
   {
@@ -53,24 +55,25 @@ export const sections: NavSection[] = [
     to: '/foundations',
     items: [
       { to: '/foundations', label: 'Overview', summary: '컴포넌트보다 먼저 합의하는 것들', updatedAt: '2026-08-29' },
-      { to: '/foundations/design-token', label: 'Design Token', summary: '토큰의 층과 이름 규칙, 전체 목록', updatedAt: '2026-12-17' },
+      { to: '/foundations/design-token', label: 'Design Token', summary: '토큰의 층과 이름 규칙, 전체 목록', aliases: ['토큰', '디자인 토큰', 'token'], updatedAt: '2026-12-31' },
       {
         to: '/foundations/color',
         label: 'Color',
-        summary: '역할 기반 시맨틱 색 토큰과 라이트·다크 대응',
+        summary: '역할 기반 시맨틱 색 토큰과 라이트, 다크 대응',
+        aliases: ['색', '색상', '컬러', 'colour'],
         updatedAt: '2026-12-17',
         children: [
-          { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', updatedAt: '2026-12-22' },
-          { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', updatedAt: '2026-12-17' },
+          { to: '/foundations/color-role', label: 'Color Role', summary: '역할 사이의 위계와 짝', aliases: ['색 역할', '배경 층', '층'], updatedAt: '2026-12-22' },
+          { to: '/foundations/palette', label: 'Palette', summary: '원시 색 스케일과 시맨틱 연결', aliases: ['팔레트', '원시 색'], updatedAt: '2026-12-17' },
         ],
       },
-      { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', updatedAt: '2026-12-26' },
-      { to: '/foundations/spacing', label: 'Spacing', summary: '4px 기반 간격과 어드민 밀도 축', updatedAt: '2026-08-29' },
-      { to: '/foundations/layout', label: 'Layout', summary: '반응형 기준점, 콘텐츠 폭, Container Grid System', updatedAt: '2026-12-22' },
-      { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기·스트로크·사용 규칙', updatedAt: '2026-08-29' },
-      { to: '/foundations/state', label: 'State', summary: '상호작용 상태의 표현 규칙', updatedAt: '2026-08-29' },
-      { to: '/foundations/voice-and-tone', label: 'Voice and Tone', summary: '어드민이 사용자에게 말하는 방식', updatedAt: '2026-08-29' },
-      { to: '/foundations/writing', label: 'Writing', summary: '라벨·문구·오류 메시지 작성 규칙', updatedAt: '2026-08-29' },
+      { to: '/foundations/typography', label: 'Typography', summary: '크기 스케일과 굵기, 정보 위계', aliases: ['글자', '글꼴', '폰트', '타이포', '글자 크기', 'Text Style'], updatedAt: '2026-12-31' },
+      { to: '/foundations/spacing', label: 'Spacing', summary: '4px 기반 간격과 어드민 밀도 축', aliases: ['간격', '여백', '밀도', '패딩'], updatedAt: '2026-08-29' },
+      { to: '/foundations/layout', label: 'Layout', summary: '반응형 기준점, 콘텐츠 폭, Container Grid System', aliases: ['레이아웃', '반응형', '기준점', '격자', '그리드'], updatedAt: '2026-12-22' },
+      { to: '/foundations/iconography', label: 'Iconography', summary: '아이콘 크기, 스트로크, 사용 규칙', aliases: ['아이콘', 'icon'], updatedAt: '2026-08-29' },
+      { to: '/foundations/state', label: 'State', summary: '상호작용 상태의 표현 규칙', aliases: ['상태', '호버', '포커스'], updatedAt: '2026-08-29' },
+      { to: '/foundations/voice-and-tone', label: 'Voice and Tone', summary: '어드민이 사용자에게 말하는 방식', aliases: ['말투', '어조', '톤'], updatedAt: '2026-08-29' },
+      { to: '/foundations/writing', label: 'Writing', summary: '라벨, 문구, 오류 메시지 작성 규칙', aliases: ['문구', '표기', '글쓰기', 'UX 라이팅'], updatedAt: '2026-12-26' },
     ],
   },
   {
@@ -82,7 +85,7 @@ export const sections: NavSection[] = [
       {
         label: 'Actions',
         items: [
-          { to: '/components/button', label: 'Button', updatedAt: '2026-12-26' },
+          { to: '/components/button', label: 'Button', updatedAt: '2026-12-31' },
           { to: '/components/button-group', label: 'Button Group', updatedAt: '2026-12-26' },
           { to: '/components/context-menu', label: 'Context Menu', updatedAt: '2026-12-26' },
           { to: '/components/dropdown-menu', label: 'Dropdown Menu', updatedAt: '2026-12-26' },
@@ -96,15 +99,15 @@ export const sections: NavSection[] = [
         items: [
           { to: '/components/calendar', label: 'Calendar', updatedAt: '2026-12-26' },
           { to: '/components/checkbox', label: 'Checkbox', updatedAt: '2026-12-26' },
-          { to: '/components/combobox', label: 'Combobox', updatedAt: '2026-12-26' },
-          { to: '/components/date-picker', label: 'Date Picker', updatedAt: '2026-12-26' },
+          { to: '/components/combobox', label: 'Combobox', updatedAt: '2026-12-31' },
+          { to: '/components/date-picker', label: 'Date Picker', updatedAt: '2026-12-31' },
           { to: '/components/field', label: 'Field', updatedAt: '2026-12-26' },
           { to: '/components/file-upload', label: 'File Upload', updatedAt: '2026-12-26' },
-          { to: '/components/input', label: 'Input', updatedAt: '2026-12-26' },
-          { to: '/components/input-group', label: 'Input Group', updatedAt: '2026-12-26' },
-          { to: '/components/password-input', label: 'Password Input', updatedAt: '2026-12-26' },
+          { to: '/components/input', label: 'Input', updatedAt: '2026-12-31' },
+          { to: '/components/input-group', label: 'Input Group', updatedAt: '2026-12-31' },
+          { to: '/components/password-input', label: 'Password Input', updatedAt: '2026-12-31' },
           { to: '/components/radio', label: 'Radio', updatedAt: '2026-12-26' },
-          { to: '/components/select', label: 'Select', updatedAt: '2026-12-26' },
+          { to: '/components/select', label: 'Select', updatedAt: '2026-12-31' },
           { to: '/components/slider', label: 'Slider', updatedAt: '2026-12-26' },
           { to: '/components/switch', label: 'Switch', updatedAt: '2026-12-26' },
           { to: '/components/textarea', label: 'Textarea', updatedAt: '2026-12-26' },
@@ -113,9 +116,9 @@ export const sections: NavSection[] = [
       {
         label: 'Navigation',
         items: [
-          { to: '/components/app-shell', label: 'App Shell', updatedAt: '2026-12-26' },
+          { to: '/components/app-shell', label: 'App Shell', updatedAt: '2026-12-31' },
           { to: '/components/breadcrumb', label: 'Breadcrumb', updatedAt: '2026-12-26' },
-          { to: '/components/command', label: 'Command', updatedAt: '2026-12-26' },
+          { to: '/components/command', label: 'Command', updatedAt: '2026-12-31' },
           { to: '/components/pagination', label: 'Pagination', updatedAt: '2026-12-26' },
           { to: '/components/steps', label: 'Steps', updatedAt: '2026-12-26' },
           { to: '/components/tabs', label: 'Tabs', updatedAt: '2026-12-26' },
@@ -126,19 +129,19 @@ export const sections: NavSection[] = [
         items: [
           { to: '/components/accordion', label: 'Accordion', updatedAt: '2026-12-26' },
           { to: '/components/avatar', label: 'Avatar', updatedAt: '2026-12-26' },
-          { to: '/components/badge', label: 'Badge', updatedAt: '2026-12-26' },
+          { to: '/components/badge', label: 'Badge', updatedAt: '2026-12-31' },
           { to: '/components/card', label: 'Card', updatedAt: '2026-12-26' },
           { to: '/components/code-block', label: 'Code Block', updatedAt: '2026-12-26' },
           { to: '/components/collapsible', label: 'Collapsible', updatedAt: '2026-12-26' },
-          { to: '/components/data-table', label: 'Data Table', updatedAt: '2026-12-26' },
+          { to: '/components/data-table', label: 'Data Table', updatedAt: '2026-12-31' },
           { to: '/components/description-list', label: 'Description List', updatedAt: '2026-12-26' },
-          { to: '/components/item', label: 'Item', updatedAt: '2026-12-26' },
-          { to: '/components/metric-card', label: 'Metric Card', updatedAt: '2026-12-26' },
+          { to: '/components/item', label: 'Item', updatedAt: '2026-12-31' },
+          { to: '/components/metric-card', label: 'Metric Card', updatedAt: '2026-12-31' },
           { to: '/components/page-header', label: 'Page Header', updatedAt: '2026-12-26' },
           { to: '/components/resizable', label: 'Resizable', updatedAt: '2026-12-26' },
           { to: '/components/scroll-area', label: 'Scroll Area', updatedAt: '2026-12-26' },
           { to: '/components/separator', label: 'Separator', updatedAt: '2026-12-26' },
-          { to: '/components/table', label: 'Table', updatedAt: '2026-12-26' },
+          { to: '/components/table', label: 'Table', updatedAt: '2026-12-31' },
           { to: '/components/trend-badge', label: 'Trend Badge', updatedAt: '2026-12-26' },
         ],
       },
@@ -157,8 +160,8 @@ export const sections: NavSection[] = [
       {
         label: 'Feedback',
         items: [
-          { to: '/components/alert', label: 'Alert', updatedAt: '2026-12-26' },
-          { to: '/components/alert-dialog', label: 'Alert Dialog', updatedAt: '2026-12-26' },
+          { to: '/components/alert', label: 'Alert', updatedAt: '2026-12-31' },
+          { to: '/components/alert-dialog', label: 'Alert Dialog', updatedAt: '2026-12-31' },
           { to: '/components/dialog', label: 'Dialog', updatedAt: '2026-12-26' },
           { to: '/components/empty-state', label: 'Empty State', updatedAt: '2026-12-26' },
           { to: '/components/popover', label: 'Popover', updatedAt: '2026-12-26' },
@@ -166,7 +169,7 @@ export const sections: NavSection[] = [
           { to: '/components/sheet', label: 'Sheet', updatedAt: '2026-12-26' },
           { to: '/components/skeleton', label: 'Skeleton', updatedAt: '2026-12-26' },
           { to: '/components/spinner', label: 'Spinner', updatedAt: '2026-12-26' },
-          { to: '/components/toast', label: 'Toast', updatedAt: '2026-12-26' },
+          { to: '/components/toast', label: 'Toast', updatedAt: '2026-12-31' },
           { to: '/components/tooltip', label: 'Tooltip', updatedAt: '2026-12-26' },
         ],
       },
@@ -178,9 +181,9 @@ export const sections: NavSection[] = [
     to: '/patterns',
     items: [
       { to: '/patterns', label: 'Overview', summary: '여러 부품을 엮는 화면 단위의 규칙', updatedAt: '2026-08-29' },
-      { to: '/patterns/list', label: 'List', summary: '여러 항목을 훑고 걸러 하나를 고르는 화면', updatedAt: '2026-08-29' },
+      { to: '/patterns/list', label: 'List', summary: '여러 항목을 훑고 걸러 하나를 고르는 화면', updatedAt: '2026-12-31' },
       { to: '/patterns/detail', label: 'Detail', summary: '항목 하나를 갈래로 나눠 보이는 화면', updatedAt: '2026-08-29' },
-      { to: '/patterns/form', label: 'Form', summary: '라벨·도움말·오류의 배치를 정하는 입력 화면', updatedAt: '2026-08-29' },
+      { to: '/patterns/form', label: 'Form', summary: '라벨, 도움말, 오류의 배치를 정하는 입력 화면', updatedAt: '2026-08-29' },
       { to: '/patterns/empty-and-error', label: 'Empty and error', summary: '비어 있을 때와 실패했을 때의 화면', updatedAt: '2026-08-29' },
       { to: '/patterns/destructive-confirm', label: 'Destructive confirm', summary: '되돌릴 수 없는 동작을 묻고 알리는 흐름', updatedAt: '2026-08-27' },
     ],
@@ -189,7 +192,7 @@ export const sections: NavSection[] = [
     id: 'updates',
     label: 'Updates',
     to: '/updates',
-    items: [{ to: '/updates', label: 'Overview', summary: '버전마다 무엇이 바뀌었는가', updatedAt: '2026-08-29' }],
+    items: [{ to: '/updates', label: 'Overview', summary: '버전마다 바뀐 것', aliases: ['업데이트', '변경 기록', '릴리스', '버전'], updatedAt: '2026-08-29' }],
   },
 ]
 
@@ -218,6 +221,22 @@ export function flattenDocs(items: NavItem[]): DocLink[] {
  */
 export function topLevelDocs(items: NavItem[]): DocLink[] {
   return items.flatMap((item) => (isGroup(item) ? item.items : [item]))
+}
+
+/**
+ * 첫 화면이 보이는 숫자. Status 카드와 섹션 카드가 이 함수 하나에서 센다. 따로 세면
+ * 한쪽은 Overview를 넣고 한쪽은 빼서 컴포넌트 61과 문서 62처럼 어긋났다.
+ * - docs: 섹션의 모든 문서 수(Overview 포함). 문서 총수는 이 값의 합이다.
+ * - subjects: 섹션의 Overview를 뺀 문서 수. Components는 컴포넌트 수, Patterns는 패턴 수다.
+ */
+export function sectionCounts(section: NavSection): { docs: number; subjects: number } {
+  const docs = flattenDocs(section.items)
+  return { docs: docs.length, subjects: docs.filter((doc) => doc.to !== section.to).length }
+}
+
+/** 모든 섹션의 문서 수 합. 첫 화면 Status의 '문서' 숫자다 */
+export function totalDocCount(): number {
+  return sections.reduce((total, section) => total + sectionCounts(section).docs, 0)
 }
 
 /**

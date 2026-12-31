@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { AlertTriangle, CheckCircle2, Info, OctagonAlert, X } from 'lucide-react'
 import { ComponentPage } from '@/components/docs/ComponentPage'
 import type { RenderOptions } from '@/components/docs/PropertyBlock'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Toast, ToastClose, ToastProvider, ToastTitle, ToastViewport } from '@/components/ui/toast'
 import { getComponent } from '@/data/registry'
@@ -34,19 +34,17 @@ function renderAlert(options: RenderOptions) {
   return (
     <Alert variant={variant as AlertVariant} className="w-80">
       <Icon aria-hidden />
-      <div className="flex flex-1 flex-col gap-1">
-        <AlertTitle>{title}</AlertTitle>
-        {layout !== 'title-only' && (
-          <AlertDescription>자세한 설명이 이 자리에 들어갑니다</AlertDescription>
-        )}
-        {layout === 'with-action' && (
-          <div className="mt-1.5">
-            <Button size="sm" variant="outline">
-              자세히 보기
-            </Button>
-          </div>
-        )}
-      </div>
+      <AlertTitle>{title}</AlertTitle>
+      {layout !== 'title-only' && (
+        <AlertDescription>자세한 설명이 이 자리에 들어갑니다</AlertDescription>
+      )}
+      {layout === 'with-action' && (
+        <AlertAction>
+          <Button size="sm" variant="outline">
+            자세히 보기
+          </Button>
+        </AlertAction>
+      )}
     </Alert>
   )
 }
@@ -75,10 +73,8 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
       return kind === 'do' ? (
         <Alert variant="destructive" className="w-72">
           <OctagonAlert aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>결제 정보가 만료되었습니다</AlertTitle>
-            <AlertDescription>결제 수단을 갱신할 때까지 이 화면에 계속 보입니다</AlertDescription>
-          </div>
+          <AlertTitle>결제 정보가 만료되었습니다</AlertTitle>
+          <AlertDescription>결제 수단을 갱신할 때까지 이 화면에 계속 보입니다</AlertDescription>
         </Alert>
       ) : (
         <PinnedToast>
@@ -93,17 +89,13 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
       return kind === 'do' ? (
         <Alert variant="destructive" className="w-72">
           <OctagonAlert aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>삭제할 수 없습니다</AlertTitle>
-            <AlertDescription>연결된 주문이 있는 사용자는 삭제할 수 없습니다</AlertDescription>
-          </div>
+          <AlertTitle>삭제할 수 없습니다</AlertTitle>
+          <AlertDescription>연결된 주문이 있는 사용자는 삭제할 수 없습니다</AlertDescription>
         </Alert>
       ) : (
         <Alert variant="destructive" className="w-72">
           <OctagonAlert aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>문제가 발생했습니다</AlertTitle>
-          </div>
+          <AlertTitle>문제가 발생했습니다</AlertTitle>
         </Alert>
       )
 
@@ -111,23 +103,19 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
       return kind === 'do' ? (
         <Alert variant="warning" className="w-72">
           <AlertTriangle aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>저장 공간이 얼마 남지 않았습니다</AlertTitle>
-            <AlertDescription>10% 미만입니다</AlertDescription>
-            <div className="mt-1.5">
-              <Button size="sm" variant="outline">
-                요금제 변경
-              </Button>
-            </div>
-          </div>
+          <AlertTitle>저장 공간이 얼마 남지 않았습니다</AlertTitle>
+          <AlertDescription>10% 미만입니다</AlertDescription>
+          <AlertAction>
+            <Button size="sm" variant="outline">
+              요금제 변경
+            </Button>
+          </AlertAction>
         </Alert>
       ) : (
         <Alert variant="warning" className="w-72">
           <AlertTriangle aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>저장 공간이 얼마 남지 않았습니다</AlertTitle>
-            <AlertDescription>10% 미만입니다</AlertDescription>
-          </div>
+          <AlertTitle>저장 공간이 얼마 남지 않았습니다</AlertTitle>
+          <AlertDescription>10% 미만입니다</AlertDescription>
         </Alert>
       )
 
@@ -135,23 +123,17 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
       return kind === 'do' ? (
         <Alert variant="info" className="w-72">
           <Info aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>1월 정기 점검 안내</AlertTitle>
-          </div>
+          <AlertTitle>1월 정기 점검 안내</AlertTitle>
         </Alert>
       ) : (
         <div className="flex w-72 flex-col gap-2">
           <Alert variant="info" className="w-full">
             <Info aria-hidden />
-            <div className="flex flex-1 flex-col gap-1">
-              <AlertTitle>1월 정기 점검 안내</AlertTitle>
-            </div>
+            <AlertTitle>1월 정기 점검 안내</AlertTitle>
           </Alert>
           <Alert variant="warning" className="w-full">
             <AlertTriangle aria-hidden />
-            <div className="flex flex-1 flex-col gap-1">
-              <AlertTitle>플랜이 3일 뒤 만료됩니다</AlertTitle>
-            </div>
+            <AlertTitle>플랜이 3일 뒤 만료됩니다</AlertTitle>
           </Alert>
         </div>
       )
@@ -167,16 +149,16 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="success" className="w-72" live="assertive">
           <CheckCircle2 aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>변경 사항이 저장되었습니다</AlertTitle>
-          </div>
-          <button
-            type="button"
-            aria-label="닫기"
-            className="text-muted-foreground hover:text-foreground shrink-0"
-          >
-            <X aria-hidden className="size-4" />
-          </button>
+          <AlertTitle>변경 사항이 저장되었습니다</AlertTitle>
+          <AlertAction>
+            <button
+              type="button"
+              aria-label="닫기"
+              className="text-muted-foreground hover:text-foreground shrink-0"
+            >
+              <X aria-hidden className="size-4" />
+            </button>
+          </AlertAction>
         </Alert>
       )
 
@@ -184,10 +166,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="info" className="w-72">
           <Info aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>편집 권한이 없습니다</AlertTitle>
-            <AlertDescription>관리자에게 요청하세요</AlertDescription>
-          </div>
+          <AlertTitle>편집 권한이 없습니다</AlertTitle>
+          <AlertDescription>관리자에게 요청하세요</AlertDescription>
         </Alert>
       )
 
@@ -195,15 +175,13 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="warning" className="w-72">
           <AlertTriangle aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>플랜이 3일 뒤 만료됩니다</AlertTitle>
-            <AlertDescription>만료되면 일부 기능을 쓸 수 없습니다</AlertDescription>
-            <div className="mt-1.5">
-              <Button size="sm" variant="outline">
-                요금제 변경
-              </Button>
-            </div>
-          </div>
+          <AlertTitle>플랜이 3일 뒤 만료됩니다</AlertTitle>
+          <AlertDescription>만료되면 일부 기능을 쓸 수 없습니다</AlertDescription>
+          <AlertAction>
+            <Button size="sm" variant="outline">
+              요금제 변경
+            </Button>
+          </AlertAction>
         </Alert>
       )
 
@@ -211,10 +189,8 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="info" className="w-72">
           <Info aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>1월 정기 점검 안내</AlertTitle>
-            <AlertDescription>1월 15일 02:00~04:00에는 접속할 수 없습니다</AlertDescription>
-          </div>
+          <AlertTitle>1월 정기 점검 안내</AlertTitle>
+          <AlertDescription>1월 15일 02:00~04:00에는 접속할 수 없습니다</AlertDescription>
         </Alert>
       )
 
@@ -222,13 +198,26 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="warning" className="w-64">
           <AlertTriangle aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>결제 정보를 확인하세요</AlertTitle>
-            <AlertDescription>
-              등록된 카드의 유효기간이 지났습니다. 새 카드를 등록하지 않으면 다음 결제일에 정기
-              결제가 실패하고 워크스페이스 이용이 제한됩니다
-            </AlertDescription>
-          </div>
+          <AlertTitle>결제 정보를 확인하세요</AlertTitle>
+          <AlertDescription>
+            등록된 카드의 유효기간이 지났습니다. 새 카드를 등록하지 않으면 다음 결제일에 정기
+            결제가 실패하고 워크스페이스 이용이 제한됩니다
+          </AlertDescription>
+        </Alert>
+      )
+
+    case 'list-body':
+      return (
+        <Alert variant="info" className="w-80">
+          <Info aria-hidden />
+          <AlertTitle>사용 안내</AlertTitle>
+          <AlertDescription>
+            <ol>
+              <li>정산 에러 로그 표를 기준으로 조회합니다</li>
+              <li>고른 에러를 표 위 버튼으로 한꺼번에 처리합니다</li>
+              <li>처리 결과는 알림 채널로도 보냅니다</li>
+            </ol>
+          </AlertDescription>
         </Alert>
       )
 
@@ -236,16 +225,14 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="destructive" className="w-72">
           <OctagonAlert aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>초대를 취소하시겠습니까</AlertTitle>
-            <div className="mt-1.5 flex gap-2">
-              <Button size="sm" variant="destructive">
-                초대 취소
-              </Button>
-              <Button size="sm" variant="ghost">
-                유지
-              </Button>
-            </div>
+          <AlertTitle>초대를 취소하시겠습니까</AlertTitle>
+          <div className="mt-1 flex gap-2">
+            <Button size="sm" variant="destructive">
+              초대 취소
+            </Button>
+            <Button size="sm" variant="ghost">
+              유지
+            </Button>
           </div>
         </Alert>
       )
@@ -255,9 +242,7 @@ function renderExample(exampleId: string): ReactNode {
         <div className="flex w-72 flex-col gap-2">
           <Alert variant="warning" className="w-full">
             <AlertTriangle aria-hidden />
-            <div className="flex flex-1 flex-col gap-1">
-              <AlertTitle>2건이 곧 만료됩니다</AlertTitle>
-            </div>
+            <AlertTitle>2건이 곧 만료됩니다</AlertTitle>
           </Alert>
           <div className="bg-surface divide-y overflow-hidden rounded-md border">
             <div className="flex h-row-compact items-center px-3 text-body-3-regular">플랜 A</div>
@@ -270,9 +255,7 @@ function renderExample(exampleId: string): ReactNode {
       return (
         <Alert variant="warning" className="w-48">
           <AlertTriangle aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle>플랜이 3일 뒤 만료됩니다</AlertTitle>
-          </div>
+          <AlertTitle>플랜이 3일 뒤 만료됩니다</AlertTitle>
         </Alert>
       )
 
@@ -283,7 +266,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function AlertPage() {
   const meta = getComponent('alert')
-  if (!meta) return <Placeholder title="Alert 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Alert 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage
@@ -292,25 +275,25 @@ export function AlertPage() {
       preview={
         <Alert variant="warning" className="w-80">
           <AlertTriangle data-anatomy="icon" aria-hidden />
-          <div className="flex flex-1 flex-col gap-1">
-            <AlertTitle data-anatomy="title">플랜이 3일 뒤 만료됩니다</AlertTitle>
-            <AlertDescription data-anatomy="body">
-              만료되면 일부 기능을 쓸 수 없습니다
-            </AlertDescription>
-            <div data-anatomy="action" className="mt-1.5">
-              <Button size="sm" variant="outline">
-                요금제 변경
-              </Button>
-            </div>
-          </div>
-          <button
-            type="button"
-            data-anatomy="dismiss"
-            aria-label="닫기"
-            className="text-muted-foreground hover:text-foreground shrink-0"
-          >
-            <X aria-hidden className="size-4" />
-          </button>
+          <AlertTitle data-anatomy="title">플랜이 3일 뒤 만료됩니다</AlertTitle>
+          <AlertDescription data-anatomy="body">
+            만료되면 일부 기능을 쓸 수 없습니다
+          </AlertDescription>
+          {/* 닫기를 먼저 두면 좁은 Alert에서도 오른쪽 위에 남고, 동작 버튼만 아래 줄로 내려간다 */}
+          <AlertAction data-anatomy="dismiss" className="self-start">
+            <button
+              type="button"
+              aria-label="닫기"
+              className="text-muted-foreground hover:text-foreground shrink-0"
+            >
+              <X aria-hidden className="size-4" />
+            </button>
+          </AlertAction>
+          <AlertAction data-anatomy="action">
+            <Button size="sm" variant="outline">
+              요금제 변경
+            </Button>
+          </AlertAction>
         </Alert>
       }
       renderGuidelineExample={renderGuidelineExample}

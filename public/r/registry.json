@@ -1144,6 +1144,10 @@
         {
           "path": "src/components/ui/table.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/table.ts",
+          "type": "registry:lib"
         }
       ]
     },

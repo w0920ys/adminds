@@ -53,7 +53,7 @@ describe('searchIndex', () => {
 describe('실제 질의', () => {
   it('별칭으로 컴포넌트를 찾는다', () => {
     const first = search('모달', searchIndex)[0]
-    expect(first.kind).toBe('component')
+    expect(first.kind).toBe('best')
     expect(first.hits[0].title).toBe('Dialog')
   })
 
@@ -73,8 +73,7 @@ describe('실제 질의', () => {
 
   it('한 글자 질의가 본문에 스친 컴포넌트에 밀리지 않는다', () => {
     const groups = search('색', searchIndex)
-    const docs = groups.find((g) => g.kind === 'doc')
-    expect(docs?.hits.map((h) => h.title)).toContain('Color')
+    expect(groups[0].hits[0].title).toBe('Color')
     // '검색 결과에서 들어간 경우' 같은 예시 제목으로 컴포넌트가 딸려 오지 않는다
     expect(groups.find((g) => g.kind === 'component')?.hits.map((h) => h.title) ?? []).not.toContain(
       'Breadcrumb',
@@ -93,6 +92,32 @@ describe('실제 질의', () => {
         expect(paths, `${meta.id}: ${alias}`).toContain(`/patterns/${meta.id}`)
       }
     }
+  })
+
+  /*
+   * 검색 순위. 사람이 문서 이름 대신 치는 한글 낱말과 명령으로 그 문서가 맨 앞에
+   * 오는지 본다. 맨 앞은 종류와 상관없이 이름이나 별칭이 맞은 묶음의 첫 결과다.
+   */
+  const firstHit = (query: string) => search(query, searchIndex)[0]?.hits[0]
+  it.each([
+    ['색', '/foundations/color'],
+    ['간격', '/foundations/spacing'],
+    ['글자', '/foundations/typography'],
+    ['아이콘', '/foundations/iconography'],
+    ['토큰', '/foundations/design-token'],
+    ['설치', '/get-started/install'],
+    ['npx', '/get-started/install'],
+    ['시작', '/get-started/install'],
+    ['드롭다운', '/components/dropdown-menu'],
+    ['버튼', '/components/button'],
+  ])("'%s'의 첫 결과는 %s다", (query, to) => {
+    expect(firstHit(query)?.to).toBe(to)
+  })
+
+  it("한 글자 '색'은 별칭 가운데에 '색'이 든 컴포넌트를 잡지 않는다", () => {
+    const titles = search('색', searchIndex).flatMap((g) => g.hits.map((h) => h.title))
+    expect(titles).not.toContain('Command')
+    expect(titles).not.toContain('Combobox')
   })
 
   it('없는 말은 결과가 비어 있다', () => {

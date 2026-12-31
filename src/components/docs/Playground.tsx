@@ -61,7 +61,7 @@ export function Playground({
         {render(options)}
       </div>
 
-      <div className="flex flex-col gap-5 rounded-lg border p-4 md:p-5">
+      <div className="bg-card flex flex-col gap-5 rounded-lg p-4 md:p-5">
         <div className="flex items-center justify-between">
           <p className={groupLabelClass}>Options</p>
           <button

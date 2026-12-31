@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { SearchX } from 'lucide-react'
+import { MoreHorizontal, SearchX } from 'lucide-react'
 import { Bounds } from '@/components/docs/Bounds'
 import { ComponentPage } from '@/components/docs/ComponentPage'
 import type { RenderContext, RenderOptions } from '@/components/docs/PropertyBlock'
@@ -96,6 +96,27 @@ const wideColumns: DataTableColumn<Row>[] = [
 ]
 
 /*
+ * 행마다 쓰는 버튼이 든 마지막 열. sticky를 'end'로 주면 오른쪽에 고정된다.
+ * 버튼은 예시라 누를 일이 없지만, 무엇을 여는지 이름은 행 이름으로 붙인다.
+ */
+const actionColumn: DataTableColumn<Row> = {
+  id: 'actions',
+  header: '관리',
+  cell: (row) => (
+    <Button variant="ghost" size="icon" className="size-control-sm" aria-label={`${row.name} 더보기`}>
+      <MoreHorizontal aria-hidden />
+    </Button>
+  ),
+  sticky: 'end',
+}
+
+/** 첫 열은 왼쪽에, 관리 열은 오른쪽에 고정한 넓은 열 묶음 */
+const pinnedColumns: DataTableColumn<Row>[] = [...wideColumns, actionColumn]
+
+/** 위 묶음의 DON'T 짝. 관리 열을 고정하지 않아 가로 스크롤 끝에 놓인다 */
+const unpinnedColumns: DataTableColumn<Row>[] = [...wideColumns, { ...actionColumn, sticky: undefined }]
+
+/*
  * 열이 많아 가로로 구르는 표. 빈 결과와 오류에서는 행이 없어 머리 글자만
  * 열 폭을 잡으므로, 머리가 많아야 표가 예시 칸보다 넓어진다. 안내가 표 전체
  * 폭이 아니라 보이는 영역 가운데에 오는지 본다.
@@ -156,7 +177,7 @@ function renderDataTable(options: RenderOptions, context?: RenderContext) {
   return (
     <div className="w-full max-w-sm">
       <DataTable
-        label={`${stage} · 밀도 ${density} · 선택 ${selection} · 상태 ${state}인 컴포넌트 목록`}
+        label={`${stage}, 밀도 ${density}, 선택 ${selection}, 상태 ${state}인 컴포넌트 목록`}
         columns={axisColumns}
         rows={axisRows}
         getRowId={rowId}
@@ -372,6 +393,26 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
         </div>
       )
 
+    case 'pin-action-column-end':
+      return (
+        <div className="flex flex-col gap-2">
+          <Bounds className="w-72">
+            <DataTable
+              label={kind === 'do' ? '관리 열을 오른쪽에 고정한 컴포넌트 목록' : '관리 열을 고정하지 않은 컴포넌트 목록'}
+              columns={kind === 'do' ? pinnedColumns : unpinnedColumns}
+              rows={components}
+              getRowId={rowId}
+              perPage={3}
+            />
+          </Bounds>
+          <p className="text-muted-foreground text-caption-1-regular">
+            {kind === 'do'
+              ? '점선은 화면 폭입니다. 관리 열이 오른쪽에 남고, 그 왼쪽 그림자가 뒤에 열이 더 있다고 알려 줍니다.'
+              : '점선은 화면 폭입니다. 관리 열이 가로 스크롤 끝에 있어 처음 화면에서는 보이지 않습니다.'}
+          </p>
+        </div>
+      )
+
     case 'loading-is-announced':
       return kind === 'do' ? (
         <DataTable
@@ -484,12 +525,6 @@ function LoadErrorExample() {
 
 function renderExample(exampleId: string): ReactNode {
   switch (exampleId) {
-    /*
-     * user-list·order-history에는 예시를 두지 않는다. 사람과 주문은 이
-     * 저장소가 가진 자료가 아니라 손으로 지어내야 하는 자료이고, 손으로 적은
-     * 행은 낡는다. 두 항목이 말하는 모양(Avatar·Badge·numeric 정렬)은 Table
-     * 문서가 같은 이름의 예시로 이미 보이고 있다.
-     */
     case 'log':
       return (
         <DataTable
@@ -641,6 +676,25 @@ function renderExample(exampleId: string): ReactNode {
         />
       )
 
+    case 'pinned-action-column':
+      return (
+        <div className="flex flex-col gap-2">
+          <Bounds className="w-80">
+            <DataTable
+              label="관리 열을 오른쪽에 고정한 컴포넌트 목록"
+              columns={pinnedColumns}
+              rows={components}
+              getRowId={rowId}
+              selectable
+              perPage={3}
+            />
+          </Bounds>
+          <p className="text-muted-foreground text-caption-1-regular">
+            점선은 화면 폭입니다. 끝까지 굴리면 관리 열 왼쪽 그림자가 사라집니다.
+          </p>
+        </div>
+      )
+
     case 'narrow-screen':
       return (
         <div className="flex flex-col gap-2">
@@ -710,7 +764,7 @@ function AnatomyPreview() {
 
 export function DataTablePage() {
   const meta = getComponent('data-table')
-  if (!meta) return <Placeholder title="Data Table 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Data Table 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

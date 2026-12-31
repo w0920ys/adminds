@@ -143,7 +143,7 @@ const docRecords: SearchRecord[] = [...docsByPath.values()]
     kind: 'doc' as const,
     title: doc.label === 'Overview' ? `${section.label} Overview` : doc.label,
     breadcrumb: [section.label],
-    keywords: [doc.label, section.label],
+    keywords: [doc.label, section.label, ...(doc.aliases ?? [])],
     summary: doc.summary,
     updatedAt: doc.updatedAt,
   }))

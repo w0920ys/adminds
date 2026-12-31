@@ -13,9 +13,11 @@ import {
 import { Pagination, PaginationContent, PaginationInfo, PaginationItem } from '@/components/ui/pagination'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { stickySide } from '@/lib/table'
 import { cn } from '@/lib/utils'
 import {
   formatCount,
+  dataTableFooter,
   nextSortState,
   pageSelectionState,
   paginate,
@@ -172,6 +174,7 @@ export function DataTable<T>({
   const isError = state === 'error'
   const isEmpty = !isLoading && !isError && (state === 'empty' || rows.length === 0)
   const bodyRows = isLoading || isError || isEmpty ? [] : pageRows
+  const footer = dataTableFooter({ state, rowCount: rows.length, pageCount })
   const pageIds = bodyRows.map(getRowId)
   const selectionState = pageSelectionState(currentSelected, pageIds)
 
@@ -204,7 +207,7 @@ export function DataTable<T>({
    * 375px에서 최대 50.1px, 1440px에서 최대 88.9px이었다.
    * 40px 안에서 16px 체크박스를 가운데 두므로 보이는 모습은 px-3일 때와 같다.
    */
-  const stickySelect = selectable && columns.some((column) => column.sticky)
+  const stickySelect = selectable && columns.some((column) => stickySide(column.sticky) === 'start')
   const selectCellClassName = 'w-0 min-w-control-lg px-0 text-center'
   const stickyColumnOffset = selectable ? 'left-control-lg' : undefined
 
@@ -286,8 +289,8 @@ export function DataTable<T>({
                   <TableHead
                     key={column.id}
                     numeric={column.numeric}
-                    sticky={column.sticky}
-                    className={column.sticky ? stickyColumnOffset : undefined}
+                    sticky={stickySide(column.sticky)}
+                    className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                   >
                     {column.header}
                   </TableHead>
@@ -297,8 +300,8 @@ export function DataTable<T>({
                 <TableHead
                   key={column.id}
                   numeric={column.numeric}
-                  sticky={column.sticky}
-                  className={column.sticky ? stickyColumnOffset : undefined}
+                  sticky={stickySide(column.sticky)}
+                  className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                   sortable
                   sortDirection={currentSort?.columnId === column.id ? currentSort.direction : false}
                   onClick={() => commitSort(nextSortState(currentSort, column.id))}
@@ -323,8 +326,8 @@ export function DataTable<T>({
                   {columns.map((column) => (
                     <TableCell
                       key={column.id}
-                      sticky={column.sticky}
-                      className={column.sticky ? stickyColumnOffset : undefined}
+                      sticky={stickySide(column.sticky)}
+                      className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                     >
                       <Skeleton />
                     </TableCell>
@@ -418,8 +421,8 @@ export function DataTable<T>({
                     key={column.id}
                     id={index === 0 ? labelId : undefined}
                     numeric={column.numeric}
-                    sticky={column.sticky}
-                    className={column.sticky ? stickyColumnOffset : undefined}
+                    sticky={stickySide(column.sticky)}
+                    className={stickySide(column.sticky) === 'start' ? stickyColumnOffset : undefined}
                   >
                     {column.cell(row)}
                   </TableCell>
@@ -438,14 +441,15 @@ export function DataTable<T>({
        * 높이는 그 자리에 설 sm 버튼과 같은 토큰이다.
        */}
       {/*
-       * 불러오지 못했을 때는 페이지 줄을 아예 두지 않는다. 건수도 쪽도
-       * 없는데 '전체 0건'을 보이면 빈 목록이라고 잘못 읽힌다.
+       * 불러오지 못했을 때와 빈 결과일 때는 페이지 줄을 아예 두지 않는다. 건수도
+       * 쪽도 없는데 '전체 0건'을 보이면 빈 목록 안내와 말이 겹친다. 쪽이 하나뿐이면
+       * 건수만 두고 쪽 버튼은 두지 않는다(dataTableFooter).
        *
        * 건수는 천 단위 쉼표를 넣고(formatCount), 두 문구는 가운뎃점 대신
        * 간격으로 가른다. 1,000행이 넘는 목록에서 다섯 쪽씩 밀어 가지 않도록
        * 처음과 마지막 쪽으로 바로 가는 버튼을 이전·다음 바깥에 둔다.
        */}
-      {isError ? null : isLoading ? (
+      {footer.kind === 'none' ? null : footer.kind === 'placeholder' ? (
         <div className="h-control-sm" aria-hidden />
       ) : (
         <Pagination className={ON_SURFACE_INSET}>
@@ -460,55 +464,57 @@ export function DataTable<T>({
             </span>
           </PaginationInfo>
           {/* 처음·마지막이 더해져 버튼이 아홉 개까지 늘었다. 좁은 칸에서는 줄을 바꿔 칸 밖으로 넘치지 않게 한다 */}
-          <PaginationContent className="flex-wrap">
-            <PaginationItem>
-              <Button variant="ghost" size="sm" disabled={shownPage <= 1} onClick={() => commitPage(1)}>
-                처음
-              </Button>
-            </PaginationItem>
-            <PaginationItem>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={shownPage <= 1}
-                onClick={() => commitPage(shownPage - 1)}
-              >
-                이전
-              </Button>
-            </PaginationItem>
-            {visiblePages(shownPage, pageCount).map((number) => (
-              <PaginationItem key={number}>
-                <Button
-                  variant={number === shownPage ? 'outline' : 'ghost'}
-                  size="sm"
-                  aria-current={number === shownPage ? 'page' : undefined}
-                  onClick={() => commitPage(number)}
-                >
-                  {number}
+          {footer.controls && (
+            <PaginationContent className="flex-wrap">
+              <PaginationItem>
+                <Button variant="ghost" size="sm" disabled={shownPage <= 1} onClick={() => commitPage(1)}>
+                  처음
                 </Button>
               </PaginationItem>
-            ))}
-            <PaginationItem>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={shownPage >= pageCount}
-                onClick={() => commitPage(shownPage + 1)}
-              >
-                다음
-              </Button>
-            </PaginationItem>
-            <PaginationItem>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={shownPage >= pageCount}
-                onClick={() => commitPage(pageCount)}
-              >
-                마지막
-              </Button>
-            </PaginationItem>
-          </PaginationContent>
+              <PaginationItem>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={shownPage <= 1}
+                  onClick={() => commitPage(shownPage - 1)}
+                >
+                  이전
+                </Button>
+              </PaginationItem>
+              {visiblePages(shownPage, pageCount).map((number) => (
+                <PaginationItem key={number}>
+                  <Button
+                    variant={number === shownPage ? 'outline' : 'ghost'}
+                    size="sm"
+                    aria-current={number === shownPage ? 'page' : undefined}
+                    onClick={() => commitPage(number)}
+                  >
+                    {number}
+                  </Button>
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={shownPage >= pageCount}
+                  onClick={() => commitPage(shownPage + 1)}
+                >
+                  다음
+                </Button>
+              </PaginationItem>
+              <PaginationItem>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={shownPage >= pageCount}
+                  onClick={() => commitPage(pageCount)}
+                >
+                  마지막
+                </Button>
+              </PaginationItem>
+            </PaginationContent>
+          )}
         </Pagination>
       )}
     </div>

@@ -16,7 +16,11 @@ export type DataTableColumn<T> = {
    */
   sortValue?: (row: T) => string | number | null
   numeric?: boolean
-  sticky?: boolean
+  /**
+   * 열을 고정한다. true나 'start'는 왼쪽, 'end'는 오른쪽이다.
+   * 'end'는 관리 버튼처럼 행마다 늘 보여야 하는 마지막 열 하나에 쓴다.
+   */
+  sticky?: boolean | 'start' | 'end'
 }
 
 /**
@@ -140,4 +144,26 @@ const countFormat = new Intl.NumberFormat('ko-KR')
 
 export function formatCount(n: number): string {
   return countFormat.format(n)
+}
+
+/**
+ * 표 아래 페이지 줄을 어떻게 그릴지 정한다.
+ * - 불러오는 중: 내용 없이 자리만 둔다(placeholder). 다 불러온 순간 표가 튀지 않게 한다.
+ * - 오류이거나 빈 결과: 두지 않는다(none). 건수도 쪽도 없는데 '전체 0건'과 쪽 버튼을
+ *   보이면 빈 목록 안내와 겹쳐 말이 두 번 되고, 누를 수 없는 버튼만 남는다.
+ * - 그 밖: 건수를 보이고(pagination), 쪽이 둘 이상일 때만 쪽 버튼을 둔다(controls).
+ *   Pagination 지침 'Hide when single page'를 따른다.
+ */
+export function dataTableFooter({
+  state,
+  rowCount,
+  pageCount,
+}: {
+  state: 'default' | 'loading' | 'empty' | 'error'
+  rowCount: number
+  pageCount: number
+}): { kind: 'none' | 'placeholder' | 'pagination'; controls: boolean } {
+  if (state === 'loading') return { kind: 'placeholder', controls: false }
+  if (state === 'error' || state === 'empty' || rowCount === 0) return { kind: 'none', controls: false }
+  return { kind: 'pagination', controls: pageCount > 1 }
 }

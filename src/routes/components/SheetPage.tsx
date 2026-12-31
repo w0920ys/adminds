@@ -184,7 +184,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
                 <DialogContent size="sm">
                   <DialogHeader>
                     <DialogTitle>관리자 권한을 부여하시겠습니까</DialogTitle>
-                    <DialogDescription>확인이 더 필요하면 Sheet 위에 Dialog를 연다.</DialogDescription>
+                    <DialogDescription>확인이 더 필요하면 Sheet 위에 Dialog를 열어요.</DialogDescription>
                   </DialogHeader>
                   <DialogFooter>
                     <DialogClose asChild>
@@ -219,7 +219,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
                 <SheetContent size="sm">
                   <SheetHeader>
                     <SheetTitle>관리자 권한을 부여하시겠습니까</SheetTitle>
-                    <SheetDescription>안쪽 Sheet가 바깥 Sheet 위에 쌓이면 어느 쪽을 닫아야 뒤로 가는지 알 수 없다.</SheetDescription>
+                    <SheetDescription>안쪽 Sheet가 바깥 Sheet 위에 쌓이면 어느 쪽을 닫아야 뒤로 가는지 알 수 없어요.</SheetDescription>
                   </SheetHeader>
                   <SheetFooter>
                     <SheetClose asChild>
@@ -265,7 +265,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
           <SheetContent size="sm" onPointerDownOutside={(event) => event.preventDefault()}>
             <SheetHeader>
               <SheetTitle>새 프로젝트</SheetTitle>
-              <SheetDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않는다.</SheetDescription>
+              <SheetDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않아요.</SheetDescription>
             </SheetHeader>
             <Input placeholder="프로젝트 이름" />
             <SheetFooter>
@@ -315,7 +315,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
             <p className="text-body-2-semibold">이용 약관</p>
             {Array.from({ length: 8 }).map((_, i) => (
               <p key={i} className="text-muted-foreground text-body-2-regular">
-                제{i + 1}조. Header·Footer 없이 본문과 한 덩어리로 두면 전체가 함께 밀려난다.
+                제{i + 1}조. Header, Footer 없이 본문과 한 덩어리로 두면 전체가 함께 밀려나요.
               </p>
             ))}
             <SheetClose asChild>
@@ -374,7 +374,7 @@ function renderExample(exampleId: string): ReactNode {
           <SheetContent side="right" size="lg">
             <SheetHeader>
               <SheetTitle>'홍길동' 정보 편집</SheetTitle>
-              <SheetDescription>필드가 많은 편집 폼은 lg 크기로 넉넉하게 연다.</SheetDescription>
+              <SheetDescription>필드가 많은 편집 폼은 lg 크기로 넉넉하게 열어요.</SheetDescription>
             </SheetHeader>
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
@@ -500,7 +500,7 @@ function renderExample(exampleId: string): ReactNode {
           <SheetContent size="sm" onPointerDownOutside={(event) => event.preventDefault()}>
             <SheetHeader>
               <SheetTitle>새 항목 추가</SheetTitle>
-              <SheetDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않는다.</SheetDescription>
+              <SheetDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않아요.</SheetDescription>
             </SheetHeader>
             <Input placeholder="항목 이름" />
             <SheetFooter>
@@ -565,7 +565,7 @@ function renderExample(exampleId: string): ReactNode {
             <SheetContent size="sm">
               <SheetHeader>
                 <SheetTitle>사용자 정보</SheetTitle>
-                <SheetDescription>좁은 화면에서도 컨테이너는 가장자리에 붙어 너비를 채운다.</SheetDescription>
+                <SheetDescription>좁은 화면에서도 컨테이너는 가장자리에 붙어 너비를 채워요.</SheetDescription>
               </SheetHeader>
               <SheetFooter>
                 <SheetClose asChild>
@@ -622,7 +622,7 @@ function AnatomyPreview() {
 
 export function SheetPage() {
   const meta = getComponent('sheet')
-  if (!meta) return <Placeholder title="Sheet 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Sheet 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

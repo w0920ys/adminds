@@ -5,6 +5,8 @@ import { ExampleFrame } from '@/components/docs/ExampleFrame'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
 import type { Guideline } from '@/data/registry'
 import { cn } from '@/lib/utils'
+import { Card } from '@/components/ui/card'
+import { LinkedText } from '@/components/docs/LinkedText'
 
 function Side({
   kind,
@@ -28,7 +30,7 @@ function Side({
      * ExampleList.tsx·PropertyBlock.tsx가 같은 이유로 이미 쓰는 처방과
      * 같다.
      */
-    <div className="flex h-full min-w-0 flex-col gap-4 rounded-lg border p-4 md:p-5">
+    <Card variant="surface" className="h-full gap-4 p-4 md:p-5">
       {/*
        * DO 글자는 success-on-tint를 쓴다 — 원래 success 색은 흰 바탕
        * 위에서도 3.67:1로 4.5:1에 못 미친다. destructive는 4.76:1로
@@ -51,12 +53,12 @@ function Side({
         <ul className="flex flex-col gap-3">
           {rules.map((line) => (
             <li key={line} className="text-body-2-regular">
-              {line}
+              <LinkedText text={line} />
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </Card>
   )
 }
 
@@ -67,6 +69,8 @@ export function GuidelineBlock({
   guideline: Guideline
   renderExample?: (guidelineId: string, kind: 'do' | 'dont') => ReactNode
 }) {
+  const doExample = renderExample?.(guideline.id, 'do')
+  const dontExample = renderExample?.(guideline.id, 'dont')
   return (
     <section className="flex flex-col gap-4 md:gap-5">
       <div>
@@ -75,22 +79,20 @@ export function GuidelineBlock({
           <HeadingAnchor />
         </div>
         <p className={cn('text-muted-foreground mt-2', 'text-body-2-regular', docProse)}>
-          {guideline.body}
+          <LinkedText text={guideline.body} />
         </p>
       </div>
 
-      <div className="grid items-stretch gap-3 md:grid-cols-2 md:gap-4">
-        <Side
-          kind="do"
-          example={renderExample?.(guideline.id, 'do')}
-          rules={guideline.do ?? []}
-        />
-        <Side
-          kind="dont"
-          example={renderExample?.(guideline.id, 'dont')}
-          rules={guideline.dont ?? []}
-        />
-      </div>
+      {/*
+        * DO와 DON'T가 둘 다 비면 칸을 그리지 않는다. Behavior처럼 부위 설명에서 옮겨 온
+        * 동작 설명은 규칙이 아니라 사실이라 본문만 있다. 빈 DO, DON'T 카드는 내용이 빠진 것처럼 보인다.
+        */}
+      {(doExample || dontExample || (guideline.do ?? []).length > 0 || (guideline.dont ?? []).length > 0) && (
+        <div className="grid items-stretch gap-3 md:grid-cols-2 md:gap-4">
+          <Side kind="do" example={doExample} rules={guideline.do ?? []} />
+          <Side kind="dont" example={dontExample} rules={guideline.dont ?? []} />
+        </div>
+      )}
     </section>
   )
 }

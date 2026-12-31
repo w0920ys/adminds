@@ -21,13 +21,17 @@ import { cn } from '@/lib/utils'
  * 필요 없는 소비자는 size를 아예 넘기지 않아 h-control-* 클래스가
  * 붙지 않고, 그러면 h-auto로 되짚어 덮을 필요가 없다. Input·SelectTrigger는
  * 각자 size 파라미터에 자체 기본값 'default'를 둔다.
+ *
+ * 글자도 size를 따른다. default와 lg는 text-body-2-regular(16px), sm은
+ * text-body-3-regular(14px)이다. Button sm이 text-label-2-medium으로 내려가는
+ * 것과 짝을 맞춰, 한 줄에 놓인 sm 입력칸과 sm 버튼의 글자 크기가 같다.
  */
 const controlShellVariants = cva(
   'flex w-full min-w-0 rounded-md border border-input bg-background px-3 text-body-2-regular shadow-xs transition outline-none hover:border-ring/60 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:bg-input/30',
   {
     variants: {
       size: {
-        sm: 'h-control-sm px-2.5',
+        sm: 'h-control-sm px-2.5 text-body-3-regular',
         default: 'h-control',
         lg: 'h-control-lg px-3.5',
       },

@@ -279,7 +279,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function CheckboxPage() {
   const meta = getComponent('checkbox')
-  if (!meta) return <Placeholder title="Checkbox 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Checkbox 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

@@ -148,7 +148,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
           >
             <DialogHeader>
               <DialogTitle>새 항목 추가</DialogTitle>
-              <DialogDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않는다.</DialogDescription>
+              <DialogDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않아요.</DialogDescription>
             </DialogHeader>
             <Input placeholder="항목 이름" />
             <DialogFooter>
@@ -317,7 +317,7 @@ function renderExample(exampleId: string): ReactNode {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>사용자 상세</DialogTitle>
-              <DialogDescription>내용이 화면보다 길면 컨테이너 전체가 세로로 스크롤된다.</DialogDescription>
+              <DialogDescription>내용이 화면보다 길면 컨테이너 전체가 세로로 스크롤돼요.</DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-2 gap-2">
               {[
@@ -362,7 +362,7 @@ function renderExample(exampleId: string): ReactNode {
           <DialogContent size="sm" onPointerDownOutside={(event) => event.preventDefault()}>
             <DialogHeader>
               <DialogTitle>새 프로젝트</DialogTitle>
-              <DialogDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않는다.</DialogDescription>
+              <DialogDescription>입력 중인 내용이 있으므로 바깥 클릭으로는 닫히지 않아요.</DialogDescription>
             </DialogHeader>
             <Input placeholder="프로젝트 이름" />
             <DialogFooter>
@@ -399,7 +399,7 @@ function renderExample(exampleId: string): ReactNode {
                 <DialogContent size="sm">
                   <DialogHeader>
                     <DialogTitle>관리자 권한을 부여하시겠습니까</DialogTitle>
-                    <DialogDescription>안쪽 Dialog가 바깥 Dialog 위에 쌓인다. 닫으면 바깥으로 돌아간다.</DialogDescription>
+                    <DialogDescription>안쪽 Dialog가 바깥 Dialog 위에 쌓여요. 닫으면 바깥으로 돌아가요.</DialogDescription>
                   </DialogHeader>
                   <DialogFooter>
                     <DialogClose asChild>
@@ -426,7 +426,7 @@ function renderExample(exampleId: string): ReactNode {
             <DialogContent size="sm">
               <DialogHeader>
                 <DialogTitle>사용자 정보</DialogTitle>
-                <DialogDescription>좁은 화면에서도 컨테이너는 가장자리에 여백을 두고 너비를 채운다.</DialogDescription>
+                <DialogDescription>좁은 화면에서도 컨테이너는 가장자리에 여백을 두고 너비를 채워요.</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <DialogClose asChild>
@@ -475,7 +475,7 @@ function AnatomyPreview() {
 
 export function DialogPage() {
   const meta = getComponent('dialog')
-  if (!meta) return <Placeholder title="Dialog 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Dialog 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

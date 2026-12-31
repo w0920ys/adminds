@@ -304,7 +304,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function ButtonPage() {
   const meta = getComponent('button')
-  if (!meta) return <Placeholder title="Button 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Button 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

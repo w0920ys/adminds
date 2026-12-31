@@ -87,7 +87,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function ChartFunnelPage() {
   const meta = getComponent('chart-funnel')
-  if (!meta) return <Placeholder title="Chart Funnel 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Chart Funnel 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage meta={meta} render={renderFunnel} preview={renderFunnel()} renderExample={renderExample} />

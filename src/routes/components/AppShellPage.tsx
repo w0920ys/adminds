@@ -3,7 +3,13 @@ import type { ReactNode } from 'react'
 import { Calculator, ClipboardCheck, LayoutDashboard, Settings, ShoppingCart, Ticket, Users } from 'lucide-react'
 import { ComponentPage } from '@/components/docs/ComponentPage'
 import type { RenderOptions } from '@/components/docs/PropertyBlock'
-import { AppShell, isAppShellNavGroup, type AppShellNavEntry, type AppShellNavItem } from '@/components/ui/app-shell'
+import {
+  AppShell,
+  isAppShellNavGroup,
+  type AppShellNavEntry,
+  type AppShellNavItem,
+  type AppShellTopNavItem,
+} from '@/components/ui/app-shell'
 import { Button } from '@/components/ui/button'
 import { getComponent } from '@/data/registry'
 import { cn } from '@/lib/utils'
@@ -67,6 +73,32 @@ const GROUPED_NAV: AppShellNavEntry[] = [
   { id: 'settings', label: '설정', icon: Settings },
 ]
 
+/*
+ * 링크 항목, 이름 끝 표시, 접지 않는 하위 항목. href가 있으면 a로 그려지지만
+ * 그냥 누르면 onNavigate만 불러 데모 상자 안에서만 바뀐다.
+ */
+const NEW_DOT = (
+  <span className="inline-flex items-center">
+    <span aria-hidden className="bg-info size-1.5 rounded-full" />
+    <span className="sr-only">새 소식</span>
+  </span>
+)
+const LINK_NAV: AppShellNavItem[] = [
+  { id: 'dashboard', label: '대시보드', icon: LayoutDashboard, href: '#dashboard' },
+  {
+    id: 'orders',
+    label: '주문 관리',
+    icon: ShoppingCart,
+    href: '#orders',
+    badge: NEW_DOT,
+    children: [
+      { id: 'refunds', label: '환불 요청', href: '#refunds', badge: NEW_DOT },
+      { id: 'exchanges', label: '교환 요청', href: '#exchanges' },
+    ],
+  },
+  { id: 'settings', label: '설정', icon: Settings, href: '#settings' },
+]
+
 /* 묶음 없이 긴 이름만 섞인 평평한 목록 */
 const LONG_LABEL_NAV: AppShellNavItem[] = [
   { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
@@ -75,6 +107,113 @@ const LONG_LABEL_NAV: AppShellNavItem[] = [
   { id: 'category-bulk', label: '에디션 카테고리 일괄 업데이트' },
   { id: 'settings', label: '설정', icon: Settings },
 ]
+
+/*
+ * header 배치의 큰 갈래. 갈래마다 왼쪽 메뉴가 따로 있고, 위 바에서 갈래를 고르면
+ * 왼쪽 메뉴가 그 갈래의 것으로 바뀐다. 운영 갈래는 묶음을 섞어 접고 펴기를 보인다.
+ */
+const TOP_NAV: AppShellTopNavItem[] = [
+  {
+    id: 'operations',
+    label: '운영',
+    nav: [
+      { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
+      {
+        id: 'order-user',
+        label: '주문/유저',
+        items: [
+          { id: 'orders', label: '주문 관리', icon: ShoppingCart },
+          { id: 'users', label: '유저 관리', icon: Users },
+        ],
+      },
+      {
+        id: 'settlement',
+        label: '정산 관리',
+        items: [
+          { id: 'settlement-history', label: '정산 내역 조회' },
+          { id: 'expert-settlement', label: '엑스퍼트 정산 관리', icon: Calculator },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'content',
+    label: '콘텐츠',
+    nav: [
+      { id: 'coupons', label: '쿠폰', icon: Ticket },
+      { id: 'notices', label: '공지' },
+      { id: 'reviews', label: '리뷰' },
+    ],
+  },
+  {
+    id: 'system',
+    label: '설정',
+    nav: [{ id: 'settings', label: '설정', icon: Settings }],
+  },
+]
+
+/* aside 칸에 두는 목차 자리. 데모 본문에는 제목 요소가 없어 목록을 직접 적는다 */
+function DemoAside() {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-muted-foreground text-caption-1-regular">Contents</p>
+      {['요약', '주문 목록', '처리 기록'].map((item, i) => (
+        <p
+          key={item}
+          className={cn(
+            'border-l py-1 pl-3 text-label-2-medium',
+            i === 0 ? 'border-foreground text-foreground' : 'text-muted-foreground',
+          )}
+        >
+          {item}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+/*
+ * header 배치 데모. 실제 화면에서는 className을 비워 화면 높이(h-svh)를 채운다.
+ * 여기서는 h-[420px]로 덮어 문서 안 한 상자에 가둔다.
+ */
+function HeaderLayoutDemo({ withAside = false }: { withAside?: boolean }) {
+  const [activeTopId, setActiveTopId] = useState('operations')
+  const [activeId, setActiveId] = useState('expert-settlement')
+  const top = TOP_NAV.find((item) => item.id === activeTopId) ?? TOP_NAV[0]
+  const nav = top.nav ?? []
+  const activeLabel = findLabel(nav, activeId) ?? top.label
+
+  return (
+    <AppShell
+      layout="header"
+      brand={<span className="whitespace-nowrap">adminds</span>}
+      topNav={TOP_NAV}
+      activeTopId={activeTopId}
+      nav={nav}
+      navLabel={top.label}
+      activeId={activeId}
+      onNavigate={(id) => {
+        const nextTop = TOP_NAV.find((item) => item.id === id)
+        if (nextTop) {
+          setActiveTopId(nextTop.id)
+          const first = nextTop.nav?.find((entry) => !isAppShellNavGroup(entry))
+          setActiveId(first?.id ?? '')
+          return
+        }
+        setActiveId(id)
+      }}
+      actions={
+        <Button variant="ghost" size="sm">
+          로그아웃
+        </Button>
+      }
+      aside={withAside ? <DemoAside /> : undefined}
+      className="h-[420px] w-full overflow-hidden rounded-lg border"
+    >
+      <DemoContent label={activeLabel} compact />
+    </AppShell>
+  )
+}
 
 /* 묶음 안까지 훑어 지금 항목의 이름을 찾는다 */
 function findLabel(nav: readonly AppShellNavEntry[], id: string | undefined): string | undefined {
@@ -108,12 +247,12 @@ function DemoContent({ label, compact = false }: { label: string; compact?: bool
        */}
       <div className="text-heading-2-semibold">{label}</div>
       {compact ? (
-        <p className="text-muted-foreground text-body-3-regular">{label} 화면의 본문이 이 안에서 스크롤된다.</p>
+        <p className="text-muted-foreground text-body-3-regular">{label} 화면의 본문이 이 안에서 스크롤돼요.</p>
       ) : (
         Array.from({ length: 6 }).map((_, i) => (
           <p key={i} className="text-muted-foreground text-body-3-regular">
-            {label} 화면의 본문 {i + 1}번째 문단이다. 사이드바에서 다른 항목을 눌러도 이 영역만
-            스크롤되고 사이드바는 그대로 남는다.
+            {label} 화면의 본문 {i + 1}번째 문단이에요. 사이드바에서 다른 항목을 눌러도 이 영역만
+            스크롤되고 사이드바는 그대로 남아요.
           </p>
         ))
       )}
@@ -152,7 +291,7 @@ function AppShellDemo({
        * 줄바뀜된다(MetricCard의 값 줄바꿈과 같은 종류의 함정). 이 슬롯을
        * 채우는 쪽이 직접 막아야 한다.
        */
-      brand={<span className="whitespace-nowrap">먹었지</span>}
+      brand={<span className="whitespace-nowrap">adminds</span>}
       nav={nav}
       activeId={activeId}
       onNavigate={setActiveId}
@@ -171,6 +310,13 @@ function AppShellDemo({
 }
 
 function render(options: RenderOptions) {
+  if (options.layout === 'header') {
+    /*
+     * aside는 xl 화면 폭에서 보이는데, 데모 상자는 화면보다 훨씬 좁아 본문 칸이
+     * 사라진다. 데모에서는 aside를 빼고, 목차 자리는 이 문서 사이트의 틀이 보인다.
+     */
+    return <HeaderLayoutDemo />
+  }
   const nav = options.nav === 'empty' ? [] : options.nav === 'grouped' ? GROUPED_NAV : NAV_ITEMS
   return (
     <AppShellDemo
@@ -195,6 +341,13 @@ function renderExample(exampleId: string): ReactNode {
     case 'grouped-nav':
       return <AppShellDemo nav={GROUPED_NAV} initialActiveId="expert-settlement" briefContent />
 
+    /* 반 폭 칸에서는 왼쪽 메뉴만으로 본문이 사라져서 이 예시는 두 칸을 다 쓴다(wide) */
+    case 'docs-site-shell':
+      return <HeaderLayoutDemo withAside />
+
+    case 'links-and-badges':
+      return <AppShellDemo nav={LINK_NAV} initialActiveId="refunds" briefContent />
+
     case 'long-labels':
       return <AppShellDemo nav={LONG_LABEL_NAV} initialActiveId="expert-quality-en" briefContent />
 
@@ -205,13 +358,13 @@ function renderExample(exampleId: string): ReactNode {
 
 export function AppShellPage() {
   const meta = getComponent('app-shell')
-  if (!meta) return <Placeholder title="App Shell 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="App Shell 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage
       meta={meta}
       render={render}
-      preview={render({ nav: 'with-items', actions: 'hidden' })}
+      preview={render({ layout: 'sidebar', nav: 'with-items', actions: 'hidden' })}
       renderExample={renderExample}
     />
   )

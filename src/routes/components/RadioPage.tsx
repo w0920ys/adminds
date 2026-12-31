@@ -366,7 +366,7 @@ function AnatomyPreview() {
 
 export function RadioPage() {
   const meta = getComponent('radio')
-  if (!meta) return <Placeholder title="Radio 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Radio 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

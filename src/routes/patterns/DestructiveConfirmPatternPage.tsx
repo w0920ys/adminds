@@ -364,7 +364,7 @@ function renderCase(caseId: string): ReactNode {
 
 export function DestructiveConfirmPatternPage() {
   const meta = getPattern('destructive-confirm')
-  if (!meta) return <Placeholder title="Destructive confirm 패턴 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Destructive confirm 패턴 메타를 찾을 수 없어요" />
 
   return (
     <PatternPage

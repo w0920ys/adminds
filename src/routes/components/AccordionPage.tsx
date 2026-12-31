@@ -250,7 +250,7 @@ function AnatomyPreview() {
 
 export function AccordionPage() {
   const meta = getComponent('accordion')
-  if (!meta) return <Placeholder title="Accordion 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Accordion 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

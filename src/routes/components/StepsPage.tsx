@@ -309,7 +309,7 @@ function renderExample(exampleId: string): ReactNode {
             ))}
           </Steps>
           <p className="text-muted-foreground text-caption-1-regular">
-            일곱 단계다. 한 단계씩 좁아져 라벨을 읽기 어렵다.
+            일곱 단계예요. 한 단계씩 좁아져 라벨을 읽기 어려워요.
           </p>
         </div>
       )
@@ -404,7 +404,7 @@ function AnatomyPreview() {
 
 export function StepsPage() {
   const meta = getComponent('steps')
-  if (!meta) return <Placeholder title="Steps 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Steps 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

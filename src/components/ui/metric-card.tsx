@@ -17,9 +17,10 @@ import { TrendBadge } from '@/components/ui/trend-badge'
  * 한다 — 안 감싸면 Tooltip이 런타임 에러를 던진다. 이 저장소는
  * AppShell이 최상단에서 감싸므로 문서·실제 화면 모두 안전하다.
  *
- * variant는 그대로 Card에 넘긴다. 기본은 outlined라 흰 면 위에 놓인 기존
- * 화면은 바뀌지 않는다. canvas 바탕 위에 바로 놓일 때만 surface를 넘겨
- * 다른 구획처럼 테두리 없는 흰 면으로 보이게 한다.
+ * variant는 그대로 Card에 넘긴다. 기본은 surface다. KPI 타일은 대개 App Shell
+ * 본문의 canvas 바탕 위에 바로 놓이고, 그 자리의 다른 구획(필터 줄, 처리 띠)과
+ * 같이 테두리 없는 흰 면이어야 한다(Card의 배경 층 규칙). 흰 면이나 다른 Card
+ * 안에 놓일 때는 surface가 바탕과 같은 색이 되어 사라지므로 outlined를 넘긴다.
  */
 export function MetricCard({
   label,
@@ -27,7 +28,7 @@ export function MetricCard({
   deltaPct,
   higherIsBetter = true,
   hint,
-  variant = 'outlined',
+  variant = 'surface',
 }: {
   label: string
   value: string
@@ -56,7 +57,11 @@ export function MetricCard({
             </Tooltip>
           )}
         </div>
-        <div className="flex items-end justify-between gap-2">
+        {/*
+         * 증감은 자리가 모자라면 값 아래 줄로 내려간다. 같은 줄에 붙들어 두면 좁은
+         * 그리드 칸에서 값 옆의 증감이 타일 밖으로 밀려나 잘렸다.
+         */}
+        <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1">
           {/*
            * whitespace-nowrap을 원본에 더한다 — 좁은 그리드 칸(대시보드 KPI
            * 타일을 grid-cols-2 이상으로 두는 흔한 배치)에서 줄바꿈 없는 이

@@ -160,7 +160,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function SpinnerPage() {
   const meta = getComponent('spinner')
-  if (!meta) return <Placeholder title="Spinner 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Spinner 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

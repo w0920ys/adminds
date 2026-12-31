@@ -121,7 +121,7 @@ function AnatomyPreview() {
 
 export function ResizablePage() {
   const meta = getComponent('resizable')
-  if (!meta) return <Placeholder title="Resizable 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Resizable 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

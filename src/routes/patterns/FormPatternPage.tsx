@@ -318,7 +318,7 @@ function renderCase(caseId: string): ReactNode {
 
 export function FormPatternPage() {
   const meta = getPattern('form')
-  if (!meta) return <Placeholder title="Form 패턴 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Form 패턴 메타를 찾을 수 없어요" />
 
   return (
     <PatternPage

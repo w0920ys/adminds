@@ -4,6 +4,8 @@ import { DocPage, DocSection } from '@/components/docs/DocPage'
 import { DoDont } from '@/components/docs/DoDont'
 import { TokenTable } from '@/components/docs/TokenTable'
 import { parseRoleColorNames, parseTokenNames, readTokens, type TokenRow } from '@/lib/tokens'
+import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
  * 접두사별 토큰 묶음. 이름은 tokens.css에서 파싱하고 값은 실측하므로
@@ -21,33 +23,33 @@ type TokenGroup = {
 const GROUPS: TokenGroup[] = [
   {
     prefix: '--color-',
-    note: '배경, 글자, 선, 상태의 역할별 색입니다. 라이트와 다크가 같은 이름을 쓰고 값만 다릅니다.',
-    caution: '이름에 annotation이 들어간 토큰은 이 문서 사이트의 주석 전용입니다. 표에 함께 나오지만 제품 UI에는 쓰지 않습니다.',
+    note: '배경, 글자, 선, 상태의 역할별 색이에요. 라이트와 다크가 같은 이름을 쓰고 값만 달라요.',
+    caution: '이름에 annotation이 들어간 토큰은 이 문서 사이트의 주석 전용이에요. 표에 함께 나오지만 제품 UI에는 쓰지 않아요.',
     names: parseRoleColorNames(tokensCss),
   },
   {
     prefix: '--radius-',
-    note: '모서리 둥글기 단계입니다. 모두 기준값 --radius 하나에서 파생되므로 기준을 바꾸면 함께 움직입니다.',
+    note: '모서리 둥글기 단계예요. 모두 기준값 --radius 하나에서 파생되므로 기준을 바꾸면 함께 움직여요.',
     names: parseTokenNames(tokensCss, '--radius-'),
   },
   {
     prefix: '--spacing-',
-    note: '컨트롤과 테이블 행의 고정 높이입니다. 어드민의 정보 밀도를 이 축 하나에서 통제합니다.',
+    note: '컨트롤과 테이블 행의 고정 높이예요. 어드민의 정보 밀도를 이 축 하나에서 통제해요.',
     names: parseTokenNames(tokensCss, '--spacing-'),
   },
   {
     prefix: '--shadow-',
-    note: '떠 있는 면의 그림자입니다. 장식이 아니라 표면이 어느 층에 있는지를 나타내는 데 씁니다.',
+    note: '떠 있는 면의 그림자예요. 장식이 아니라 표면이 어느 층에 있는지를 나타내는 데 써요. --shadow-sticky-edge는 표의 고정 열 안쪽 가장자리에 두는 가로 방향 그림자예요. 그 뒤로 가려진 열이 있을 때만 보여요. 왼쪽 고정 열의 오른쪽에 떨어지는 방향으로 적고, 오른쪽 고정 열은 뒤집어 써요. 세기는 라이트에서 --shadow-popover와 같은 검정 12%이고, 다크는 바탕이 어두워 같은 농도로는 보이지 않아 60%로 올렸어요.',
     names: parseTokenNames(tokensCss, '--shadow-'),
   },
   {
     prefix: '--z-index-',
-    note: '겹치는 요소의 쌓임 순서입니다. 값이 컴포넌트마다 흩어지지 않게 한곳에 모아 둡니다.',
+    note: '겹치는 요소의 쌓임 순서예요. 값이 컴포넌트마다 흩어지지 않게 한곳에 모아 둬요.',
     names: parseTokenNames(tokensCss, '--z-index-'),
   },
   {
     prefix: '--text-',
-    note: '글자 크기와 줄 간격입니다. Tailwind 기본 스케일 대신 픽셀 값을 이름으로 쓰는 열두 단계(text-11~text-48)를 전부 새로 정의했고, 크기마다 줄 간격을 하나씩 함께 선언해 아래 표에는 스물네 줄(크기 열둘 + 줄 간격 열둘)이 뜹니다.',
+    note: '글자 크기와 줄 간격이에요. Tailwind 기본 스케일 대신 픽셀 값을 이름으로 쓰는 열두 단계(text-11~text-48)를 전부 새로 정의했고, 크기마다 줄 간격을 하나씩 함께 선언해 아래 표에는 스물네 줄(크기 열둘 + 줄 간격 열둘)이 떠요.',
     names: parseTokenNames(tokensCss, '--text-'),
   },
 ]
@@ -59,19 +61,19 @@ const LAYERS = [
     step: '1',
     name: '원시값',
     where: ':root와 .dark',
-    body: '좌표와 수치가 직접 적히는 유일한 자리입니다. 테마에 따라 달라지는 값은 두 블록에 같은 이름으로 한 벌씩 둡니다.',
+    body: '좌표와 수치가 직접 적히는 유일한 자리예요. 테마에 따라 달라지는 값은 두 블록에 같은 이름으로 한 벌씩 둬요.',
   },
   {
     step: '2',
     name: '시맨틱 역할',
     where: '@theme inline',
-    body: '1층의 값을 var()로 받아 접두사가 붙은 이름으로 올립니다. 이름이 값이 아니라 쓰임을 말하는 층입니다.',
+    body: '1층의 값을 var()로 받아 접두사가 붙은 이름으로 올려요. 이름이 값이 아니라 쓰임을 말하는 층이에요.',
   },
   {
     step: '3',
     name: '컴포넌트 사용',
     where: '유틸리티 클래스',
-    body: '2층 이름에서 만들어진 bg-primary, rounded-md, h-control, z-drawer 같은 클래스만 씁니다.',
+    body: '2층 이름에서 만들어진 bg-primary, rounded-md, h-control, z-drawer 같은 클래스만 써요.',
   },
 ]
 
@@ -125,18 +127,18 @@ export function DesignTokenPage() {
   return (
     <DocPage
       title="Design Token"
-      description="토큰은 원시값에서 시작해 역할 이름을 거쳐 유틸리티 클래스로 내려옵니다. 이 문서는 그 층과 이름 규칙, 지금 정의된 토큰 전체를 담습니다."
+      description="토큰은 원시값에서 시작해 역할 이름을 거쳐 유틸리티 클래스로 내려와요. 이 문서는 그 층과 이름 규칙, 지금 정의된 토큰 전체를 담아요."
     >
       <DocSection title="Overview">
         <p className="text-muted-foreground text-body-2-regular">
-          토큰이 어떤 층으로 나뉘고 이름의 각 부분이 무엇을 뜻하는지 정합니다. 개별 색을 무엇으로
+          토큰이 어떤 층으로 나뉘고 이름의 각 부분이 무엇을 뜻하는지 정해요. 개별 색을 무엇으로
           할지는 Color와 Palette에서 다루고, 이 문서는 그 값이 어떤 이름으로 어디에 적히는지만
-          다룹니다. 새 토큰을 만들거나 쓸 토큰을 찾을 때 이 문서를 먼저 봅니다.
+          다뤄요. 새 토큰을 만들거나 쓸 토큰을 찾을 때 이 문서를 먼저 봐요.
         </p>
       </DocSection>
 
       <DocSection title="Layers">
-        <div className="divide-y rounded-lg border">
+        <Card variant="surface" className="gap-0 divide-y overflow-hidden py-0">
           {LAYERS.map((layer) => (
             <div key={layer.step} className="flex flex-wrap gap-x-4 gap-y-1 p-4 md:flex-nowrap">
               <span className="text-muted-foreground w-6 shrink-0 text-body-2-regular">{layer.step}</span>
@@ -147,65 +149,65 @@ export function DesignTokenPage() {
               </span>
             </div>
           ))}
-        </div>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
-          컴포넌트가 1층 값이나 임의 수치를 직접 적으면 그 자리만 시스템에서 떨어져 나옵니다. 다크
+          컴포넌트가 1층 값이나 임의 수치를 직접 적으면 그 자리만 시스템에서 떨어져 나와요. 다크
           테마에서 그 색만 바뀌지 않고, 밀도를 조정할 때 그 높이만 남고, 무엇을 고쳐야 하는지
-          찾으려면 파일을 전부 뒤져야 합니다. 컴포넌트가 2층 이름만 쓰면 바꿀 곳이 tokens.css 한
-          곳으로 모입니다.
+          찾으려면 파일을 전부 뒤져야 해요. 컴포넌트가 2층 이름만 쓰면 바꿀 곳이 tokens.css 한
+          곳으로 모여요.
         </p>
         <p className="text-muted-foreground text-body-2-regular">
-          새 토큰을 더할 때는 테마에 따라 값이 달라지는지를 먼저 봅니다. 달라지면{' '}
+          새 토큰을 더할 때는 테마에 따라 값이 달라지는지를 먼저 봐요. 달라지면{' '}
           <code className="text-body-3-regular font-mono">:root</code>와 <code className="text-body-3-regular font-mono">.dark</code> 양쪽에 값을
-          적고 <code className="text-body-3-regular font-mono">@theme inline</code>에서 접두사가 붙은 이름으로 이어줍니다.
-          달라지지 않으면 <code className="text-body-3-regular font-mono">@theme inline</code>에 값을 바로 적습니다 — 지금
-          간격, 그림자, 쌓임 순서, 글자 크기가 그렇습니다. 어느 쪽이든 컴포넌트가 만지는 것은
-          유틸리티 클래스뿐입니다.
+          적고 <code className="text-body-3-regular font-mono">@theme inline</code>에서 접두사가 붙은 이름으로 이어줘요.
+          달라지지 않으면 <code className="text-body-3-regular font-mono">@theme inline</code>에 값을 바로 적어요. 지금
+          간격, 그림자, 쌓임 순서, 글자 크기가 그래요. 어느 쪽이든 컴포넌트가 만지는 것은
+          유틸리티 클래스뿐이에요.
         </p>
       </DocSection>
 
       <DocSection title="Naming">
         <p className="text-muted-foreground text-body-2-regular">
-          이름은 접두사와 역할로 이루어집니다. 접두사가 그 값이 어떤 종류인지를, 뒤에 붙는 낱말이
-          어디에 쓰이는지를 말합니다. 값을 가리키는 낱말은 이름에 넣지 않습니다.
+          이름은 접두사와 역할로 이루어져요. 접두사가 그 값이 어떤 종류인지를, 뒤에 붙는 낱말이
+          어디에 쓰이는지를 말해요. 값을 가리키는 낱말은 이름에 넣지 않아요.
         </p>
-        <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full text-left text-body-3-regular">
-            <thead>
-              <tr className="text-muted-foreground text-caption-1-regular">
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">형태</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">뜻</th>
-                <th scope="col" className="px-3 py-2 text-caption-1-semibold">예</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card variant="surface" padding="none" className="gap-0 py-0">
+          <Table density="compact" label="토큰 이름의 형태">
+            <TableHeader>
+              <TableRow>
+                <TableHead>형태</TableHead>
+                <TableHead>뜻</TableHead>
+                <TableHead>예</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {NAMING_RULES.map((rule) => (
-                <tr key={rule.shape}>
-                  <th scope="row" className="border-t px-3 py-2 text-body-3-semibold whitespace-nowrap">
+                <TableRow key={rule.shape}>
+                  <TableHead scope="row" className="text-foreground text-body-3-semibold whitespace-nowrap">
                     <code className="text-body-3-regular font-mono">{rule.shape}</code>
-                  </th>
-                  <td className="border-t px-3 py-2">{rule.meaning}</td>
-                  <td className="text-muted-foreground border-t px-3 py-2 whitespace-nowrap">
+                  </TableHead>
+                  <TableCell className="whitespace-normal">{rule.meaning}</TableCell>
+                  <TableCell className="text-muted-foreground">
                     <code className="text-body-3-regular font-mono">{rule.example}</code>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
+        </Card>
         <p className="text-muted-foreground text-body-2-regular">
-          짝 규칙이 하나 있습니다. 배경으로 쓰는 색 토큰에는 같은 이름에{' '}
+          짝 규칙이 하나 있어요. 배경으로 쓰는 색 토큰에는 같은 이름에{' '}
           <code className="text-body-3-regular font-mono">-foreground</code>를 붙인 짝이 있고, 그 배경을 쓰면 글자색은 반드시
-          그 짝을 씁니다 — <code className="text-body-3-regular font-mono">bg-primary</code> 위의 글자는{' '}
-          <code className="text-body-3-regular font-mono">text-primary-foreground</code>입니다. 짝을 지키면 라이트와 다크
-          어느 쪽에서도 글자가 배경에 묻히지 않습니다.
+          그 짝을 써요. <code className="text-body-3-regular font-mono">bg-primary</code> 위의 글자는{' '}
+          <code className="text-body-3-regular font-mono">text-primary-foreground</code>이에요. 짝을 지키면 라이트와 다크
+          어느 쪽에서도 글자가 배경에 묻히지 않아요.
         </p>
       </DocSection>
 
       <DocSection title="All tokens">
         <p className="text-muted-foreground text-body-2-regular">
-          아래 목록은 tokens.css를 읽어 만들고, 값은 지금 적용된 테마에서 실측한 것입니다. 테마를
-          바꾸면 색 값도 함께 바뀝니다. 값이나 변수 이름에 마우스를 올린 뒤 누르면 복사됩니다.
+          아래 목록은 tokens.css를 읽어 만들고, 값은 지금 적용된 테마에서 실측한 것이에요. 테마를
+          바꾸면 색 값도 함께 바뀌어요. 값이나 변수 이름에 마우스를 올린 뒤 누르면 복사돼요.
         </p>
         {GROUPS.map((group, index) => (
           <div key={group.prefix} className="flex flex-col gap-2">
@@ -217,7 +219,7 @@ export function DesignTokenPage() {
             </div>
             <p className="text-muted-foreground text-caption-1-regular">{group.note}</p>
             {group.caution && <p className="text-annotation text-caption-1-regular">{group.caution}</p>}
-            <TokenTable rows={measured[index]} />
+            <TokenTable rows={measured[index]} label={`${group.prefix} 토큰`} />
           </div>
         ))}
       </DocSection>
@@ -225,16 +227,16 @@ export function DesignTokenPage() {
       <DocSection title="Guidelines">
         <DoDont
           do={[
-            '컴포넌트에서는 역할 이름에서 나온 유틸리티만 쓴다',
-            '배경 토큰을 쓰면 짝이 되는 -foreground를 글자색으로 쓴다',
-            '테마에 따라 달라지는 값은 라이트와 다크에 같은 이름으로 한 벌씩 둔다',
-            '새 토큰의 이름은 위 Naming의 형태에 맞춰 짓는다',
+            '컴포넌트에서는 역할 이름에서 나온 유틸리티만 써요',
+            '배경 토큰을 쓰면 짝이 되는 -foreground를 글자색으로 써요',
+            '테마에 따라 달라지는 값은 라이트와 다크에 같은 이름으로 한 벌씩 둬요',
+            '새 토큰의 이름은 위 Naming의 형태에 맞춰 지어요',
           ]}
           dont={[
-            '컴포넌트에 색·간격·모서리 값을 직접 적지 않는다',
-            '역할이 아니라 값을 가리키는 이름을 만들지 않는다',
-            '한 토큰의 값을 특정 화면에서만 다르게 덮어쓰지 않는다',
-            '문서 주석 전용 토큰을 제품 UI에 쓰지 않는다',
+            '컴포넌트에 색, 간격, 모서리 값을 직접 적지 않아요',
+            '역할이 아니라 값을 가리키는 이름을 만들지 않아요',
+            '한 토큰의 값을 특정 화면에서만 다르게 덮어쓰지 않아요',
+            '문서 주석 전용 토큰을 제품 UI에 쓰지 않아요',
           ]}
         />
       </DocSection>

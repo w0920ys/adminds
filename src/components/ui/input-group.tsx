@@ -33,6 +33,7 @@ function InputGroup({ className, size, ...props }: InputGroupProps) {
     <div
       data-slot="input-group"
       role="group"
+      data-size={size ?? 'default'}
       className={cn(inputGroupVariants({ size, className }))}
       {...props}
     />
@@ -50,6 +51,8 @@ function InputGroupInput({ className, ...props }: Omit<React.ComponentProps<'inp
       data-slot="input-group-control"
       className={cn(
         'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground min-w-0 flex-1 border-0 bg-transparent p-0 text-body-2-regular shadow-none outline-none',
+        /* sm 묶음에서는 Input sm과 같이 text-body-3-regular(14px)로 내린다 */
+        'group-data-[size=sm]/input-group:text-body-3-regular',
         className,
       )}
       {...props}

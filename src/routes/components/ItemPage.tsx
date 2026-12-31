@@ -64,7 +64,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
           <Checkbox defaultChecked />
           <ItemContent>
             <ItemTitle>마케팅 알림 받기</ItemTitle>
-            <ItemDescription>이건 Field가 할 일이다</ItemDescription>
+            <ItemDescription>이건 Field가 할 일이에요</ItemDescription>
           </ItemContent>
         </Item>
       )
@@ -107,7 +107,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <ItemTitle>2026년 8월 26일 가입</ItemTitle>
             </ItemContent>
           </Item>
-          <p className="text-muted-foreground text-caption-1-regular">hover:bg-transparent로 껐다 — 눌러도 아무 일도 없다</p>
+          <p className="text-muted-foreground text-caption-1-regular">hover:bg-transparent로 껐어요. 눌러도 아무 일도 없어요</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -116,7 +116,7 @@ function renderGuidelineExample(guidelineId: string, kind: 'do' | 'dont'): React
               <ItemTitle>2026년 8월 26일 가입</ItemTitle>
             </ItemContent>
           </Item>
-          <p className="text-muted-foreground text-caption-1-regular">기본 hover가 그대로 남아 누를 수 있는 것처럼 보인다</p>
+          <p className="text-muted-foreground text-caption-1-regular">기본 hover가 그대로 남아 누를 수 있는 것처럼 보여요</p>
         </div>
       )
 
@@ -325,7 +325,7 @@ function AnatomyPreview() {
 
 export function ItemPage() {
   const meta = getComponent('item')
-  if (!meta) return <Placeholder title="Item 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Item 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

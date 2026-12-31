@@ -216,7 +216,7 @@ function AnatomyPreview() {
 
 export function ProgressPage() {
   const meta = getComponent('progress')
-  if (!meta) return <Placeholder title="Progress 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Progress 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

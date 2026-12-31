@@ -194,7 +194,7 @@ function AnatomyPreview() {
 
 export function PasswordInputPage() {
   const meta = getComponent('password-input')
-  if (!meta) return <Placeholder title="Password Input 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Password Input 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

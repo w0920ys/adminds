@@ -201,7 +201,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function InputPage() {
   const meta = getComponent('input')
-  if (!meta) return <Placeholder title="Input 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Input 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

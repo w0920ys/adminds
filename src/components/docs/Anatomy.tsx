@@ -228,26 +228,45 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
           </>
         )}
 
-        {shown.length > 0 && narrow && (
-          <div aria-hidden className="contents">
-            {placeBadges(shown, size.height).map(({ item, x, y }) => (
-              <span
-                key={item.index}
-                className={cn(
-                  'absolute grid size-5 place-items-center rounded-full',
-                  'text-caption-1-semibold',
-                  active === item.index
-                    ? 'bg-annotation text-background'
-                    : 'bg-annotation-muted text-background',
-                )}
-                style={{ left: x, top: y }}
-              >
-                {item.index + 1}
-              </span>
-            ))}
-          </div>
-        )}
+        {/*
+          * 좁은 화면(무대 640px 미만)에서는 무대 위에 번호를 늘 얹지 않는다. 버튼 안의 아이콘과
+          * 라벨처럼 부위가 서로 겹쳐 있으면 번호가 붙거나 다른 부위를 가렸다. 부위 사이를 넓혀
+          * 그리는 방법은 부위 크기를 컴포넌트가 정해 모든 문서에 통하지 않는다. 그래서 번호는
+          * 아래 목록에만 두고, 목록에서 고른 부위 하나만 무대에 테두리와 번호로 표시한다.
+          */}
+        {narrow &&
+          shown
+            .filter((item) => item.index === active)
+            .map((item) => {
+              const badgeX = Math.max(0, item.box.x - BADGE / 2)
+              const badgeY = Math.max(0, item.box.y - BADGE / 2 - 4)
+              return (
+                <div key={item.index} aria-hidden className="contents">
+                  <span
+                    className="border-annotation pointer-events-none absolute rounded-md border"
+                    style={{
+                      left: item.box.x - 4,
+                      top: item.box.y - 4,
+                      width: item.box.width + 8,
+                      height: item.box.height + 8,
+                    }}
+                  />
+                  <span
+                    className="bg-annotation text-background text-caption-1-semibold absolute grid size-5 place-items-center rounded-full"
+                    style={{ left: badgeX, top: badgeY }}
+                  >
+                    {item.index + 1}
+                  </span>
+                </div>
+              )
+            })}
       </div>
+
+      {narrow && (
+        <p className="text-muted-foreground -mt-2 text-caption-1-regular">
+          아래 목록에서 부위를 누르면 무대에 그 부위를 표시해요.
+        </p>
+      )}
 
       {/* 번호 목록. 지시선이 없어도 문서가 성립하는 기본 층이다. */}
       <ol className="flex flex-col gap-3">
@@ -261,7 +280,7 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
                 aria-pressed={isActive}
                 className={cn(
                   'flex w-full items-start gap-2 rounded-md p-3 text-left',
-                  isActive ? 'bg-accent' : 'hover:bg-accent/50',
+                  isActive ? 'bg-card' : 'hover:bg-card/60',
                 )}
               >
                 <span
@@ -301,34 +320,3 @@ export function Anatomy({ meta, preview }: { meta: ComponentMeta; preview: React
 
 /** 배지 지름과 최소 간격 */
 const BADGE = 20
-
-/**
- * 배지를 부위의 좌상단 바깥에 놓는다.
- * 부위가 겹쳐 있으면(컨테이너와 그 안의 라벨처럼) 배지도 겹치므로 밀어낸다.
- * 위로 밀 자리가 없으면 아래로 민다 — 무대 밖으로 나가면 잘려서 사라지기 때문이다.
- */
-function placeBadges(
-  items: Placed[],
-  stageHeight: number,
-): { item: Placed; x: number; y: number }[] {
-  const placedBadges: { x: number; y: number }[] = []
-  const collides = (x: number, y: number) =>
-    placedBadges.some((b) => Math.abs(b.x - x) < BADGE && Math.abs(b.y - y) < BADGE)
-
-  return items.map((item) => {
-    const x = item.box.x - BADGE / 2
-    const start = item.box.y - BADGE / 2
-    let y = start
-
-    while (y >= 0 && collides(x, y)) y -= BADGE
-    if (y < 0) {
-      /* 위쪽이 가득 찼으면 아래로 내려간다 */
-      y = start
-      while (y + BADGE <= stageHeight && collides(x, y)) y += BADGE
-      y = Math.min(y, Math.max(0, stageHeight - BADGE))
-    }
-
-    placedBadges.push({ x, y })
-    return { item, x, y }
-  })
-}

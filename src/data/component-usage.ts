@@ -89,7 +89,7 @@ export const componentUsage: Record<string, string> = {
   { id: 'members', label: '회원 관리' },
 ]
 
-<AppShell brand="서비스 이름" nav={nav} activeId="orders">
+<AppShell brand="adminds" nav={nav} activeId="orders">
   본문
 </AppShell>`,
   breadcrumb: `<Breadcrumb>
@@ -258,8 +258,12 @@ const config = { sales: { label: '목표 달성', color: 'var(--chart-1)' } }
 
 <ChartRadial title="목표 달성률" description="이번 달" data={data} config={config} categoryKey="goal" valueKey="value" />`,
   alert: `<Alert variant="info">
+  <Info aria-hidden />
   <AlertTitle>점검 안내</AlertTitle>
   <AlertDescription>오늘 밤 2시부터 30분 동안 점검해요.</AlertDescription>
+  <AlertAction>
+    <Button size="sm" variant="outline">자세히 보기</Button>
+  </AlertAction>
 </Alert>`,
   'alert-dialog': `<AlertDialog>
   <AlertDialogTrigger asChild>

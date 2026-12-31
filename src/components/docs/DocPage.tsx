@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { HeadingAnchor } from '@/components/docs/HeadingAnchor'
+import { findDoc } from '@/components/layout/nav-config'
+import { InlineTableOfContents } from '@/components/layout/TableOfContents'
 
 /**
  * 읽는 글 한 문단에 붙이는 규칙. 절의 직계 <p>는 DocSection이 알아서 걸어 주고,
@@ -16,12 +19,15 @@ export function DocPage({
   title,
   description,
   meta,
+  lead,
   children,
 }: {
   title: string
   description?: string
   /** 제목 아래에 붙는 짧은 표시. 상태 배지처럼 이 문서 자체를 설명하는 것을 둔다 */
   meta?: ReactNode
+  /** 머리 맨 아래에 붙는 시작 안내. 첫 화면의 설치 한 줄과 진입 버튼처럼, 절보다 먼저 손이 가야 하는 것만 둔다 */
+  lead?: ReactNode
   children: ReactNode
 }) {
   /*
@@ -29,6 +35,12 @@ export function DocPage({
    * 120px이라 덩어리와 덩어리 사이에 협곡만 남았다. 64/80px로 좁히고 대신
    * 절 안의 간격을 올려 거시와 미시의 비율을 맞춘다.
    */
+  /*
+   * 상태 줄(meta)이 없는 문서(Foundations, Get started 등)도 머리에 마지막 변경 날짜를
+   * 한 줄 적는다. 상태 줄이 있는 문서는 DocStatus가 버전과 날짜를 함께 적는다.
+   */
+  const { pathname } = useLocation()
+  const updatedAt = findDoc(pathname)?.updatedAt
   return (
     <article className="flex flex-col gap-16 md:gap-20">
       <header className="flex flex-col gap-4">
@@ -38,7 +50,14 @@ export function DocPage({
           * 크기 클래스는 받지 않고, 한 줄 길이(max-w-2xl)만 본문과 같게 맞춘다.
           */}
         {description && <p className="text-muted-foreground text-body-1-regular max-w-2xl">{description}</p>}
-        {meta}
+        {meta ??
+          (updatedAt && (
+            <p className="text-muted-foreground text-caption-1-regular">
+              <time dateTime={updatedAt}>{updatedAt}</time>에 마지막 변경
+            </p>
+          ))}
+        {lead}
+        <InlineTableOfContents />
       </header>
       {children}
     </article>

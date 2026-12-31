@@ -62,7 +62,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function ChartRadialPage() {
   const meta = getComponent('chart-radial')
-  if (!meta) return <Placeholder title="Chart Radial 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Chart Radial 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

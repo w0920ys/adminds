@@ -62,7 +62,7 @@ function renderExample(exampleId: string): ReactNode {
 
 export function ChartPiePage() {
   const meta = getComponent('chart-pie')
-  if (!meta) return <Placeholder title="Chart Pie 메타를 찾을 수 없습니다" />
+  if (!meta) return <Placeholder title="Chart Pie 메타를 찾을 수 없어요" />
 
   return (
     <ComponentPage

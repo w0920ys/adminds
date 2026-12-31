@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  dataTableFooter,
   formatCount,
   nextSortState,
   pageSelectionState,
@@ -234,5 +235,19 @@ describe('formatCount', () => {
   it('천 아래는 그대로다', () => {
     expect(formatCount(0)).toBe('0')
     expect(formatCount(999)).toBe('999')
+  })
+})
+
+describe('dataTableFooter', () => {
+  it('불러오는 중에는 자리만 두고, 오류와 빈 결과에는 두지 않는다', () => {
+    expect(dataTableFooter({ state: 'loading', rowCount: 0, pageCount: 1 })).toEqual({ kind: 'placeholder', controls: false })
+    expect(dataTableFooter({ state: 'error', rowCount: 30, pageCount: 2 })).toEqual({ kind: 'none', controls: false })
+    expect(dataTableFooter({ state: 'empty', rowCount: 0, pageCount: 1 })).toEqual({ kind: 'none', controls: false })
+    expect(dataTableFooter({ state: 'default', rowCount: 0, pageCount: 1 })).toEqual({ kind: 'none', controls: false })
+  })
+
+  it('쪽이 하나뿐이면 건수만 보이고 쪽 버튼은 두지 않는다', () => {
+    expect(dataTableFooter({ state: 'default', rowCount: 12, pageCount: 1 })).toEqual({ kind: 'pagination', controls: false })
+    expect(dataTableFooter({ state: 'default', rowCount: 45, pageCount: 3 })).toEqual({ kind: 'pagination', controls: true })
   })
 })

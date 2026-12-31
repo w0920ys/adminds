@@ -3,14 +3,14 @@ import { Search } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { inputVariants } from '@/components/ui/input'
 import {
-  filterCommandEntries,
+  commandSections,
   flattenCommandSections,
-  groupCommandEntries,
   type CommandEntry,
+  type CommandFilter,
 } from '@/lib/command-filter'
 import { cn } from '@/lib/utils'
 
-export type { CommandEntry }
+export type { CommandEntry, CommandFilter }
 
 type CommandDivProps = React.ComponentProps<'div'> & { [key: `data-${string}`]: string }
 
@@ -23,6 +23,17 @@ export type CommandProps = {
   /** 문서의 격자가 걸러진 모습을 그대로 보이려고 쓴다. 열릴 때의 첫 질의다 */
   defaultQuery?: string
   onSelect?: (entry: CommandEntry) => void
+  /**
+   * 항목을 거르는 규칙. 비우면 이름과 keywords에 질의가 든 항목을 원본 순서로 남긴다.
+   * 문서 검색처럼 순위와 묶음을 바깥에서 정할 때 준다. 돌려준 배열의 순서와 group이
+   * 그대로 화면의 순서와 묶음이 된다. 빈 질의에서도 불리므로 처음 보일 목록도 여기서 정한다.
+   */
+  filter?: CommandFilter
+  /**
+   * 항목 한 줄의 내용. 비우면 label 글자만 그린다. 결과 줄에 아이콘, 매치 강조, 발췌처럼
+   * 여러 줄을 그릴 때 준다. 줄의 짚기, 누르기, 키보드 이동은 Command가 그대로 맡는다.
+   */
+  renderItem?: (entry: CommandEntry, query: string) => React.ReactNode
   className?: string
   /*
    * Anatomy가 검색 칸·목록·묶음 머리글·항목 안에 data-anatomy를 주입할 때 쓰는
@@ -62,6 +73,8 @@ function Command({
   emptyMessage = '일치하는 항목이 없습니다',
   defaultQuery = '',
   onSelect,
+  filter,
+  renderItem,
   className,
   searchProps,
   listProps,
@@ -74,8 +87,10 @@ function Command({
 
   const listId = React.useId()
 
-  const filtered = React.useMemo(() => filterCommandEntries(entries, query), [entries, query])
-  const sections = React.useMemo(() => groupCommandEntries(filtered), [filtered])
+  const { filtered, sections } = React.useMemo(
+    () => commandSections(entries, query, filter),
+    [entries, query, filter],
+  )
   const reachable = React.useMemo(
     () => flattenCommandSections(sections).filter((entry) => !entry.disabled),
     [sections],
@@ -205,7 +220,7 @@ function Command({
                         itemProps?.className,
                       )}
                     >
-                      {entry.label}
+                      {renderItem ? renderItem(entry, query) : entry.label}
                     </div>
                   )
                 })}
